@@ -1,0 +1,17 @@
+repo = "grunion-run"
+sha = "f7cc41f"
+strip = ["docs"]
+exclude = []
+prompt = """
+The camera (`Follow` in `src/view/follow.ts`) sometimes misses the ending of a level, most often when
+the game runs at the Fast speed.
+
+1. Once every fish has gone home or been lost, and at least one is home, the camera should show the
+   pool. Today it stops moving as soon as nobody is left to follow.
+2. After the player moves the view, the camera leaves it alone for a number of seconds. Those seconds
+   should be game time, not real time, so at 4x speed the wait is over four times sooner. The camera's
+   own movement stays smooth in real time.
+
+Give `Follow.update` an optional fourth parameter, `speed`: how many times faster than normal the game
+is running, 1 by default. Add a `speed` getter to `Session` and pass it from the game.
+"""

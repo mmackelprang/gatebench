@@ -1,0 +1,16 @@
+repo = "yoto-maker"
+sha = "5deb7d9"
+strip = ["docs/design-handoffs", "docs/superpowers", "docs/BUILDER_QUEUE.md"]
+exclude = []
+prompt = """
+`POST /api/yoto/client-id` saves whatever it is given and signs the user out. A user who pastes their
+email address by mistake loses a working sign-in.
+
+`validate_client_id` in `yoto_maker/config.py` already classifies a value. Use it in this endpoint:
+
+- An `invalid` value is refused with status 400. The JSON body has the validator's reason in `reason`
+  and a friendly message in `error`. Nothing is saved and the user is not signed out.
+- An `unusual` value is still saved, as now.
+
+Other sign-in errors must keep the `reason` they return today.
+"""

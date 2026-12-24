@@ -1,0 +1,21 @@
+repo = "chat-gateway"
+sha = "e44fe09"
+strip = ["docs/superpowers", "docs/BUILDER_QUEUE.md"]
+exclude = []
+prompt = """
+Events the gateway cannot route or parse are filed under the internal app id `_unrouted`, without the
+per-app authorization check. Nothing stops someone registering an app with that id in the registry
+file, and that app could then read every such event from its inbox.
+
+1. `load_registry` must refuse any app id that starts with `_`, by raising `RegistryError`. The
+   message must contain the word `reserved` and the text `hard rule #6`. Ids with an underscore
+   elsewhere, such as `aiteam_harness`, still load.
+2. Move the `UNROUTED` constant to `chat_gateway.registry`. Importing it from
+   `chat_gateway.adapters.pubsub` must keep working.
+3. No mistake in a registry file may escape `load_registry` as anything other than `RegistryError`,
+   whether the registry is one file or a directory. For ids:
+   - an app or identity id that YAML did not read as a string is refused. The message contains
+     `must be a string`, and for an identity also `identity id`
+   - an id with leading or trailing whitespace is refused, with `whitespace` in the message
+   - an empty id is refused.
+"""

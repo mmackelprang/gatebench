@@ -1,0 +1,25 @@
+repo = "chat-gateway"
+sha = "6c37c06"
+strip = []   # nothing in the docs describes this fix, and one visible test reads a planning document
+# These assert wording or documentation that the prompt does not state.
+exclude = [
+  "test_a_callback_url_with_no_allow_inbound_now_refuses_AND_says_what_changed",
+  "test_the_hint_does_NOT_fire_for_a_tenant_that_wrote_its_refusal",
+  "test_the_committed_example_states_every_apps_inbound_posture",
+]
+prompt = """
+In the registry, an app that leaves out `allow_inbound` currently gets inbound access. Leaving a
+security setting out must mean "no", not "yes".
+
+1. `allow_inbound` defaults to false everywhere, including for an `App` built directly in code. A key
+   that is present with no value (`allow_inbound:`) counts as left out.
+2. A value that is not a real YAML boolean, such as the string `"false"` or the number `1`, must not
+   be converted. `load_registry` raises `RegistryError` with `must be a YAML boolean` in the message.
+3. `Registry` gets a new field, `inbound_defaulted`: the sorted list of app ids that relied on the
+   default. `Registry.health()` includes it under the same name, as a copy.
+4. `python -m chat_gateway check` prints a warning to standard error naming those apps and containing
+   the word `DENY`. Standard output must stay valid JSON. When no app relied on the default, nothing
+   goes to standard error.
+
+Bring everything in the repository that relied on the old default into line with the new one.
+"""

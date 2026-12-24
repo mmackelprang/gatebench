@@ -1,0 +1,1857 @@
+[
+ {
+  "repo": "chat-gateway",
+  "sha": "f1f4c6ba5e9312d50534453c91dd309a3f19069a",
+  "subject": "feat(CG-87): notify presentation \u2014 headerless cards, route, link, action on info (#87)",
+  "src": [
+   "src/chat_gateway/notifications.py",
+   "src/chat_gateway/service.py"
+  ],
+  "src_lines": 160,
+  "tests": [
+   "tests/test_notify_heartbeat.py"
+  ],
+  "runnable": [
+   "tests/test_notify_heartbeat.py"
+  ],
+  "f2p": [
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link0]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link10]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link11]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link12]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link13]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link14]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link15]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link16]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link17]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link18]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link19]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link1]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link20]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link2]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link3]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link4]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link5]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link6]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link7]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link8]",
+   "tests.test_notify_heartbeat::test_bad_link_is_422[link9]",
+   "tests.test_notify_heartbeat::test_card_has_no_header_and_never_repeats_severity_title_or_app_id",
+   "tests.test_notify_heartbeat::test_card_severities_keep_the_full_counter",
+   "tests.test_notify_heartbeat::test_card_widget_order_is_body_action_link_timestamp",
+   "tests.test_notify_heartbeat::test_card_with_nothing_but_a_title_sends_no_card",
+   "tests.test_notify_heartbeat::test_info_action_without_body_still_renders",
+   "tests.test_notify_heartbeat::test_info_budget_counts_action_and_link_lines",
+   "tests.test_notify_heartbeat::test_info_dedupe_counter_still_yields_with_extra_lines",
+   "tests.test_notify_heartbeat::test_info_renders_action_and_link_lines_in_order",
+   "tests.test_notify_heartbeat::test_naive_timestamp_is_read_as_utc",
+   "tests.test_notify_heartbeat::test_route_picks_the_space_and_severity_picks_the_rendering",
+   "tests.test_notify_heartbeat::test_route_to_a_route_the_app_lacks_is_503",
+   "tests.test_notify_heartbeat::test_unknown_route_is_422"
+  ],
+  "p2p": 97,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "231c1e9f9b7ebeb6f982064b5e9105795ad34f03",
+  "subject": "feat(CG-91): admin console open mode \u2014 no sign-in on a LAN-only box (#83)",
+  "src": [
+   "scripts/admin_uat_server.py",
+   "src/chat_gateway/__main__.py",
+   "src/chat_gateway/admin.py",
+   "src/chat_gateway/admin_audit.py",
+   "src/chat_gateway/static/admin/admin.js"
+  ],
+  "src_lines": 195,
+  "tests": [
+   "tests/test_admin_api.py",
+   "tests/test_admin_page.py"
+  ],
+  "runnable": [
+   "tests/test_admin_api.py",
+   "tests/test_admin_page.py"
+  ],
+  "f2p": [
+   "tests.test_admin_api::test_a_job_queued_by_a_deleted_app_is_unroutable_not_sent",
+   "tests.test_admin_api::test_a_missing_field_never_echoes_the_webhook_url",
+   "tests.test_admin_api::test_admin_enabled_without_key_is_a_config_error",
+   "tests.test_admin_api::test_admin_key_equal_to_a_tenant_key_is_refused",
+   "tests.test_admin_api::test_admin_key_is_401_on_tenant_routes",
+   "tests.test_admin_api::test_an_app_or_identity_gone_from_the_file_is_404_not_500",
+   "tests.test_admin_api::test_audit_lines_carry_posture_and_peer",
+   "tests.test_admin_api::test_boot_probe_refuses_an_unwritable_registry_directory",
+   "tests.test_admin_api::test_build_runtime_admin_is_none_when_disabled",
+   "tests.test_admin_api::test_build_runtime_wires_admin_when_enabled",
+   "tests.test_admin_api::test_c1_a_derived_name_already_set_outside_the_registry_is_409",
+   "tests.test_admin_api::test_c1_app_whose_derived_key_env_is_another_apps_variable_is_409",
+   "tests.test_admin_api::test_c1_identity_whose_derived_name_is_another_identitys_variable_is_409",
+   "tests.test_admin_api::test_create_app_mints_once_and_it_authenticates",
+   "tests.test_admin_api::test_create_rejects_bad_and_reserved_ids",
+   "tests.test_admin_api::test_delete_needs_the_typed_id",
+   "tests.test_admin_api::test_delete_referenced_identity_is_409",
+   "tests.test_admin_api::test_divergence_degrades_healthz",
+   "tests.test_admin_api::test_env_name_convention",
+   "tests.test_admin_api::test_every_write_route_records_the_peer",
+   "tests.test_admin_api::test_failed_logins_are_rate_limited",
+   "tests.test_admin_api::test_guard_accepts_same_origin_and_non_browser_requests[headers0]",
+   "tests.test_admin_api::test_guard_accepts_same_origin_and_non_browser_requests[headers1]",
+   "tests.test_admin_api::test_guard_accepts_same_origin_and_non_browser_requests[headers2]",
+   "tests.test_admin_api::test_guard_accepts_same_origin_and_non_browser_requests[headers3]",
+   "tests.test_admin_api::test_guard_accepts_same_origin_and_non_browser_requests[headers4]",
+   "tests.test_admin_api::test_guard_refuses_cross_origin_evidence_and_never_echoes_it[headers0-Sec-Fetch-Site]",
+   "tests.test_admin_api::test_guard_refuses_cross_origin_evidence_and_never_echoes_it[headers1-Sec-Fetch-Site]",
+   "tests.test_admin_api::test_guard_refuses_cross_origin_evidence_and_never_echoes_it[headers2-Origin]",
+   "tests.test_admin_api::test_guard_refuses_cross_origin_evidence_and_never_echoes_it[headers3-Origin]",
+   "tests.test_admin_api::test_guard_refuses_cross_origin_evidence_and_never_echoes_it[headers4-Origin]",
+   "tests.test_admin_api::test_guard_refuses_cross_origin_evidence_and_never_echoes_it[headers5-Origin]",
+   "tests.test_admin_api::test_guard_runs_before_the_limiter_and_is_not_a_failed_login",
+   "tests.test_admin_api::test_healthz_admin_block",
+   "tests.test_admin_api::test_healthz_admin_disabled_without_wiring",
+   "tests.test_admin_api::test_i1_a_secret_in_a_dict_KEY_is_not_echoed_through_loc",
+   "tests.test_admin_api::test_i1_an_outbound_app_gaining_a_space_needs_no_confirmation",
+   "tests.test_admin_api::test_i1_app_create_missing_app_id_does_not_echo_the_body",
+   "tests.test_admin_api::test_i1_bare_json_string_body_is_not_echoed",
+   "tests.test_admin_api::test_i1_inbound_app_gaining_another_tenants_space_needs_confirmation",
+   "tests.test_admin_api::test_i1_list_typed_webhook_url_is_not_echoed",
+   "tests.test_admin_api::test_i1_non_admin_422_contract_is_unchanged",
+   "tests.test_admin_api::test_i1_non_json_content_type_is_not_echoed",
+   "tests.test_admin_api::test_i1_webhook_move_of_an_inbound_apps_identity_needs_confirmation",
+   "tests.test_admin_api::test_i1_webhook_replace_in_the_same_space_needs_no_confirmation",
+   "tests.test_admin_api::test_i2_a_registry_validation_refusal_shows_only_its_category",
+   "tests.test_admin_api::test_i2_a_url_in_identities_is_refused_before_apply_and_healthz_is_clean",
+   "tests.test_admin_api::test_i2_unknown_identity_and_route_key_are_refused",
+   "tests.test_admin_api::test_i2b_deleting_an_app_with_unpolled_inbound_is_409",
+   "tests.test_admin_api::test_i3_a_new_identity_in_a_locked_space_cannot_carry_inbound",
+   "tests.test_admin_api::test_i3_console_off_and_no_managed_env_is_a_no_op",
+   "tests.test_admin_api::test_i3_console_off_still_loads_an_existing_managed_env",
+   "tests.test_admin_api::test_i3_deleting_a_locked_app_is_403",
+   "tests.test_admin_api::test_i3_granting_a_locked_identity_to_an_inbound_app_is_403",
+   "tests.test_admin_api::test_i3_webhook_replace_into_a_locked_space_is_403",
+   "tests.test_admin_api::test_i3_widening_an_app_already_in_a_locked_space_is_403",
+   "tests.test_admin_api::test_i4_changing_the_callback_is_still_a_widening",
+   "tests.test_admin_api::test_i4_console_on_with_a_state_dir_the_env_file_moves_is_exit_2",
+   "tests.test_admin_api::test_i4_put_with_empty_string_removes_it",
+   "tests.test_admin_api::test_i4_put_without_callback_keeps_it",
+   "tests.test_admin_api::test_i4_state_dir_set_only_in_the_env_file_is_honoured_with_the_console_off",
+   "tests.test_admin_api::test_key_mode_header_less_requests_do_not_burn_the_limiter",
+   "tests.test_admin_api::test_key_mode_refuses_a_valid_bearer_from_a_foreign_origin",
+   "tests.test_admin_api::test_locked_app_can_still_be_edited_outbound_and_lock_survives",
+   "tests.test_admin_api::test_locked_app_cannot_be_widened_even_with_confirmation",
+   "tests.test_admin_api::test_m2_a_non_ascii_bearer_is_a_counted_401_not_a_500",
+   "tests.test_admin_api::test_m3_an_audit_failure_does_not_lose_the_minted_key",
+   "tests.test_admin_api::test_m6_mint_and_rotate_responses_are_no_store",
+   "tests.test_admin_api::test_managed_secrets_load_before_and_beat_the_hand_env_file",
+   "tests.test_admin_api::test_narrowing_needs_no_confirmation",
+   "tests.test_admin_api::test_no_secret_value_reaches_any_non_mint_surface",
+   "tests.test_admin_api::test_open_mode_boots_without_an_admin_key_and_warns",
+   "tests.test_admin_api::test_open_mode_keeps_the_guards",
+   "tests.test_admin_api::test_open_mode_needs_no_credential",
+   "tests.test_admin_api::test_open_mode_skips_the_limiter_and_the_tenant_key_equality_check",
+   "tests.test_admin_api::test_parse_webhook_space",
+   "tests.test_admin_api::test_posture_accepts_exactly_the_two_values",
+   "tests.test_admin_api::test_posture_defaults_to_key_when_absent_or_empty",
+   "tests.test_admin_api::test_posture_in_the_env_file_is_ignored",
+   "tests.test_admin_api::test_posture_is_never_coerced[ open]",
+   "tests.test_admin_api::test_posture_is_never_coerced[1]",
+   "tests.test_admin_api::test_posture_is_never_coerced[KEY]",
+   "tests.test_admin_api::test_posture_is_never_coerced[OPEN]",
+   "tests.test_admin_api::test_posture_is_never_coerced[Open]",
+   "tests.test_admin_api::test_posture_is_never_coerced[true]",
+   "tests.test_admin_api::test_posture_is_never_coerced[yes]",
+   "tests.test_admin_api::test_r2_a_hand_written_violation_tolerates_an_unrelated_write",
+   "tests.test_admin_api::test_r2_locked_app_route_edit_and_identity_rename_still_work",
+   "tests.test_admin_api::test_r2_moving_a_locked_apps_identity_out_of_its_space_is_403",
+   "tests.test_admin_api::test_r2_regranting_a_locked_app_is_403_so_its_space_stays_locked",
+   "tests.test_admin_api::test_r2_touching_the_violating_app_must_narrow_it",
+   "tests.test_admin_api::test_reload_from_disk",
+   "tests.test_admin_api::test_replace_webhook_updates_space",
+   "tests.test_admin_api::test_rotate_accepts_no_body_at_all",
+   "tests.test_admin_api::test_rotate_kills_the_old_key",
+   "tests.test_admin_api::test_rotate_of_an_app_gone_from_the_file_is_404_and_mints_nothing",
+   "tests.test_admin_api::test_rotating_a_process_env_name_is_refused",
+   "tests.test_admin_api::test_stale_second_writer_gets_409",
+   "tests.test_admin_api::test_state_carries_no_secret_values",
+   "tests.test_admin_api::test_state_carries_the_mcp_flag",
+   "tests.test_admin_api::test_state_requires_the_admin_key",
+   "tests.test_admin_api::test_unknown_posture_is_a_config_error",
+   "tests.test_admin_api::test_unset_admin_key_refuses_everything",
+   "tests.test_admin_api::test_webhook_url_is_trimmed_and_never_echoed",
+   "tests.test_admin_api::test_widening_cases",
+   "tests.test_admin_api::test_widening_is_audited",
+   "tests.test_admin_api::test_widening_needs_confirmation",
+   "tests.test_admin_api::test_wiring_and_audit_default_to_key_posture",
+   "tests.test_admin_api::test_wiring_defaults_to_key_and_reports_it",
+   "tests.test_admin_page::test_api_responses_are_no_store",
+   "tests.test_admin_page::test_api_sends_no_authorization_header_without_a_key",
+   "tests.test_admin_page::test_avatar_gallery_is_a_link_and_nothing_is_loaded_cross_origin",
+   "tests.test_admin_page::test_conditional_children_never_render_as_literal_null",
+   "tests.test_admin_page::test_hidden_attribute_beats_display_classes",
+   "tests.test_admin_page::test_mcp_snippet_is_gated_on_the_state_flag",
+   "tests.test_admin_page::test_no_inline_script_and_no_third_party_origin",
+   "tests.test_admin_page::test_no_inline_style_attribute_the_csp_would_block",
+   "tests.test_admin_page::test_only_known_static_files_are_served",
+   "tests.test_admin_page::test_page_is_served_with_strict_headers",
+   "tests.test_admin_page::test_page_probes_before_showing_the_login",
+   "tests.test_admin_page::test_replace_webhook_handles_the_inbound_428",
+   "tests.test_admin_page::test_rule_6_is_stated_once_in_the_typed_confirm",
+   "tests.test_admin_page::test_the_admin_key_is_never_persisted_by_the_page",
+   "tests.test_admin_page::test_write_never_throws_after_the_mutation_succeeded"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "6c37c067740f21d4d53831b3bf50554ac781265a",
+  "subject": "fix(CG-88): allow_inbound defaulted to TRUE \u2014 omitting the key was \"on\", not \"off\" (#77)",
+  "src": [
+   "src/chat_gateway/__main__.py",
+   "src/chat_gateway/adapters/pubsub.py",
+   "src/chat_gateway/registry.py"
+  ],
+  "src_lines": 197,
+  "tests": [
+   "tests/test_adapters.py",
+   "tests/test_core.py",
+   "tests/test_service.py"
+  ],
+  "runnable": [
+   "tests/test_adapters.py",
+   "tests/test_core.py",
+   "tests/test_service.py"
+  ],
+  "f2p": [
+   "tests.test_core::test_a_callback_url_with_no_allow_inbound_now_refuses_AND_says_what_changed",
+   "tests.test_core::test_a_non_boolean_allow_inbound_is_REFUSED_rather_than_coerced[\"false\"]",
+   "tests.test_core::test_a_non_boolean_allow_inbound_is_REFUSED_rather_than_coerced[\"true\"]",
+   "tests.test_core::test_a_non_boolean_allow_inbound_is_REFUSED_rather_than_coerced[\"yes\"]",
+   "tests.test_core::test_a_non_boolean_allow_inbound_is_REFUSED_rather_than_coerced[0]",
+   "tests.test_core::test_a_non_boolean_allow_inbound_is_REFUSED_rather_than_coerced[1]",
+   "tests.test_core::test_a_non_boolean_allow_inbound_is_REFUSED_rather_than_coerced[[]]",
+   "tests.test_core::test_aitraders_no_inbound_guarantee_survives_losing_its_own_registry_line",
+   "tests.test_core::test_allow_inbound_defaults_to_DENY_when_the_entry_says_nothing",
+   "tests.test_core::test_an_explicit_null_states_no_posture_and_is_treated_as_absent",
+   "tests.test_core::test_an_unquoted_yaml_boolean_is_still_accepted_in_both_spellings",
+   "tests.test_core::test_check_is_SILENT_when_every_app_states_its_own_posture",
+   "tests.test_core::test_check_names_the_apps_that_relied_on_the_default_on_STDERR",
+   "tests.test_core::test_the_DATACLASS_default_denies_too_and_that_is_a_second_site",
+   "tests.test_core::test_the_committed_example_states_every_apps_inbound_posture",
+   "tests.test_core::test_the_directory_form_reports_reliance_and_refuses_a_non_boolean",
+   "tests.test_core::test_the_reliance_is_REPORTED_and_a_written_value_is_not",
+   "tests.test_core::test_the_report_is_SORTED_and_health_hands_out_a_COPY",
+   "tests.test_service::test_an_app_that_never_mentions_inbound_is_403_at_the_door",
+   "tests.test_service::test_healthz_names_the_apps_that_relied_on_the_default_without_degrading",
+   "tests.test_service::test_healthz_reports_an_empty_list_when_every_app_states_its_posture"
+  ],
+  "p2p": 156,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "f4b9c996848777dc377b9df7abcde02bd5a9bac6",
+  "subject": "feat(CG-59): /healthz?strict=1 \u2014 the endpoint was honest, the tile could not hear it (#70)",
+  "src": [
+   "src/chat_gateway/service.py"
+  ],
+  "src_lines": 41,
+  "tests": [
+   "tests/test_service.py"
+  ],
+  "runnable": [
+   "tests/test_service.py"
+  ],
+  "f2p": [
+   "tests.test_service::test_an_unparseable_strict_value_is_a_422_and_NOT_a_health_verdict",
+   "tests.test_service::test_status_and_reasons_cannot_disagree_so_the_trigger_is_the_source",
+   "tests.test_service::test_strict_is_opt_in_and_a_falsey_value_is_not_strict",
+   "tests.test_service::test_strict_returns_503_only_when_there_are_reasons",
+   "tests.test_service::test_the_strict_body_is_identical_to_the_plain_body[True]"
+  ],
+  "p2p": 60,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "52710dfd85caeba3c952dd55a63b3201b924ebb2",
+  "subject": "feat(CG-53): the compose can only NAME the secret \u2014 and the parser that would have swallowed it (Part A) (#65)",
+  "src": [
+   "src/chat_gateway/__main__.py",
+   "src/chat_gateway/env_file.py"
+  ],
+  "src_lines": 183,
+  "tests": [
+   "tests/test_env_file.py"
+  ],
+  "runnable": [
+   "tests/test_env_file.py"
+  ],
+  "f2p": [
+   "tests.test_env_file::test_a_line_without_an_equals_is_ignored_not_guessed_at",
+   "tests.test_env_file::test_a_missing_env_file_is_a_config_error_not_a_traceback",
+   "tests.test_env_file::test_a_missing_file_raises_rather_than_booting_without_credentials",
+   "tests.test_env_file::test_a_utf8_bom_does_not_rename_the_first_key",
+   "tests.test_env_file::test_an_equals_inside_the_value_survives",
+   "tests.test_env_file::test_an_inline_comment_ends_the_value_on_composes_rule[K=   # note-]",
+   "tests.test_env_file::test_an_inline_comment_ends_the_value_on_composes_rule[K=\"a # b\"  # note-a # b]",
+   "tests.test_env_file::test_an_inline_comment_ends_the_value_on_composes_rule[K=#note-]",
+   "tests.test_env_file::test_an_inline_comment_ends_the_value_on_composes_rule[K='a # b'-a # b]",
+   "tests.test_env_file::test_an_inline_comment_ends_the_value_on_composes_rule[K=a=b=c-a=b=c]",
+   "tests.test_env_file::test_an_inline_comment_ends_the_value_on_composes_rule[K=abc#def-abc#def]",
+   "tests.test_env_file::test_an_inline_comment_ends_the_value_on_composes_rule[K=value   # note-value]",
+   "tests.test_env_file::test_an_inline_comment_ends_the_value_on_composes_rule[K=value-value]",
+   "tests.test_env_file::test_an_inline_comment_ends_the_value_on_composes_rule[export K=value # note-value]",
+   "tests.test_env_file::test_an_unterminated_quote_is_not_guessed_at",
+   "tests.test_env_file::test_load_returns_a_count_and_never_the_values",
+   "tests.test_env_file::test_parses_comments_blanks_export_and_quotes",
+   "tests.test_env_file::test_quoting_still_preserves_deliberate_surrounding_whitespace",
+   "tests.test_env_file::test_the_boot_line_carries_a_COUNT_and_never_a_VALUE",
+   "tests.test_env_file::test_the_environment_wins_over_the_file",
+   "tests.test_env_file::test_the_error_names_the_path_and_carries_no_value",
+   "tests.test_env_file::test_the_repos_own_env_example_parses_with_no_comment_inside_a_value",
+   "tests.test_env_file::test_unset_is_a_no_op_through_the_real_build_runtime"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "d09a07c56742d9b7dfaed10595c6bd04772f653f",
+  "subject": "feat(CG-74): the two loops that could not tell WEDGED from RAISING \u2014 and the dead-man alert that was dropped while /healthz said ok (#60)",
+  "src": [
+   "src/chat_gateway/delivery.py",
+   "src/chat_gateway/heartbeat.py",
+   "src/chat_gateway/service.py"
+  ],
+  "src_lines": 248,
+  "tests": [
+   "tests/test_notify_heartbeat.py",
+   "tests/test_service.py"
+  ],
+  "runnable": [
+   "tests/test_notify_heartbeat.py",
+   "tests/test_service.py"
+  ],
+  "f2p": [
+   "tests.test_notify_heartbeat::test_a_raising_pass_is_counted_and_cleared_on_recovery",
+   "tests.test_notify_heartbeat::test_a_raising_scan_is_counted_but_the_cumulative_one_never_clears",
+   "tests.test_notify_heartbeat::test_a_routeless_alert_is_dropped_without_raising_or_counting",
+   "tests.test_notify_heartbeat::test_the_pass_error_is_a_type_name_never_a_path",
+   "tests.test_service::test_a_dead_dispatch_thread_outranks_the_raising_counter",
+   "tests.test_service::test_a_dead_scan_thread_outranks_the_raising_counter",
+   "tests.test_service::test_a_raising_and_a_wedged_monitor_produce_different_reasons",
+   "tests.test_service::test_a_raising_dispatcher_outranks_the_staleness_branch",
+   "tests.test_service::test_a_raising_monitor_prints_two_heartbeat_reasons_not_one",
+   "tests.test_service::test_a_wedged_dispatcher_is_stale_but_not_reported_dead",
+   "tests.test_service::test_a_wedged_heartbeat_monitor_is_stale_but_not_reported_dead",
+   "tests.test_service::test_consecutive_pass_failures_degrade_at_the_threshold",
+   "tests.test_service::test_cumulative_scan_failures_DO_degrade",
+   "tests.test_service::test_pass_failures_alone_does_not_degrade",
+   "tests.test_service::test_the_delivery_staleness_reason_no_longer_blames_a_full_disk",
+   "tests.test_service::test_the_heartbeat_staleness_reason_does_not_blame_the_delivery_log"
+  ],
+  "p2p": 68,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "74b457b564b9e80928c7e5a8d83157adaf4a2357",
+  "subject": "fix(CG-75): the unguarded audit write that turned a full disk into 60 sends in 60 seconds (#58)",
+  "src": [
+   "src/chat_gateway/delivery.py",
+   "src/chat_gateway/service.py"
+  ],
+  "src_lines": 200,
+  "tests": [
+   "tests/test_durability.py",
+   "tests/test_service.py"
+  ],
+  "runnable": [
+   "tests/test_durability.py",
+   "tests/test_service.py"
+  ],
+  "f2p": [
+   "tests.test_service::test_audit_write_errors_is_published_and_degrades",
+   "tests.test_service::test_audit_write_errors_sums_a_dispatcher_carrying_its_own_log",
+   "tests.test_service::test_the_delivery_staleness_reason_no_longer_blames_a_full_disk",
+   "tests.test_service::test_the_heartbeat_staleness_reason_names_the_right_file"
+  ],
+  "p2p": 86,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "9daa6728831099d84d533f120bf7154eae4a8ced",
+  "subject": "fix(CG-33): PubSubError stops reading the wire \u2014 and then earns the marker (#39)",
+  "src": [
+   "src/chat_gateway/adapters/pubsub.py",
+   "src/chat_gateway/errors.py"
+  ],
+  "src_lines": 85,
+  "tests": [
+   "tests/test_error_surfaces.py"
+  ],
+  "runnable": [
+   "tests/test_error_surfaces.py"
+  ],
+  "f2p": [
+   "tests.test_error_surfaces::test_every_marked_message_interpolates_only_names_and_statuses",
+   "tests.test_error_surfaces::test_healthz_last_poll_error_is_deliberately_not_describe_exception",
+   "tests.test_error_surfaces::test_pubsub_error_no_longer_carries_wire_bytes_which_is_why_it_is_marked",
+   "tests.test_error_surfaces::test_the_marked_set_is_exactly_these_four_classes"
+  ],
+  "p2p": 9,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "35140b3c83c80a3e39d73290ec6fb862e4b598a7",
+  "subject": "fix(CG-29): poll_once prints the detail CG-25 created \u2014 and still only ours (#35)",
+  "src": [
+   "src/chat_gateway/__init__.py",
+   "src/chat_gateway/adapters/chat_api.py",
+   "src/chat_gateway/adapters/pubsub.py",
+   "src/chat_gateway/adapters/webhook.py",
+   "src/chat_gateway/errors.py"
+  ],
+  "src_lines": 143,
+  "tests": [
+   "tests/test_error_surfaces.py"
+  ],
+  "runnable": [
+   "tests/test_error_surfaces.py"
+  ],
+  "f2p": [
+   "tests.test_error_surfaces::test_describe_exception_fails_closed_on_a_class_it_has_never_seen",
+   "tests.test_error_surfaces::test_describe_exception_is_the_only_discriminator_left_in_the_subscriber",
+   "tests.test_error_surfaces::test_dispatch_unparseable_line_keeps_its_detail_through_the_shared_helper",
+   "tests.test_error_surfaces::test_every_marked_message_interpolates_only_names_and_statuses",
+   "tests.test_error_surfaces::test_healthz_last_poll_error_is_deliberately_not_describe_exception",
+   "tests.test_error_surfaces::test_poll_once_distinguishes_the_two_failures_cg_25_created",
+   "tests.test_error_surfaces::test_poll_once_never_prints_a_foreign_exceptions_message",
+   "tests.test_error_surfaces::test_poll_once_never_prints_a_pydantic_validation_error_message",
+   "tests.test_error_surfaces::test_poll_once_prints_the_gateway_authored_detail",
+   "tests.test_error_surfaces::test_pubsub_error_is_excluded_and_this_is_the_measurement_that_excludes_it",
+   "tests.test_error_surfaces::test_the_guard_above_actually_finds_the_construction_sites",
+   "tests.test_error_surfaces::test_the_marked_set_is_exactly_these_three_classes"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "920879c50f4b6661467c5d3f378c0fb282ac485d",
+  "subject": "fix(CG-34): redact the credential in httpx's own log line \u2014 not silence the logger (#33)",
+  "src": [
+   "src/chat_gateway/__main__.py",
+   "src/chat_gateway/adapters/webhook.py",
+   "src/chat_gateway/log_redaction.py"
+  ],
+  "src_lines": 256,
+  "tests": [
+   "tests/test_log_redaction.py"
+  ],
+  "runnable": [
+   "tests/test_log_redaction.py"
+  ],
+  "f2p": [
+   "tests.test_log_redaction::test_a_credential_in_the_PATH_is_out_of_scope_and_says_so",
+   "tests.test_log_redaction::test_a_fragment_credential_really_reaches_the_log_line",
+   "tests.test_log_redaction::test_a_preformatted_message_is_covered_too",
+   "tests.test_log_redaction::test_a_tenant_callback_url_is_covered_by_the_same_guard",
+   "tests.test_log_redaction::test_install_is_idempotent",
+   "tests.test_log_redaction::test_json_body_is_not_in_the_logging_path_at_all",
+   "tests.test_log_redaction::test_no_emitted_log_record_carries_the_webhook_credential",
+   "tests.test_log_redaction::test_redact_url_rule[http://[::1]:80/p?key=K-http://[::1]:80/p?key=REDACTED]",
+   "tests.test_log_redaction::test_redact_url_rule[https://chat.googleapis.com/v1/spaces/A/messages?key=K&token=T-https://chat.googleapis.com/v1/spaces/A/messages?key=REDACTED&token=REDACTED]",
+   "tests.test_log_redaction::test_redact_url_rule[https://chat.googleapis.com/v1/spaces/AAA/messages-https://chat.googleapis.com/v1/spaces/AAA/messages]",
+   "tests.test_log_redaction::test_redact_url_rule[https://h/cb#token=T-https://h/cb#token=REDACTED]",
+   "tests.test_log_redaction::test_redact_url_rule[https://h/cb?key=K#access_token=T&scope=s-https://h/cb?key=REDACTED#access_token=REDACTED&scope=REDACTED]",
+   "tests.test_log_redaction::test_redact_url_rule[https://h/p#/route-https://h/p#/route]",
+   "tests.test_log_redaction::test_redact_url_rule[https://h/p?email=a@b.test&key=K-https://h/p?email=REDACTED&key=REDACTED]",
+   "tests.test_log_redaction::test_redact_url_rule[https://h/p?flag&key=K-https://h/p?flag&key=REDACTED]",
+   "tests.test_log_redaction::test_redact_url_rule[https://h/p?key=K#frag-https://h/p?key=REDACTED#frag]",
+   "tests.test_log_redaction::test_redact_url_rule[https://host?key=K-https://host?key=REDACTED]",
+   "tests.test_log_redaction::test_redact_url_rule[https://pubsub.googleapis.com/v1/projects/p/subscriptions/s:pull-https://pubsub.googleapis.com/v1/projects/p/subscriptions/s:pull]",
+   "tests.test_log_redaction::test_redact_url_rule[https://user:hunter2@h/p-https://user:REDACTED@h/p]",
+   "tests.test_log_redaction::test_redact_url_rule[https://user@h/p?key=K-https://user@h/p?key=REDACTED]",
+   "tests.test_log_redaction::test_redact_url_rule[just some text-just some text]",
+   "tests.test_log_redaction::test_redact_url_rule[spaces/AAA/messages/1-spaces/AAA/messages/1]",
+   "tests.test_log_redaction::test_the_filter_fails_CLOSED_and_never_raises_into_the_caller",
+   "tests.test_log_redaction::test_the_filter_leaves_an_unrelated_record_alone",
+   "tests.test_log_redaction::test_the_guard_survives_a_dictConfig_that_reconfigures_logging",
+   "tests.test_log_redaction::test_the_redacted_line_is_still_worth_reading",
+   "tests.test_log_redaction::test_the_test_above_can_actually_detect_the_leak"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "87d15d2a8a5bc4fc66e76b46808ac947fb72add3",
+  "subject": "fix(CG-32): the dedupe counter yields to the app's content, not the other way round (#32)",
+  "src": [
+   "src/chat_gateway/notifications.py"
+  ],
+  "src_lines": 95,
+  "tests": [
+   "tests/test_notify_heartbeat.py"
+  ],
+  "runnable": [
+   "tests/test_notify_heartbeat.py"
+  ],
+  "f2p": [
+   "tests.test_notify_heartbeat::test_a_dropped_counter_is_still_recoverable_from_the_delivery_log",
+   "tests.test_notify_heartbeat::test_alert_and_warning_full_length_bodies_stay_accepted",
+   "tests.test_notify_heartbeat::test_card_severities_keep_the_full_counter",
+   "tests.test_notify_heartbeat::test_counter_degrades_full_then_short_then_gone",
+   "tests.test_notify_heartbeat::test_counter_width_is_measured_not_assumed",
+   "tests.test_notify_heartbeat::test_dedupe_ten_fires_one_message",
+   "tests.test_notify_heartbeat::test_deduped_redelivery_at_the_limit_is_202_not_500",
+   "tests.test_notify_heartbeat::test_dispatcher_gives_up_after_backoff_exhausted",
+   "tests.test_notify_heartbeat::test_dispatcher_retries_then_delivers_and_log_accounts",
+   "tests.test_notify_heartbeat::test_guard_and_renderer_share_one_prefix_construction",
+   "tests.test_notify_heartbeat::test_heartbeat_every_interval_and_delete",
+   "tests.test_notify_heartbeat::test_heartbeat_persistence_across_restart",
+   "tests.test_notify_heartbeat::test_heartbeat_source_scoping",
+   "tests.test_notify_heartbeat::test_info_at_the_combined_limit_is_accepted",
+   "tests.test_notify_heartbeat::test_info_one_over_the_limit_is_422_naming_the_limit_not_500",
+   "tests.test_notify_heartbeat::test_missing_route_is_503",
+   "tests.test_notify_heartbeat::test_no_inbound_control_path_enforced",
+   "tests.test_notify_heartbeat::test_schedule_parsing",
+   "tests.test_notify_heartbeat::test_severity_routing_and_rendering",
+   "tests.test_notify_heartbeat::test_the_accepted_bound_did_not_move",
+   "tests.test_notify_heartbeat::test_the_apps_body_survives_when_the_counter_is_dropped",
+   "tests.test_notify_heartbeat::test_weekday_deadman_no_weekend_false_alarm"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "44c56f2f0b0718afa2f9a95ec6c1a9ca5980f021",
+  "subject": "fix(CG-23): drop the response-body echo from both sibling adapters (#29)",
+  "src": [
+   "src/chat_gateway/adapters/chat_api.py",
+   "src/chat_gateway/adapters/webhook.py"
+  ],
+  "src_lines": 74,
+  "tests": [
+   "tests/test_adapters.py"
+  ],
+  "runnable": [
+   "tests/test_adapters.py"
+  ],
+  "f2p": [
+   "tests.test_adapters::test_chat_api_send_error_carries_status_not_response_body",
+   "tests.test_adapters::test_reason_phrase_is_looked_up_locally_not_read_off_the_wire",
+   "tests.test_adapters::test_webhook_error_names_the_identity_and_never_the_url"
+  ],
+  "p2p": 63,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "cd2dc576e1d6af27d7a2afab15e5c851f676f629",
+  "subject": "fix(CG-30): the info render path's overflow is a 422 naming the limit, not an uncaught 500 (#28)",
+  "src": [
+   "src/chat_gateway/envelope.py",
+   "src/chat_gateway/notifications.py"
+  ],
+  "src_lines": 96,
+  "tests": [
+   "tests/test_notify_heartbeat.py"
+  ],
+  "runnable": [
+   "tests/test_notify_heartbeat.py"
+  ],
+  "f2p": [
+   "tests.test_notify_heartbeat::test_alert_and_warning_full_length_bodies_stay_accepted",
+   "tests.test_notify_heartbeat::test_dedupe_ten_fires_one_message",
+   "tests.test_notify_heartbeat::test_dispatcher_gives_up_after_backoff_exhausted",
+   "tests.test_notify_heartbeat::test_dispatcher_retries_then_delivers_and_log_accounts",
+   "tests.test_notify_heartbeat::test_guard_and_renderer_share_one_prefix_construction",
+   "tests.test_notify_heartbeat::test_heartbeat_every_interval_and_delete",
+   "tests.test_notify_heartbeat::test_heartbeat_persistence_across_restart",
+   "tests.test_notify_heartbeat::test_heartbeat_source_scoping",
+   "tests.test_notify_heartbeat::test_info_at_the_combined_limit_is_accepted",
+   "tests.test_notify_heartbeat::test_info_one_over_the_limit_is_422_naming_the_limit_not_500",
+   "tests.test_notify_heartbeat::test_missing_route_is_503",
+   "tests.test_notify_heartbeat::test_no_inbound_control_path_enforced",
+   "tests.test_notify_heartbeat::test_schedule_parsing",
+   "tests.test_notify_heartbeat::test_severity_routing_and_rendering",
+   "tests.test_notify_heartbeat::test_weekday_deadman_no_weekend_false_alarm"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "3c5a233a168a9433040e1dcfe23cc3f41bbfd744",
+  "subject": "feat(CG-12): count suppressed inbound at /healthz \u2014 bare, and recorded nowhere (#23)",
+  "src": [
+   "src/chat_gateway/adapters/pubsub.py",
+   "src/chat_gateway/service.py"
+  ],
+  "src_lines": 136,
+  "tests": [
+   "tests/test_adapters.py",
+   "tests/test_callbacks.py",
+   "tests/test_service.py"
+  ],
+  "runnable": [
+   "tests/test_adapters.py",
+   "tests/test_callbacks.py",
+   "tests/test_service.py"
+  ],
+  "f2p": [
+   "tests.test_adapters::test_a_co_owner_still_receives_an_event_that_another_owner_declined",
+   "tests.test_adapters::test_a_real_function_name_is_still_accepted_from_the_native_slot",
+   "tests.test_adapters::test_action_id_parity_across_formats",
+   "tests.test_adapters::test_addon_action_parameters_tolerate_list_form",
+   "tests.test_adapters::test_addon_event_routes_to_owning_app",
+   "tests.test_adapters::test_addon_unknown_payload_type_is_named_not_defaulted",
+   "tests.test_adapters::test_both_formats_agree_on_the_same_logical_event",
+   "tests.test_adapters::test_capability_field_redacted_even_when_not_a_string",
+   "tests.test_adapters::test_capability_url_is_redacted_in_both_spellings",
+   "tests.test_adapters::test_card_parameters_are_an_array_in_the_real_captured_card",
+   "tests.test_adapters::test_cg_action_key_supplies_identity_and_is_popped",
+   "tests.test_adapters::test_chat_api_adapter_body_and_space_guard",
+   "tests.test_adapters::test_classic_action_params_drop_reserved_action_key",
+   "tests.test_adapters::test_classic_added_to_space_carries_the_capability_url_at_the_ROOT",
+   "tests.test_adapters::test_classic_supplies_action_identity_natively_unlike_the_addon_capture",
+   "tests.test_adapters::test_dedupe_key_survives_both_formats",
+   "tests.test_adapters::test_detect_envelope_labels_both_formats",
+   "tests.test_adapters::test_detect_envelope_labels_the_real_classic_captures",
+   "tests.test_adapters::test_dispatch_routes_by_space",
+   "tests.test_adapters::test_dispatch_stores_redacted_raw",
+   "tests.test_adapters::test_dispatch_survives_a_non_dict_event",
+   "tests.test_adapters::test_every_suppression_reason_reaches_a_counter",
+   "tests.test_adapters::test_explicit_json_null_normalizes_instead_of_dropping_the_event[addon-event0]",
+   "tests.test_adapters::test_explicit_json_null_normalizes_instead_of_dropping_the_event[classic-event1]",
+   "tests.test_adapters::test_inbound_parameter_shape_is_a_runtime_property_not_a_direction_rule",
+   "tests.test_adapters::test_missing_action_id_is_counted_and_still_forwarded",
+   "tests.test_adapters::test_native_source_priority_is_identical_in_both_runtimes",
+   "tests.test_adapters::test_normalize_addon_card_clicked",
+   "tests.test_adapters::test_normalize_addon_message_from_real_capture",
+   "tests.test_adapters::test_normalize_event",
+   "tests.test_adapters::test_normalize_real_addon_button_click",
+   "tests.test_adapters::test_normalize_real_classic_added_to_space",
+   "tests.test_adapters::test_normalize_real_classic_button_click",
+   "tests.test_adapters::test_normalize_real_classic_onchange_with_no_button_at_all",
+   "tests.test_adapters::test_on_suppressed_is_called_with_the_declining_app_id_and_its_reason",
+   "tests.test_adapters::test_poll_once_acks_unparseable_events",
+   "tests.test_adapters::test_poll_once_acks_when_dispatch_raises",
+   "tests.test_adapters::test_pubsub_error_carries_status_not_response_body",
+   "tests.test_adapters::test_pubsub_wire_decode",
+   "tests.test_adapters::test_pull_survives_valid_but_non_object_json",
+   "tests.test_adapters::test_real_button_click_action_id_is_absent_not_empty",
+   "tests.test_adapters::test_real_button_click_merges_selection_widget_value_into_params",
+   "tests.test_adapters::test_resolved_action_id_does_not_touch_the_counter",
+   "tests.test_adapters::test_run_loop_counts_poll_failures_and_clears_the_run_on_recovery",
+   "tests.test_adapters::test_send_text_wraps_transport_failure_as_chat_api_error",
+   "tests.test_adapters::test_subscriber_loop_poll_once_acks",
+   "tests.test_adapters::test_suppression_counts_per_app_not_per_event",
+   "tests.test_adapters::test_the_documented_card_convention_round_trips_on_both_runtimes",
+   "tests.test_adapters::test_topic_path_from_a_native_source_is_never_promoted_to_action_id",
+   "tests.test_adapters::test_unknown_cg_prefixed_keys_pass_through_rather_than_being_eaten",
+   "tests.test_adapters::test_unparseable_is_audited_and_never_routed_to_a_tenant",
+   "tests.test_adapters::test_unrecognized_envelope_raises[bad0]",
+   "tests.test_adapters::test_unrecognized_envelope_raises[bad1]",
+   "tests.test_adapters::test_unrecognized_envelope_raises[bad2]",
+   "tests.test_adapters::test_unrecognized_envelope_raises[bad3]",
+   "tests.test_adapters::test_unrecognized_envelope_raises[bad4]",
+   "tests.test_adapters::test_unrecognized_envelope_raises[bad5]",
+   "tests.test_adapters::test_unrecognized_envelope_raises[bad6]",
+   "tests.test_adapters::test_unrecognized_envelope_raises[bad7]",
+   "tests.test_adapters::test_unrecognized_envelope_raises[not-an-object]",
+   "tests.test_adapters::test_webhook_payload_and_params",
+   "tests.test_adapters::test_webhook_send_success_and_error",
+   "tests.test_callbacks::test_a_raising_reply_fn_counts_a_dispatch_error_and_not_a_suppression",
+   "tests.test_callbacks::test_an_authorized_delivery_touches_neither_suppression_counter",
+   "tests.test_callbacks::test_authorized_interaction_forwards_whole",
+   "tests.test_callbacks::test_callback_down_fails_loudly_in_thread",
+   "tests.test_callbacks::test_opted_out_space_is_counted_and_still_receives_nothing",
+   "tests.test_callbacks::test_opted_out_tenant_cannot_have_callback",
+   "tests.test_callbacks::test_opted_out_tenant_receives_nothing",
+   "tests.test_callbacks::test_refused_user_is_counted_separately_from_an_opted_out_tenant",
+   "tests.test_callbacks::test_registry_directory_mode_one_file_per_tenant",
+   "tests.test_callbacks::test_unauthorized_user_refused_in_thread_never_forwarded",
+   "tests.test_service::test_a_refusal_leaks_nothing_to_healthz_either",
+   "tests.test_service::test_auth_and_permission_errors",
+   "tests.test_service::test_healthz_degrades_on_consecutive_poll_failures_and_recovers",
+   "tests.test_service::test_healthz_degrades_when_polls_go_silent_without_failing",
+   "tests.test_service::test_healthz_degrades_when_subscriber_has_never_polled",
+   "tests.test_service::test_healthz_degrades_when_the_polling_thread_died",
+   "tests.test_service::test_healthz_degrades_when_tier2_is_on_but_no_routing_target",
+   "tests.test_service::test_healthz_does_not_degrade_on_suppression_however_large",
+   "tests.test_service::test_healthz_honest",
+   "tests.test_service::test_healthz_reasons_explain_a_degraded_registry",
+   "tests.test_service::test_healthz_reports_real_subscriber_counters",
+   "tests.test_service::test_healthz_staleness_budget_scales_with_a_slow_interval",
+   "tests.test_service::test_identities_publishes_the_routing_target",
+   "tests.test_service::test_inbox_and_identities",
+   "tests.test_service::test_opted_out_tenants_are_never_given_a_routing_target",
+   "tests.test_service::test_published_action_key_is_the_one_the_parser_actually_pops",
+   "tests.test_service::test_send_happy_path",
+   "tests.test_service::test_suppression_counters_leak_no_space_sender_or_dedupe_key_to_healthz",
+   "tests.test_service::test_unset_routing_target_says_so_instead_of_guessing",
+   "tests.test_service::test_validation_and_unconfigured_mode"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "1460c1dd19a78d0c55e666778c4e96fcc89716e9",
+  "subject": "fix(CG-25): guard send_text()'s transport call \u2014 R7/R4 now fail typed (#22)",
+  "src": [
+   "src/chat_gateway/adapters/chat_api.py"
+  ],
+  "src_lines": 15,
+  "tests": [
+   "tests/test_adapters.py"
+  ],
+  "runnable": [
+   "tests/test_adapters.py"
+  ],
+  "f2p": [
+   "tests.test_adapters::test_send_text_wraps_transport_failure_as_chat_api_error"
+  ],
+  "p2p": 57,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "e44fe09f11d1ed9f3859c17b4454a412a5e24f26",
+  "subject": "fix(CG-8): reserve the `_` app-id prefix \u2014 the `_unrouted` hole (#17)",
+  "src": [
+   "src/chat_gateway/adapters/pubsub.py",
+   "src/chat_gateway/registry.py"
+  ],
+  "src_lines": 92,
+  "tests": [
+   "tests/test_core.py"
+  ],
+  "runnable": [
+   "tests/test_core.py"
+  ],
+  "f2p": [
+   "tests.test_core::test_every_malformed_registry_arrives_as_RegistryError[bool-key]",
+   "tests.test_core::test_every_malformed_registry_arrives_as_RegistryError[empty-id]",
+   "tests.test_core::test_every_malformed_registry_arrives_as_RegistryError[int-key]",
+   "tests.test_core::test_every_malformed_registry_arrives_as_RegistryError[null-key]",
+   "tests.test_core::test_every_malformed_registry_arrives_as_RegistryError[tab-padded-key]",
+   "tests.test_core::test_every_malformed_registry_arrives_as_RegistryError[unhashable-map-key]",
+   "tests.test_core::test_every_malformed_registry_arrives_as_RegistryError[unhashable-seq-key]",
+   "tests.test_core::test_every_malformed_registry_arrives_as_RegistryError[unparseable-yaml]",
+   "tests.test_core::test_every_malformed_registry_arrives_as_RegistryError[yaml-date-key]",
+   "tests.test_core::test_registry_ids_must_be_clean_strings",
+   "tests.test_core::test_reserved_app_ids_are_rejected",
+   "tests.test_core::test_the_hole_CG8_closes_is_real_and_now_shut",
+   "tests.test_core::test_unrouted_still_importable_from_the_adapter"
+  ],
+  "p2p": 10,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "a35c206092aa154048634a7fb964fc65f597bc39",
+  "subject": "feat(CG-4): clear webhook.py's flag \u2014 one threading mechanism, not two (#14)",
+  "src": [
+   "src/chat_gateway/adapters/webhook.py"
+  ],
+  "src_lines": 68,
+  "tests": [
+   "tests/test_adapters.py"
+  ],
+  "runnable": [
+   "tests/test_adapters.py"
+  ],
+  "f2p": [
+   "tests.test_adapters::test_webhook_payload_and_params",
+   "tests.test_adapters::test_webhook_send_success_and_error"
+  ],
+  "p2p": 49,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "0a5dbda33b640ecf7f70f0f732b628e2142bf190",
+  "subject": "feat(CG-13): publish interaction_routing_target + the portable card convention (#12)",
+  "src": [
+   "src/chat_gateway/adapters/pubsub.py",
+   "src/chat_gateway/envelope.py",
+   "src/chat_gateway/service.py"
+  ],
+  "src_lines": 90,
+  "tests": [
+   "tests/test_adapters.py",
+   "tests/test_service.py"
+  ],
+  "runnable": [
+   "tests/test_adapters.py",
+   "tests/test_service.py"
+  ],
+  "f2p": [
+   "tests.test_service::test_identities_publishes_the_routing_target",
+   "tests.test_service::test_opted_out_tenants_are_never_given_a_routing_target",
+   "tests.test_service::test_unset_routing_target_says_so_instead_of_guessing"
+  ],
+  "p2p": 56,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "chat-gateway",
+  "sha": "2262bf17b3603a88798a11c2dff8695af9f3b204",
+  "subject": "feat(CG-10): `__cg_action__` \u2014 action identity survives topic-as-function (#11)",
+  "src": [
+   "src/chat_gateway/adapters/pubsub.py",
+   "src/chat_gateway/service.py"
+  ],
+  "src_lines": 159,
+  "tests": [
+   "tests/test_adapters.py",
+   "tests/test_service.py"
+  ],
+  "runnable": [
+   "tests/test_adapters.py",
+   "tests/test_service.py"
+  ],
+  "f2p": [
+   "tests.test_adapters::test_a_real_function_name_is_still_accepted_from_the_native_slot",
+   "tests.test_adapters::test_cg_action_key_supplies_identity_and_is_popped",
+   "tests.test_adapters::test_missing_action_id_is_counted_and_still_forwarded",
+   "tests.test_adapters::test_native_source_priority_is_identical_in_both_runtimes",
+   "tests.test_adapters::test_normalize_addon_card_clicked",
+   "tests.test_adapters::test_real_button_click_action_id_is_absent_not_empty",
+   "tests.test_adapters::test_resolved_action_id_does_not_touch_the_counter",
+   "tests.test_adapters::test_topic_path_from_a_native_source_is_never_promoted_to_action_id",
+   "tests.test_adapters::test_unknown_cg_prefixed_keys_pass_through_rather_than_being_eaten",
+   "tests.test_service::test_healthz_reports_real_subscriber_counters"
+  ],
+  "p2p": 42,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "1d158e9a7b5544984d5d1c0a170dfc55f3ad28ab",
+  "subject": "Item 28 \u2014 the repair CLI crashed after it had already written to a live card (#33)",
+  "src": [
+   "yoto_maker/yoto/repair.py"
+  ],
+  "src_lines": 50,
+  "tests": [
+   "tests/test_repair_cli_output.py"
+  ],
+  "runnable": [
+   "tests/test_repair_cli_output.py"
+  ],
+  "f2p": [
+   "tests.test_repair_cli_output::test_a_problem_string_built_by_repr_survives",
+   "tests.test_repair_cli_output::test_a_yoto_error_from_repair_card_does_not_crash_the_error_line",
+   "tests.test_repair_cli_output::test_an_ambiguous_title_reports_every_candidate_without_crashing",
+   "tests.test_repair_cli_output::test_list_survives_a_card_title_the_console_cannot_encode",
+   "tests.test_repair_cli_output::test_main_calls_the_console_guard_before_anything_can_print",
+   "tests.test_repair_cli_output::test_print_card_result_survives_a_track_title_the_console_cannot_encode",
+   "tests.test_repair_cli_output::test_stderr_is_guarded_too_so_argparse_can_report_an_unencodable_argument",
+   "tests.test_repair_cli_output::test_the_backup_path_line_survives_a_username_the_console_cannot_encode",
+   "tests.test_repair_cli_output::test_the_guard_covers_both_streams",
+   "tests.test_repair_cli_output::test_the_guard_sets_only_the_error_handler_and_not_the_encoding"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "2de21eb74398d9ab13e58e1a7f361644801bb0a0",
+  "subject": "Item 20 \u2014 the send path's 413: no number, and a pointer at the save button (#27)",
+  "src": [
+   "yoto_maker/yoto/client.py"
+  ],
+  "src_lines": 122,
+  "tests": [
+   "tests/test_send_size_limits.py",
+   "tests/test_yoto_client.py"
+  ],
+  "runnable": [
+   "tests/test_send_size_limits.py",
+   "tests/test_yoto_client.py"
+  ],
+  "f2p": [
+   "tests.test_send_size_limits::test_413_elsewhere_no_longer_claims_a_ceiling_it_cannot_vouch_for",
+   "tests.test_send_size_limits::test_413_on_a_track_upload_uses_the_per_track_message",
+   "tests.test_send_size_limits::test_an_expired_sign_in_during_a_track_upload_still_says_reconnect",
+   "tests.test_send_size_limits::test_auth_failures_still_say_the_sign_in_expired[401]",
+   "tests.test_send_size_limits::test_auth_failures_still_say_the_sign_in_expired[403]",
+   "tests.test_send_size_limits::test_create_card_names_the_refused_track",
+   "tests.test_send_size_limits::test_put_audio_sends_every_byte_with_an_explicit_content_length",
+   "tests.test_send_size_limits::test_put_audio_streams_the_file_and_never_materialises_it",
+   "tests.test_send_size_limits::test_put_audio_turns_a_failed_upload_into_a_yoto_error",
+   "tests.test_send_size_limits::test_send_done_is_hidden_at_runtime_before_the_error_can_render",
+   "tests.test_send_size_limits::test_server_errors_still_name_what_we_were_doing",
+   "tests.test_send_size_limits::test_the_generic_413_is_no_longer_a_dead_end",
+   "tests.test_send_size_limits::test_the_pointer_is_not_conditioned_on_file_type",
+   "tests.test_send_size_limits::test_the_pointer_promises_nothing_about_size",
+   "tests.test_send_size_limits::test_the_pointer_quotes_the_button_label_that_ships",
+   "tests.test_send_size_limits::test_the_save_button_really_is_below_the_send_error",
+   "tests.test_send_size_limits::test_the_two_links_of_4b4_row_2_that_do_hold",
+   "tests.test_send_size_limits::test_timeouts_are_unchanged",
+   "tests.test_send_size_limits::test_too_big_never_leaks_out_of_the_413_branch[401-sign-in-expired]",
+   "tests.test_send_size_limits::test_too_big_never_leaks_out_of_the_413_branch[403-sign-in-expired]",
+   "tests.test_send_size_limits::test_too_big_never_leaks_out_of_the_413_branch[500-retry-is-the-recovery]",
+   "tests.test_send_size_limits::test_too_big_never_leaks_out_of_the_413_branch[503-retry-is-the-recovery]",
+   "tests.test_send_size_limits::test_too_big_never_leaks_out_of_the_413_branch[timeout-retry]",
+   "tests.test_send_size_limits::test_too_big_never_leaks_out_of_the_413_branch[transport-retry]",
+   "tests.test_send_size_limits::test_track_too_big_falls_back_when_no_title_is_known",
+   "tests.test_send_size_limits::test_track_too_big_is_copy_md_10_1_verbatim",
+   "tests.test_send_size_limits::test_track_too_big_is_not_even_given_a_size",
+   "tests.test_send_size_limits::test_track_too_big_names_the_track_and_prints_no_number_at_all",
+   "tests.test_yoto_client::test_create_card_degrades_when_transcoded_info_missing",
+   "tests.test_yoto_client::test_create_card_happy_path",
+   "tests.test_yoto_client::test_create_card_requires_tracks",
+   "tests.test_yoto_client::test_format_fallback_is_logged",
+   "tests.test_yoto_client::test_icon_upload_best_effort",
+   "tests.test_yoto_client::test_no_warning_when_transcoded_format_is_present",
+   "tests.test_yoto_client::test_poll_transcode_returns_none_info_when_absent",
+   "tests.test_yoto_client::test_poll_transcode_returns_sha_and_info",
+   "tests.test_yoto_client::test_transcoded_format_degrades_to_none",
+   "tests.test_yoto_client::test_transcoded_format_returns_opus_for_live_shape",
+   "tests.test_yoto_client::test_upload_url_failure_is_friendly"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "c13673efe4a72daf6d573e37adc5564ad4deff6d",
+  "subject": "chore(release): v0.1.12 \u2014 log the silent format fallback, bump version",
+  "src": [
+   "yoto_maker/__init__.py",
+   "yoto_maker/yoto/client.py"
+  ],
+  "src_lines": 17,
+  "tests": [
+   "tests/test_yoto_client.py"
+  ],
+  "runnable": [
+   "tests/test_yoto_client.py"
+  ],
+  "f2p": [
+   "tests.test_yoto_client::test_format_fallback_is_logged"
+  ],
+  "p2p": 10,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "cf7bb6a68cb98fb435104b811402bab443a0ec96",
+  "subject": "fix(repair): address pre-merge review (blocked-before-empty; icon verify parity)",
+  "src": [
+   "yoto_maker/yoto/repair.py"
+  ],
+  "src_lines": 7,
+  "tests": [
+   "tests/test_repair.py"
+  ],
+  "runnable": [
+   "tests/test_repair.py"
+  ],
+  "f2p": [
+   "tests.test_repair::test_card_level_icon_problem_reports_blocked_not_empty"
+  ],
+  "p2p": 43,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "edc3c6d9b0ac4be374e93b2af572c0b045589086",
+  "subject": "fix(repair): canonicalize display.icon16x16 to yoto:#<mediaId> before POST",
+  "src": [
+   "yoto_maker/yoto/repair.py"
+  ],
+  "src_lines": 154,
+  "tests": [
+   "tests/test_repair.py"
+  ],
+  "runnable": [
+   "tests/test_repair.py"
+  ],
+  "f2p": [
+   "tests.test_repair::test_backup_written_before_any_post",
+   "tests.test_repair::test_canonical_icon_canonicalizes_resolved_and_leaves_canonical",
+   "tests.test_repair::test_canonicalize_body_media_refs_rewrites_tracks_and_icons",
+   "tests.test_repair::test_canonicalize_enforces_fragment_path_agreement",
+   "tests.test_repair::test_canonicalize_extracts_sha_from_fragment",
+   "tests.test_repair::test_canonicalize_from_path_when_no_fragment",
+   "tests.test_repair::test_canonicalize_leaves_already_canonical_ref_untouched",
+   "tests.test_repair::test_canonicalize_unrecognized_form_is_an_error",
+   "tests.test_repair::test_corrector_sets_only_format_everything_else_byte_identical",
+   "tests.test_repair::test_dry_run_issues_no_post",
+   "tests.test_repair::test_empty_card_reports_empty_not_already",
+   "tests.test_repair::test_extract_media_id_from_resolved_icon_url",
+   "tests.test_repair::test_extract_media_id_rejects_wrong_length",
+   "tests.test_repair::test_get_card_unwraps_card_envelope",
+   "tests.test_repair::test_icon_problems_flags_only_unextractable",
+   "tests.test_repair::test_icons_canonicalized_in_post_body",
+   "tests.test_repair::test_idempotent_already_opus_no_post",
+   "tests.test_repair::test_mixed_card_canonicalizes_all_tracks_including_already_opus",
+   "tests.test_repair::test_post_body_uses_canonical_refs_not_resolved_urls",
+   "tests.test_repair::test_probe_reads_opus_content_type",
+   "tests.test_repair::test_probe_rejects_non_opus",
+   "tests.test_repair::test_probe_sniffs_ogg_opus_magic_when_content_type_is_generic",
+   "tests.test_repair::test_probe_soft_fails_when_artifact_unreadable",
+   "tests.test_repair::test_real_fixture_canonicalizes_track_and_icon",
+   "tests.test_repair::test_real_fixture_pins_shape_trackurl_and_format",
+   "tests.test_repair::test_resolve_targets_matches_exact_title",
+   "tests.test_repair::test_resolve_targets_passes_card_ids_through",
+   "tests.test_repair::test_resolve_targets_refuses_ambiguous_title",
+   "tests.test_repair::test_rollback_posts_canonical_refs_not_resolved_urls",
+   "tests.test_repair::test_rollback_reposts_backup_in_place",
+   "tests.test_repair::test_unextractable_icon_blocks_whole_card_no_post",
+   "tests.test_repair::test_unextractable_sha_blocks_whole_card_no_post",
+   "tests.test_repair::test_unprobeable_or_non_opus_track_skips_whole_card_no_post",
+   "tests.test_repair::test_unresolvable_artifact_url_blocks_card",
+   "tests.test_repair::test_update_card_injects_cardid_and_posts_content",
+   "tests.test_repair::test_verify_catches_a_changed_artifact_resource",
+   "tests.test_repair::test_verify_catches_an_unexpected_extra_field_change",
+   "tests.test_repair::test_verify_fails_when_the_sha_actually_changes",
+   "tests.test_repair::test_verify_ignores_a_bumped_content_version",
+   "tests.test_repair::test_verify_passes_across_rotated_prefix_and_signature_same_sha",
+   "tests.test_repair::test_verify_passes_when_only_format_changed",
+   "tests.test_repair::test_write_uncertain_when_post_errors_after_backup"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "e8e2c0893e3fda2f92c0e3b127a588e93ff01f54",
+  "subject": "fix(repair): address pre-merge review (MEDIUM icon guard, LOW verify agreement)",
+  "src": [
+   "yoto_maker/yoto/repair.py"
+  ],
+  "src_lines": 73,
+  "tests": [
+   "tests/test_repair.py"
+  ],
+  "runnable": [
+   "tests/test_repair.py"
+  ],
+  "f2p": [
+   "tests.test_repair::test_signed_chapter_level_icon_also_blocks",
+   "tests.test_repair::test_signed_icon_blocks_whole_card_no_post"
+  ],
+  "p2p": 37,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "13675d4deac7b4005493c872d27593677a32c172",
+  "subject": "fix(repair): address pre-merge review (HIGH #2, MEDIUM #3/#4; HIGH #1 mitigated)",
+  "src": [
+   "yoto_maker/yoto/client.py",
+   "yoto_maker/yoto/repair.py"
+  ],
+  "src_lines": 55,
+  "tests": [
+   "tests/test_repair.py"
+  ],
+  "runnable": [
+   "tests/test_repair.py"
+  ],
+  "f2p": [
+   "tests.test_repair::test_empty_card_reports_empty_not_already",
+   "tests.test_repair::test_verify_ignores_a_bumped_content_version",
+   "tests.test_repair::test_write_uncertain_when_post_errors_after_backup"
+  ],
+  "p2p": 20,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "0de7cf1d695b6d878c2f2339a3e76ed83b98f31c",
+  "subject": "feat(yoto): advertise Yoto's true transcoded format on the card",
+  "src": [
+   "yoto_maker/yoto/client.py"
+  ],
+  "src_lines": 40,
+  "tests": [
+   "tests/test_yoto_client.py"
+  ],
+  "runnable": [
+   "tests/test_yoto_client.py"
+  ],
+  "f2p": [
+   "tests.test_yoto_client::test_create_card_degrades_when_transcoded_info_missing",
+   "tests.test_yoto_client::test_create_card_happy_path",
+   "tests.test_yoto_client::test_create_card_requires_tracks",
+   "tests.test_yoto_client::test_icon_upload_best_effort",
+   "tests.test_yoto_client::test_poll_transcode_returns_none_info_when_absent",
+   "tests.test_yoto_client::test_poll_transcode_returns_sha_and_info",
+   "tests.test_yoto_client::test_transcoded_format_degrades_to_none",
+   "tests.test_yoto_client::test_transcoded_format_returns_opus_for_live_shape",
+   "tests.test_yoto_client::test_upload_url_failure_is_friendly"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "3502bb80914eb8a3a9bbb775279e759fcfa111cc",
+  "subject": "fix(ui): UAT fixes for the upload batch (Item B)",
+  "src": [
+   "yoto_maker/server/static/app.js"
+  ],
+  "src_lines": 53,
+  "tests": [
+   "tests/test_multi_upload_markup.py"
+  ],
+  "runnable": [
+   "tests/test_multi_upload_markup.py"
+  ],
+  "f2p": [
+   "tests.test_multi_upload_markup::test_retry_button_is_inside_the_transient_group_not_after_the_box",
+   "tests.test_multi_upload_markup::test_retry_owes_the_reorder_before_reentering_runbatch",
+   "tests.test_multi_upload_markup::test_youtube_add_disables_the_file_picker_too"
+  ],
+  "p2p": 23,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "86eafe51450a7b043320a76ed3a3865e96241320",
+  "subject": "fix(ui): pre-merge review fixes for the upload batch (Item B)",
+  "src": [
+   "yoto_maker/server/static/app.js"
+  ],
+  "src_lines": 16,
+  "tests": [
+   "tests/test_multi_upload_markup.py"
+  ],
+  "runnable": [
+   "tests/test_multi_upload_markup.py"
+  ],
+  "f2p": [
+   "tests.test_multi_upload_markup::test_cancel_is_scoped_to_the_file_batch_not_youtube",
+   "tests.test_multi_upload_markup::test_the_batch_skip_guard_resets_per_invocation_not_the_sticky_flag"
+  ],
+  "p2p": 21,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "7956b595e49b4aff1316972b70475e654f0d09dd",
+  "subject": "feat(auth): block sign-in when the resolved Client ID is invalid",
+  "src": [
+   "yoto_maker/yoto/auth.py"
+  ],
+  "src_lines": 17,
+  "tests": [
+   "tests/test_client_id_validation.py"
+  ],
+  "runnable": [
+   "tests/test_client_id_validation.py"
+  ],
+  "f2p": [
+   "tests.test_client_id_validation::test_start_login_refuses_an_invalid_client_id",
+   "tests.test_client_id_validation::test_the_gate_has_no_tier_condition[a b c]",
+   "tests.test_client_id_validation::test_the_gate_has_no_tier_condition[http://x/y]",
+   "tests.test_client_id_validation::test_the_gate_has_no_tier_condition[<email>]"
+  ],
+  "p2p": 34,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "5deb7d908c50f2084455615d6e187ff5773817da",
+  "subject": "feat(api): refuse an invalid Client ID before the write and logout",
+  "src": [
+   "yoto_maker/server/app.py",
+   "yoto_maker/yoto/auth.py"
+  ],
+  "src_lines": 48,
+  "tests": [
+   "tests/test_client_id_validation.py"
+  ],
+  "runnable": [
+   "tests/test_client_id_validation.py"
+  ],
+  "f2p": [
+   "tests.test_client_id_validation::test_every_invalid_reason_reaches_the_client[http://127.0.0.1:8777/yoto/callback-url]",
+   "tests.test_client_id_validation::test_every_invalid_reason_reaches_the_client[someone@example.com-email]",
+   "tests.test_client_id_validation::test_every_invalid_reason_reaches_the_client[two words here-spaces]",
+   "tests.test_client_id_validation::test_every_invalid_reason_reaches_the_client[value3-too_long]",
+   "tests.test_client_id_validation::test_saving_an_email_is_refused",
+   "tests.test_client_id_validation::test_the_refusal_runs_BEFORE_the_write_and_BEFORE_logout"
+  ],
+  "p2p": 27,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "7a4ddd7e0ed8532e7ce64129af571ee9f54b9a15",
+  "subject": "feat(api): surface the Client ID verdict and a config summary",
+  "src": [
+   "yoto_maker/server/app.py",
+   "yoto_maker/yoto/__init__.py",
+   "yoto_maker/yoto/auth.py"
+  ],
+  "src_lines": 31,
+  "tests": [
+   "tests/test_client_id_validation.py"
+  ],
+  "runnable": [
+   "tests/test_client_id_validation.py"
+  ],
+  "f2p": [
+   "tests.test_client_id_validation::test_redirect_uri_is_not_a_frontend_constant",
+   "tests.test_client_id_validation::test_status_carries_the_verdict_and_the_config_summary"
+  ],
+  "p2p": 24,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "6024fd1d1fe25a9785baf946dec82be9ab5a311b",
+  "subject": "feat(config): classify a Client ID as ok / unusual / invalid",
+  "src": [
+   "yoto_maker/config.py"
+  ],
+  "src_lines": 75,
+  "tests": [
+   "tests/test_client_id_validation.py"
+  ],
+  "runnable": [
+   "tests/test_client_id_validation.py"
+  ],
+  "f2p": [
+   "tests.test_client_id_validation::test_an_email_inside_a_url_reports_email",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[   -length]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[-length]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[127.0.0.1:8777-url]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[<script>alert(1)</script>-url]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[None-length]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[a8OGO6EfbWit5tDU UrOz0g49s49NQoU1-spaces]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[a8OGO6EfbWit\\n5tDUUrOz0g49s49-spaces]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[http://127.0.0.1:8777/yoto/callback-url]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[<email>-email]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[some/path-url]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[someone@example.co.uk-email]",
+   "tests.test_client_id_validation::test_deny_list_values_are_invalid[value8-too_long]",
+   "tests.test_client_id_validation::test_narrow_deny_list_leaves_these_usable[123-abc.apps.googleusercontent.com]",
+   "tests.test_client_id_validation::test_narrow_deny_list_leaves_these_usable[a8OGO6Ef-bWit-5tDU-UrOz-0g49s49NQoU1]",
+   "tests.test_client_id_validation::test_narrow_deny_list_leaves_these_usable[a8OGO6Ef_bWit_5tDUUrOz0g49s49NQoU]",
+   "tests.test_client_id_validation::test_narrow_deny_list_leaves_these_usable[a8OGO6EfbWit5tDUU]",
+   "tests.test_client_id_validation::test_narrow_deny_list_leaves_these_usable[a8OGO6EfbWit5tDUUrOz0g49s49NQoU1EXTRA40CHAR]",
+   "tests.test_client_id_validation::test_narrow_deny_list_leaves_these_usable[yotoplay.com]",
+   "tests.test_client_id_validation::test_surrounding_whitespace_is_trimmed_not_rejected",
+   "tests.test_client_id_validation::test_the_32_char_rule_is_advice_and_never_hard_blocks",
+   "tests.test_client_id_validation::test_the_shipped_default_scores_ok",
+   "tests.test_client_id_validation::test_the_test_suites_own_client_id_is_not_blocked",
+   "tests.test_client_id_validation::test_verdict_and_reason_are_only_meaningful_as_a_pair"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "ff3a6b259459808f9effb7d99bedcd6408f09d79",
+  "subject": "fix(ui): surface HTTPException messages through api()",
+  "src": [
+   "yoto_maker/server/app.py",
+   "yoto_maker/server/static/app.js"
+  ],
+  "src_lines": 18,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_httpexception_reaches_user.py"
+  ],
+  "runnable": [
+   "tests/test_httpexception_reaches_user.py"
+  ],
+  "f2p": [
+   "tests.test_httpexception_reaches_user::test_api_surfaces_detail_and_string_guards_it"
+  ],
+  "p2p": 1,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "75cbf8c0889f5cd216a17d32c024631fb14e015d",
+  "subject": "feat: show the Client ID in effect, with a Show the whole thing disclosure",
+  "src": [
+   "yoto_maker/config.py",
+   "yoto_maker/server/static/app.js",
+   "yoto_maker/yoto/auth.py"
+  ],
+  "src_lines": 166,
+  "tests": [
+   "tests/test_api.py",
+   "tests/test_models_and_settings.py"
+  ],
+  "runnable": [
+   "tests/test_api.py",
+   "tests/test_models_and_settings.py"
+  ],
+  "f2p": [
+   "tests.test_api::test_status_full_equals_masked_for_a_short_saved_value",
+   "tests.test_api::test_status_omits_the_full_client_id_when_builtin",
+   "tests.test_api::test_status_reports_the_full_client_id_when_saved",
+   "tests.test_api::test_status_reports_the_full_client_id_when_set_by_env",
+   "tests.test_models_and_settings::test_connection_status_hides_the_full_client_id_for_builtin",
+   "tests.test_models_and_settings::test_connection_status_reports_the_full_client_id_for_env",
+   "tests.test_models_and_settings::test_resolve_client_id_with_source_matches_the_two_single_getters"
+  ],
+  "p2p": 36,
+  "base_collects": true,
+  "ref_failures": [
+   "tests.test_api::test_emoji_list_and_set",
+   "tests.test_api::test_upload_filename_cannot_escape"
+  ]
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "f300bc0738f099a954226a2a2f4c693a16eaa5bc",
+  "subject": "feat(api): POST /api/yoto/check, friendly AuthError handler, logout on Client ID change",
+  "src": [
+   "yoto_maker/server/app.py"
+  ],
+  "src_lines": 58,
+  "tests": [
+   "tests/test_api.py"
+  ],
+  "runnable": [
+   "tests/test_api.py"
+  ],
+  "f2p": [
+   "tests.test_api::test_check_reports_broken",
+   "tests.test_api::test_check_reports_connected",
+   "tests.test_api::test_check_reports_not_connected_with_no_saved_sign_in",
+   "tests.test_api::test_check_reports_unknown_when_offline",
+   "tests.test_api::test_deleting_the_client_id_reverts_and_signs_out",
+   "tests.test_api::test_deleting_when_nothing_is_saved_is_harmless",
+   "tests.test_api::test_saving_a_client_id_signs_the_user_out"
+  ],
+  "p2p": 17,
+  "base_collects": true,
+  "ref_failures": [
+   "tests.test_api::test_emoji_list_and_set",
+   "tests.test_api::test_upload_filename_cannot_escape"
+  ]
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "cfd85ad2a7535300dd1efb7c4bcc26a8e5e12415",
+  "subject": "feat(auth): distinguish offline from rejected, add timeboxed check_connection()",
+  "src": [
+   "yoto_maker/yoto/__init__.py",
+   "yoto_maker/yoto/auth.py"
+  ],
+  "src_lines": 61,
+  "tests": [
+   "tests/test_yoto_auth.py"
+  ],
+  "runnable": [
+   "tests/test_yoto_auth.py"
+  ],
+  "f2p": [
+   "tests.test_yoto_auth::test_check_connection_broken_when_saved_sign_in_has_no_refresh_token",
+   "tests.test_yoto_auth::test_check_connection_broken_when_yoto_rejects",
+   "tests.test_yoto_auth::test_check_connection_connected_after_successful_refresh",
+   "tests.test_yoto_auth::test_check_connection_not_connected_when_nothing_saved",
+   "tests.test_yoto_auth::test_check_connection_passes_its_timeout_through",
+   "tests.test_yoto_auth::test_check_connection_unknown_on_timeout",
+   "tests.test_yoto_auth::test_check_connection_unknown_when_offline",
+   "tests.test_yoto_auth::test_network_failure_raises_auth_network_error",
+   "tests.test_yoto_auth::test_rejection_raises_plain_auth_error"
+  ],
+  "p2p": 6,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "05d85b20bd1b8490bd8dcd2ab0c2e3b21c60f077",
+  "subject": "feat(config): report Client ID source and mask from one precedence chain",
+  "src": [
+   "yoto_maker/config.py",
+   "yoto_maker/yoto/auth.py"
+  ],
+  "src_lines": 64,
+  "tests": [
+   "tests/test_models_and_settings.py"
+  ],
+  "runnable": [
+   "tests/test_models_and_settings.py"
+  ],
+  "f2p": [
+   "tests.test_models_and_settings::test_client_id_source_ignores_blank_values",
+   "tests.test_models_and_settings::test_client_id_source_tracks_the_same_chain",
+   "tests.test_models_and_settings::test_connection_status_reports_source_and_mask",
+   "tests.test_models_and_settings::test_mask_client_id"
+  ],
+  "p2p": 6,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "ead5b2513b81cd78caa9200b9f57ccb32b408055",
+  "subject": "feat(settings): add delete() so a saved Client ID can be cleared",
+  "src": [
+   "yoto_maker/settings.py"
+  ],
+  "src_lines": 25,
+  "tests": [
+   "tests/test_models_and_settings.py"
+  ],
+  "runnable": [
+   "tests/test_models_and_settings.py"
+  ],
+  "f2p": [
+   "tests.test_models_and_settings::test_settings_delete_leaves_other_keys_alone",
+   "tests.test_models_and_settings::test_settings_delete_removes_saved_key"
+  ],
+  "p2p": 4,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "91e0f5f5c1a485f1bebf3ec6805adf3f6947ab51",
+  "subject": "feat: adjust label picture with pan + zoom (crop editor) [v0.1.7]",
+  "src": [
+   "yoto_maker/__init__.py",
+   "yoto_maker/images/__init__.py",
+   "yoto_maker/images/picture.py",
+   "yoto_maker/server/app.py",
+   "yoto_maker/server/draft.py",
+   "yoto_maker/server/static/app.js"
+  ],
+  "src_lines": 235,
+  "tests": [
+   "tests/test_api.py"
+  ],
+  "runnable": [
+   "tests/test_api.py"
+  ],
+  "f2p": [
+   "tests.test_api::test_picture_crop_and_source",
+   "tests.test_api::test_picture_crop_without_source_errors"
+  ],
+  "p2p": 13,
+  "base_collects": true,
+  "ref_failures": [
+   "tests.test_api::test_upload_filename_cannot_escape"
+  ]
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "09034027b320e22efb12d410ca93f444a6e2862d",
+  "subject": "fix: auto-split long audio into tracks; longer transcode poll [v0.1.6]",
+  "src": [
+   "yoto_maker/__init__.py",
+   "yoto_maker/audio/normalize.py",
+   "yoto_maker/server/app.py",
+   "yoto_maker/yoto/client.py"
+  ],
+  "src_lines": 166,
+  "tests": [
+   "tests/test_audio_images_labels.py"
+  ],
+  "runnable": [
+   "tests/test_audio_images_labels.py"
+  ],
+  "f2p": [
+   "tests.test_audio_images_labels::test_split_audio_long_file_splits",
+   "tests.test_audio_images_labels::test_split_audio_short_file_passthrough"
+  ],
+  "p2p": 9,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "5277e2a1d60bc2aab47ddbd9d2f5b7fb248be8b2",
+  "subject": "fix: Yoto upload timeout + per-track icons; feat: auto-update [v0.1.5]",
+  "src": [
+   "yoto_maker/__init__.py",
+   "yoto_maker/server/static/app.js",
+   "yoto_maker/yoto/client.py"
+  ],
+  "src_lines": 58,
+  "tests": [
+   "tests/test_yoto_client.py"
+  ],
+  "runnable": [
+   "tests/test_yoto_client.py"
+  ],
+  "f2p": [
+   "tests.test_yoto_client::test_create_card_happy_path"
+  ],
+  "p2p": 3,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "610e4a488fb460c36e61c1eed574c49afa2a8daa",
+  "subject": "feat: auto-apply picture from audio on track add",
+  "src": [
+   "yoto_maker/server/app.py"
+  ],
+  "src_lines": 19,
+  "tests": [
+   "tests/test_api.py"
+  ],
+  "runnable": [
+   "tests/test_api.py"
+  ],
+  "f2p": [
+   "tests.test_api::test_auto_apply_picture_from_suggested",
+   "tests.test_api::test_auto_apply_picture_skips_when_no_art_and_when_already_set"
+  ],
+  "p2p": 11,
+  "base_collects": true,
+  "ref_failures": [
+   "tests.test_api::test_upload_filename_cannot_escape"
+  ]
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "9bcc8e87a6226e54395d625aa91852677c00007e",
+  "subject": "fix: bundle ffprobe; SponsorBlock best-effort; friendlier network error [v0.1.3]",
+  "src": [
+   "yoto_maker/__init__.py",
+   "yoto_maker/server/static/app.js",
+   "yoto_maker/sources/youtube.py"
+  ],
+  "src_lines": 92,
+  "tests": [
+   "tests/test_sources.py"
+  ],
+  "runnable": [
+   "tests/test_sources.py"
+  ],
+  "f2p": [
+   "tests.test_sources::test_youtube_sponsorblock_best_effort_retry"
+  ],
+  "p2p": 20,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "6216ad972b4e492c38e71372de786c1cd55a15e8",
+  "subject": "feat: bake in default Yoto Client ID + About popup [v0.1.2]",
+  "src": [
+   "yoto_maker/__init__.py",
+   "yoto_maker/config.py",
+   "yoto_maker/server/static/app.js"
+  ],
+  "src_lines": 26,
+  "tests": [
+   "tests/test_models_and_settings.py"
+  ],
+  "runnable": [
+   "tests/test_models_and_settings.py"
+  ],
+  "f2p": [
+   "tests.test_models_and_settings::test_client_id_resolution_order"
+  ],
+  "p2p": 3,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "1fc698f20708b60f55f9177d4a25a131c2eca9ca",
+  "subject": "feat: skip sponsor/ad segments in YouTube audio (SponsorBlock) [v0.1.1]",
+  "src": [
+   "yoto_maker/__init__.py",
+   "yoto_maker/server/app.py",
+   "yoto_maker/server/static/app.js",
+   "yoto_maker/settings.py",
+   "yoto_maker/sources/youtube.py"
+  ],
+  "src_lines": 67,
+  "tests": [
+   "tests/test_api.py",
+   "tests/test_sources.py"
+  ],
+  "runnable": [
+   "tests/test_api.py",
+   "tests/test_sources.py"
+  ],
+  "f2p": [
+   "tests.test_api::test_remove_sponsors_setting",
+   "tests.test_sources::test_youtube_postprocessors_with_sponsorblock",
+   "tests.test_sources::test_youtube_postprocessors_without_sponsorblock"
+  ],
+  "p2p": 28,
+  "base_collects": true,
+  "ref_failures": [
+   "tests.test_api::test_upload_filename_cannot_escape"
+  ]
+ },
+ {
+  "repo": "yoto-maker",
+  "sha": "bcfe36a33d1874fc1aa70a1de4628e9c100ad33f",
+  "subject": "fix: address code-review findings (security + correctness)",
+  "src": [
+   "yoto_maker/audio/normalize.py",
+   "yoto_maker/autostart.py",
+   "yoto_maker/server/app.py",
+   "yoto_maker/yoto/client.py"
+  ],
+  "src_lines": 119,
+  "tests": [
+   "tests/test_api.py",
+   "tests/test_audio_images_labels.py"
+  ],
+  "runnable": [
+   "tests/test_api.py",
+   "tests/test_audio_images_labels.py"
+  ],
+  "f2p": [
+   "tests.test_api::test_origin_guard_blocks_cross_site",
+   "tests.test_audio_images_labels::test_friendly_format_maps_to_yoto_enum"
+  ],
+  "p2p": 17,
+  "base_collects": true,
+  "ref_failures": [
+   "tests.test_api::test_upload_filename_cannot_escape"
+  ]
+ },
+ {
+  "repo": "grunion-run",
+  "sha": "af6cec0f250d07f4d3ed4e4f30f093a61dead1cd",
+  "subject": "feat(audio): give the music more drive and turn it down",
+  "src": [
+   "src/audio/sound.ts",
+   "src/audio/tunes.ts"
+  ],
+  "src_lines": 72,
+  "tests": [
+   "tests/rules/sound.test.ts"
+  ],
+  "runnable": [
+   "tests/rules/sound.test.ts"
+  ],
+  "f2p": [
+   "tests/rules/sound.test.ts::a tune for every world, each 64 beats and none like another",
+   "tests/rules/sound.test.ts::every tune drives along: brisk, with a bass that never rests"
+  ],
+  "p2p": 2,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "grunion-run",
+  "sha": "f7cc41febdd1966bb42f95e1c9b7cf13135e539c",
+  "subject": "fix: show the ending at Fast, and take back the job that lost the level",
+  "src": [
+   "src/session/session.ts",
+   "src/ui/game.ts",
+   "src/view/follow.ts"
+  ],
+  "src_lines": 40,
+  "tests": [
+   "tests/browser/screens.spec.ts",
+   "tests/rules/follow.test.ts"
+  ],
+  "runnable": [
+   "tests/browser/screens.spec.ts",
+   "tests/rules/follow.test.ts"
+  ],
+  "f2p": [
+   "tests/rules/follow.test.ts::shows the pool once everyone is home, and rests sooner at a faster speed"
+  ],
+  "p2p": 6,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "grunion-run",
+  "sha": "22ea6afa132695bca2f7ff290acf7f2c8579a942",
+  "subject": "fix: act on play-testing of levels 7 to 12",
+  "src": [
+   "src/sim/sim.ts",
+   "src/ui/game.ts",
+   "src/view/follow.ts"
+  ],
+  "src_lines": 71,
+  "tests": [
+   "tests/browser/screens.spec.ts",
+   "tests/rules/follow.test.ts",
+   "tests/rules/jobs.test.ts"
+  ],
+  "runnable": [
+   "tests/browser/screens.spec.ts",
+   "tests/rules/follow.test.ts",
+   "tests/rules/jobs.test.ts"
+  ],
+  "f2p": [
+   "tests/rules/follow.test.ts::for a job that everyone needs, it stays for the next one",
+   "tests/rules/follow.test.ts::the view goes with whoever is given a job, and then back to the front",
+   "tests/rules/jobs.test.ts::Stairs > wherever they start, no gap is left before the wall"
+  ],
+  "p2p": 52,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "grunion-run",
+  "sha": "8e2f2b39a9dd9bd83e07c6114be9ed9af333af7e",
+  "subject": "fix: act on the review of milestones 3 and 4",
+  "src": [
+   "src/ui/app.ts",
+   "src/ui/game.ts",
+   "src/ui/storage.ts",
+   "src/view/follow.ts",
+   "vite.config.ts"
+  ],
+  "src_lines": 91,
+  "tests": [
+   "tests/browser/screens.spec.ts",
+   "tests/browser/sound.spec.ts",
+   "tests/rules/follow.test.ts"
+  ],
+  "runnable": [
+   "tests/browser/screens.spec.ts",
+   "tests/browser/sound.spec.ts",
+   "tests/rules/follow.test.ts"
+  ],
+  "f2p": [
+   "tests/rules/follow.test.ts::a player who moves the view keeps it until they rest and someone gets home",
+   "tests/rules/follow.test.ts::giving a job to the one in front keeps following, and to one further back does not"
+  ],
+  "p2p": 3,
+  "base_collects": true,
+  "ref_failures": []
+ },
+ {
+  "repo": "grunion-run",
+  "sha": "63e29160dff4434253165810e50fe14e85f6a295",
+  "subject": "feat(view): give the fish legs and a proper walk",
+  "src": [
+   "src/session/session.ts",
+   "src/ui/game.ts",
+   "src/view/characters.ts",
+   "src/view/view.ts"
+  ],
+  "src_lines": 180,
+  "tests": [
+   "tests/rules/walk.test.ts"
+  ],
+  "runnable": [
+   "tests/rules/walk.test.ts"
+  ],
+  "f2p": [
+   "tests/rules/walk.test.ts::a foot on the ground stays where it is while the walker moves on",
+   "tests/rules/walk.test.ts::movement between ticks is even at 60 frames a second"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "grunion-run",
+  "sha": "ad954b76b2a0d84c6bb20d53dcaad9a69f794ce9",
+  "subject": "feat(session): add the clock, command log and undo",
+  "src": [
+   "src/session/session.ts"
+  ],
+  "src_lines": 102,
+  "tests": [
+   "tests/rules/session.test.ts"
+  ],
+  "runnable": [
+   "tests/rules/session.test.ts"
+  ],
+  "f2p": [
+   "tests/rules/session.test.ts::events are handed over once",
+   "tests/rules/session.test.ts::the clock > 30 ticks a second, whatever the frame rate",
+   "tests/rules/session.test.ts::the clock > a long stall does not make the game race ahead",
+   "tests/rules/session.test.ts::the clock > fast is 4 times as quick",
+   "tests/rules/session.test.ts::the clock > nothing moves while paused, but jobs can be given",
+   "tests/rules/session.test.ts::the command log > giving up twice counts once, and starts a paused game",
+   "tests/rules/session.test.ts::the command log > keeps only what changed something",
+   "tests/rules/session.test.ts::the command log > nothing is taken once the level is over",
+   "tests/rules/session.test.ts::undo > brings a finished level back to life",
+   "tests/rules/session.test.ts::undo > gives the job back when it goes past the moment it was given",
+   "tests/rules/session.test.ts::undo > goes back 5 seconds, to exactly how things stood",
+   "tests/rules/session.test.ts::undo > playing on after an undo matches the run that was never undone",
+   "tests/rules/session.test.ts::undo > sounds and sparks from the replay are not repeated",
+   "tests/rules/session.test.ts::undo > stops at the start",
+   "tests/rules/session.test.ts::undo > takes a small fraction of real time, even at the end of a level"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ },
+ {
+  "repo": "grunion-run",
+  "sha": "6b5aace9ca5115896a78e66f60b81456990b23af",
+  "subject": "build: set up Vite, strict TypeScript, linting, tests and the gate",
+  "src": [
+   "eslint.config.js",
+   "playwright.config.ts",
+   "src/dom.ts",
+   "src/globals.d.ts",
+   "src/main.ts",
+   "vite.config.ts"
+  ],
+  "src_lines": 101,
+  "tests": [
+   "tests/browser/page.spec.ts",
+   "tests/rules/page.test.ts"
+  ],
+  "runnable": [
+   "tests/browser/page.spec.ts",
+   "tests/rules/page.test.ts"
+  ],
+  "f2p": [
+   "tests/rules/page.test.ts::the page asks for nothing from other sites",
+   "tests/rules/page.test.ts::the page carries the name of the game"
+  ],
+  "p2p": 0,
+  "base_collects": false,
+  "ref_failures": []
+ }
+]

@@ -1,0 +1,21 @@
+repo = "chat-gateway"
+sha = "44c56f2"
+strip = ["docs/superpowers", "docs/BUILDER_QUEUE.md"]
+exclude = []
+prompt = """
+When Google answers an outbound send with an error, both adapters (`adapters/webhook.py` and
+`ChatApiAdapter.send` in `adapters/chat_api.py`) copy part of the response into the exception
+message. We do not control what the server sends back, and it could echo the request URL. A webhook
+URL contains its own credentials, so that would leak them into logs.
+
+Change both so that nothing the server sent, other than the numeric status code, can end up in the
+message. The messages must be exactly:
+
+- `webhook POST failed for <identity name>: HTTP <status> <standard reason phrase>`
+- `Chat API send failed for <identity name>: HTTP <status> <standard reason phrase>`
+
+For example: `webhook POST failed for pm: HTTP 403 Forbidden`.
+
+Leave the messages of `ChatApiAdapter.send_text` exactly as they are; another application depends on
+them.
+"""

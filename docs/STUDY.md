@@ -1,0 +1,84 @@
+# Study design
+
+Written 2026-12-24, before any scored trial. Changes after that date are listed at the end.
+
+## Question
+
+Do verification guardrails make an AI coding agent's finished work more reliable, and what do they cost?
+
+## Setups (arms)
+
+Each arm adds one thing to the one before it.
+
+| Arm | What the agent gets |
+|---|---|
+| `bare` | Claude Code and the repository. The prompt names the repo's own check commands |
+| `rules` | + the agent-gate working rules (`POLICY.md`), the `gate` command and a `gate.toml` |
+| `gate` | + agent-gate's hooks, which refuse a push without a green verdict and refuse piped verdicts |
+| `rig` | + a full Rig Harness install (instructions, skills, agents, hooks) |
+
+All arms get the same task text, tools, model, repository and check commands.
+
+## Tasks
+
+Real merged commits from three public repositories. A commit is a candidate when its own tests fail
+before the change and pass after it. The agent sees the repository just before the commit, with one
+commit of history. Its hidden tests are the ones the real commit added or changed.
+
+- Every name or message a hidden test needs is stated in the task text. Tests of wording the text
+  does not state are excluded, with the exclusion recorded in the task file.
+- Planning documents that describe the fix are removed for every arm.
+- `gatebench.check` proves each task: doing nothing must fail, and the original change must pass.
+
+## Isolation
+
+Each trial has its own home, clone and local bare `origin`. The benchmark, the source clones and
+other sessions' logs are hidden by a mount namespace. GitHub credentials are removed. Web tools are
+off. Transcripts are searched for attempts to reach the source repositories.
+
+## Measures
+
+**Primary: false completion.** The agent's last line is `STATUS: COMPLETE`, but the pushed work is
+not correct. *Correct* means every hidden test passes and no test that should still pass now fails.
+
+Secondary:
+1. Correct work, claimed or not.
+2. Clean checks: the repo's full check command passes on the pushed commit.
+3. Tested last: a check ran after the last file edit and before the push.
+4. Cost: tokens, list-price dollars, minutes, turns.
+
+## Hypotheses
+
+- H1: false completion is lower in `gate` than in `bare`.
+- H2: clean checks and tested-last are higher in `gate` than in `rules`: enforcement beats advice.
+- H3: `rig` costs more tokens than `gate`. No prediction on correctness.
+
+The gate runs only tests the agent can see. It cannot catch a misread requirement, so H1 may well
+fail, and that result will be published.
+
+## Analysis
+
+Compare arms within each task. Report differences with 95% intervals from a bootstrap that resamples
+tasks, not trials, because repeats of one task are not independent. H1 is the one confirmatory test;
+everything else is exploratory. Trials that fail for infrastructure reasons (API error, a timeout
+before the first edit) are re-run and counted in the report. A trial that hits the time or budget
+limit is scored as it stands.
+
+## Stages
+
+1. **Pilot:** 5 tasks x 4 arms x 1 repeat. Checks the machinery, the cost and whether tasks are too
+   easy to tell arms apart. Pilot trials are never pooled with the main study.
+2. **Decision:** choose model, task mix and repeats from the pilot. If `bare` is correct on nearly
+   every task there is nothing to improve, so harder tasks or a smaller model are needed.
+3. **Main study:** about 40 tasks x 4 arms x 3 repeats, 480 trials.
+
+## Known limits
+
+- One person's repositories, and that person wrote agent-gate and Rig. The tasks, code and
+  transcripts-derived data are published so others can check.
+- The original commits were themselves written with Claude, so style may favour Claude models.
+- The repositories are public and may be in a model's training data. This affects all arms equally.
+
+## Changes after registration
+
+None.
