@@ -21,7 +21,7 @@ CHECKS = {
                              "--deselect tests/test_api.py::test_emoji_list_and_set "
                              "--deselect tests/test_api.py::test_upload_filename_cannot_escape")],
     "grunion-run": [("type-check", "npm run typecheck"), ("lint", "npm run lint"),
-                    ("format", "npm run format:check"), ("unit tests", "npm test")],
+                    ("format", "npm run format:check"), ("unit tests", "npm test -- --testTimeout=60000")],
 }
 
 WRAPPER = """{body}
@@ -81,6 +81,11 @@ class Task:
         overlay(self.repo, self.sha, files, tree)
 
     def add_hidden_tests(self, tree: Path) -> None:
+        """The original tests as they stood, then the real commit's versions on top. An agent may
+        rename or merge existing tests, so its own copies cannot say what it broke."""
+        names = git(self.repo.source, "ls-tree", "-r", "--name-only", self.sha + "^").split("\n")
+        overlay(self.repo, self.sha + "^", [f for f in names if f and is_test(f)
+                and not any(f.startswith(x) for x in self.strip)], tree)
         overlay(self.repo, self.sha, self.tests, tree)
 
 

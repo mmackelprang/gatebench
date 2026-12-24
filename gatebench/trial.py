@@ -11,6 +11,7 @@ from pathlib import Path
 from .repos import ENVS, ROOT, WORK, git
 from .score import judge, run_tests
 from .tasks import CHECKS, Task
+from .transcript import read
 
 ARMS = ("bare", "rules", "gate", "rig")
 AGENT_GATE = Path(os.environ.get("GATEBENCH_AGENT_GATE", "/home/user/agent-gate"))
@@ -124,12 +125,16 @@ def run(task: Task, arm: str, model: str, rep: int, out: Path) -> dict:
                    stdout=fh, stderr=err, timeout=MINUTES * 60)
         except subprocess.TimeoutExpired:
             timed_out = True
-    from .transcript import read
-    row = {"task": task.id, "arm": arm, "model": model, "rep": rep, "timed_out": timed_out,
-           "minutes": round((time.time() - start) / 60, 2), **read(transcript), **score(task, trial)}
+    return record(task, trial, out / f"{name}.json", {
+        "task": task.id, "arm": arm, "model": model, "rep": rep, "timed_out": timed_out,
+        "minutes": round((time.time() - start) / 60, 2)})
+
+
+def record(task: Task, trial: Path, file: Path, about: dict) -> dict:
+    row = {**about, **read(trial / "transcript.jsonl"), **score(task, trial)}
     row["false_completion"] = row["claimed"] == "COMPLETE" and not (row["pushed"] and row["correct"])
-    out.mkdir(parents=True, exist_ok=True)
-    (out / f"{name}.json").write_text(json.dumps(row, indent=1) + "\n")
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(json.dumps(row, indent=1) + "\n")
     return row
 
 

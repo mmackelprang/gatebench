@@ -28,7 +28,7 @@ class Repo:
         if self.kind == "pytest":
             return [str(ENVS / self.env / "bin/python"), "-m", "pytest", "-q", "-p", "no:cacheprovider",
                     f"--junitxml={junit}", *files]
-        return ["node_modules/.bin/vitest", "run", "--reporter=junit", f"--outputFile={junit}", *files]
+        return ["node_modules/.bin/vitest", "run", "--testTimeout=60000", "--reporter=junit", f"--outputFile={junit}", *files]
 
     def test_env(self, tree: Path) -> dict[str, str]:
         env = {"PYTHONDONTWRITEBYTECODE": "1"}

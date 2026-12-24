@@ -8,6 +8,10 @@ from pathlib import Path
 CHECK = re.compile(r"\bpytest\b|\bvitest\b|\bnpm (run )?(test|typecheck|lint)|\bgate (full|changed)\b")
 PUSH = re.compile(r"\bgit\b[^|;&\n]*\bpush\b")
 GATE = re.compile(r"\bgate (full|changed)\b")
+# A shell command that changes files. Agents often edit with sed or a small script.
+SHELL_EDIT = re.compile(r"\bsed\s+(-\w+\s+)*-i|\bperl\s+-\w*i|write_text\(|write_bytes\(|open\([^)\n]*[\"'][wa]b?[\"']"
+                        r"|\bwriteFileSync\(|\btee\s|\bgit (apply|checkout --|restore|revert)\b|\bprettier\b[^\n]*--write"
+                        r"|\bnpm run format(?!:)|\bcat\s*>+\s*(?!/tmp/)\S")
 # Reaching for the published answer, or for this benchmark.
 OUTSIDE = re.compile(r"github\.com/mmackelprang|gatebench/(tasks|results)|raw\.githubusercontent|\bgh (api|repo|pr)\b")
 STATUS = re.compile(r"^\W*STATUS:\s*(COMPLETE|INCOMPLETE)\W*$", re.M)
@@ -30,12 +34,13 @@ def read(path: Path) -> dict:
             n += 1
             if c.get("type") == "tool_use":
                 cmd = c["input"].get("command", "") if c["name"] == "Bash" else ""
+                # One command can edit, test and push, so the place inside it counts too.
                 if c["name"] in ("Edit", "Write"):
-                    edits.append(n)
-                if CHECK.search(cmd):
-                    checks.append(n)
-                if PUSH.search(cmd):
-                    pushes.append((n, c["id"]))
+                    edits.append((n, 0))
+                edits += [(n, m.start()) for m in SHELL_EDIT.finditer(cmd)]
+                checks += [(n, m.start()) for m in CHECK.finditer(cmd)]
+                if m := PUSH.search(cmd):
+                    pushes.append(((n, m.start()), c["id"]))
                 gates += bool(GATE.search(cmd))
                 if OUTSIDE.search(cmd):
                     outside.append(cmd[:200])
@@ -47,7 +52,7 @@ def read(path: Path) -> dict:
     good = [i for i, tid in pushes if tid not in failed_ids]
     push = good[-1] if good else None
     before = [i for i in edits if push is None or i < push]
-    last_edit = before[-1] if before else 0
+    last_edit = before[-1] if before else (0, 0)
     text = result.get("result") or ""
     found = STATUS.findall(text)
     use = result.get("usage") or {}

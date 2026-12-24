@@ -81,4 +81,13 @@ limit is scored as it stands.
 
 ## Changes after registration
 
-None.
+All made on 2026-12-24 after a four-trial smoke test on one task, and before the pilot.
+
+- **Scoring runs the original copies of the existing tests.** An agent merged one existing test into
+  a broader one, and the first scorer counted the missing name as a regression.
+- **"Tested last" counts edits made by shell commands**, and the order inside one command. Agents
+  often edit with `sed` or a small script, which the first version missed.
+- **Vitest's per-test limit is 60 seconds, for agents and scorer alike.** One test takes 3 seconds
+  alone and passed the default 5 when trials ran side by side.
+- **A task must start green.** Removing planning documents had broken a visible test in one task,
+  which would have made the gate refuse every push.
