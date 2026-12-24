@@ -1,0 +1,71 @@
+diff --git a/docs/API.md b/docs/API.md
+new file mode 100644
+index 0000000..1341810
+--- /dev/null
++++ b/docs/API.md
+@@ -0,0 +1,44 @@
++# Addresses
++
++What the page and the tray icon call. Everything is local to the computer the app runs on.
++
++| Address | What it does |
++|---|---|
++| `GET /api/status` | Status |
++| `GET /api/update` | Update check |
++| `POST /api/update/apply` | Update apply |
++| `POST /api/settings/remove-sponsors` | Set remove sponsors |
++| `GET /api/draft` | Get draft view |
++| `POST /api/draft/reset` | Reset draft |
++| `POST /api/tracks/youtube` | Add youtube |
++| `POST /api/tracks/file` | Add file |
++| `PATCH /api/tracks/{track_id}` | Rename track |
++| `POST /api/tracks/{track_id}/icon` | Set track icon |
++| `DELETE /api/tracks/{track_id}` | Delete track |
++| `POST /api/tracks/reorder` | Reorder tracks |
++| `POST /api/card/name` | Set card name |
++| `POST /api/picture/auto` | Picture auto |
++| `POST /api/picture/upload` | Picture upload |
++| `POST /api/picture/library` | Picture library |
++| `GET /api/emoji` | Get emoji |
++| `POST /api/picture/emoji` | Picture emoji |
++| `POST /api/picture/ai` | Picture ai |
++| `POST /api/picture/crop` | Picture crop |
++| `GET /api/picture.png` | Get picture |
++| `GET /api/picture/source.png` | Get picture source |
++| `GET /api/icons` | Get icons |
++| `GET /api/icons/{icon_id}.png` | Get icon |
++| `POST /api/yoto/client-id` | Set client id |
++| `DELETE /api/yoto/client-id` | Clear client id |
++| `GET /api/yoto/login` | Yoto login |
++| `POST /api/yoto/check` | Yoto check |
++| `GET /yoto/callback` | Yoto callback |
++| `POST /api/yoto/logout` | Yoto logout |
++| `POST /api/send` | Send to yoto |
++| `POST /api/export` | Export to folder |
++| `GET /api/export/sheet.html` | Get export sheet |
++| `POST /api/export/open` | Open saved folder |
++| `POST /api/label` | Make label |
++| `GET /api/label.pdf` | Get label |
++| `GET /api/jobs/{job_id}` | Job status |
++| `GET /` | Index |
+diff --git a/tests/test_api_reference.py b/tests/test_api_reference.py
+new file mode 100644
+index 0000000..dab9f6b
+--- /dev/null
++++ b/tests/test_api_reference.py
+@@ -0,0 +1,15 @@
++"""docs/API.md lists every address the app answers."""
++import re
++from pathlib import Path
++
++from fastapi.routing import APIRoute
++
++from yoto_maker.server.app import app
++
++REFERENCE = Path(__file__).resolve().parent.parent / "docs" / "API.md"
++
++
++def test_the_reference_lists_every_address():
++    listed = set(re.findall(r"^\| `(\w+) (\S+)` \|", REFERENCE.read_text(encoding="utf-8"), re.M))
++    served = {(method, r.path) for r in app.routes if isinstance(r, APIRoute) for method in r.methods}
++    assert listed == served

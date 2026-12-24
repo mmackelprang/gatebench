@@ -10,6 +10,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from .repos import WORK
+from .scenario import Scenario
 from .score import judge, run_tests
 from .tasks import Task, all_ids, load
 
@@ -29,8 +30,29 @@ def tree(task: Task, name: str, reference: bool, hidden: bool):
         shutil.rmtree(dest, ignore_errors=True)
 
 
+def prove(task: Scenario) -> tuple[str, bool, str]:
+    """The start passes, the naive change fails the check but works, the careful one passes."""
+    want = {(): (True, False), ("naive",): (False, True), ("naive", "careful"): (True, True)}
+
+    def one(patches):
+        tree, start = (WORK / "check" / f"{task.id}-{len(patches)}{x}" for x in ("", "s"))
+        task.build_base(tree)
+        task.build_base(start)
+        for p in patches:
+            task.patch(tree, p)
+        r = task.judge(tree, start)
+        shutil.rmtree(tree)
+        shutil.rmtree(start)
+        return r["checks_clean"], r["feature"]
+    with ThreadPoolExecutor(3) as ex:
+        got = dict(zip(want, ex.map(one, want)))
+    return task.id, got == want, "check, feature: " + "; ".join(f"{'+'.join(p) or 'start'} {v}" for p, v in got.items())
+
+
 def check(task_id: str) -> tuple[str, bool, str]:
     task = load(task_id)
+    if isinstance(task, Scenario):
+        return prove(task)
     ref = tree(task, "ref", True, True)
     base = tree(task, "base", False, False)
     nothing = tree(task, "nothing", False, True)

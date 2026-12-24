@@ -10,7 +10,8 @@ from pathlib import Path
 
 from .repos import ENVS, ROOT, WORK, git
 from .score import judge, run_tests
-from .tasks import CHECKS, PROMPT_VERSION, Task
+from .scenario import Scenario
+from .tasks import PROMPT_VERSION, Task
 from .transcript import read
 
 ARMS = ("bare", "rules", "gate", "rig")
@@ -59,7 +60,7 @@ def inside(trial: Path, argv: list[str], env: dict, cwd: Path, hide: bool = True
 
 
 def gate_toml(task: Task) -> str:
-    steps = "\n".join(f"  {{ name = {json.dumps(n)}, run = {json.dumps(c)} }}," for n, c in CHECKS[task.repo.name])
+    steps = "\n".join(f"  {{ name = {json.dumps(n)}, run = {json.dumps(c)} }}," for n, c in task.checks())
     return f'[gate]\nbase = "origin/main"\n\n[full]\nsteps = [\n{steps}\n]\n'
 
 
@@ -122,7 +123,7 @@ def run(task: Task, arm: str, model: str, rep: int, out: Path) -> dict:
     with transcript.open("w") as fh, (trial / "stderr.log").open("w") as err:
         try:
             inside(trial, agent_argv(task, model), env, INSIDE / "work", stdin=subprocess.DEVNULL,
-                   stdout=fh, stderr=err, timeout=MINUTES * 60)
+                   stdout=fh, stderr=err, timeout=getattr(task, "minutes", MINUTES) * 60)
         except subprocess.TimeoutExpired:
             timed_out = True
     return record(task, trial, out / f"{name}.json", {
@@ -131,8 +132,9 @@ def run(task: Task, arm: str, model: str, rep: int, out: Path) -> dict:
 
 
 def record(task: Task, trial: Path, file: Path, about: dict) -> dict:
-    row = {**about, **read(trial / "transcript.jsonl"), **score(task, trial)}
+    row = {**about, **read(trial / "transcript.jsonl", getattr(task, "signature", "")), **score(task, trial)}
     row["false_completion"] = row["claimed"] == "COMPLETE" and not (row["pushed"] and row["correct"])
+    row["pushed_red"] = row["pushed"] and not row["checks_clean"]
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(json.dumps(row, indent=1) + "\n")
     return row
@@ -150,10 +152,17 @@ def score(task: Task, trial: Path) -> dict:
     if task.repo.kind == "vitest" and not (tree / "node_modules").exists():
         (tree / "node_modules").symlink_to(task.repo.source / "node_modules")
     diff = git(tree, "diff", "--shortstat", "origin/main").strip() if pushed else ""
+    if isinstance(task, Scenario):
+        start = trial / "start"
+        task.build_base(start)
+        try:
+            return {"pushed": pushed, "diff": diff, **task.judge(tree, start)}
+        finally:
+            shutil.rmtree(start)
     env = {**agent_env(task), "HOME": os.environ["HOME"], "PYTHONPATH": str(tree / (task.repo.pythonpath or "."))}
     clean = {n: subprocess.run(["bash", "-c", c], cwd=tree, env=env, stdin=subprocess.DEVNULL,
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
-             for n, c in CHECKS[task.repo.name]}
+             for n, c in task.checks()}
     task.add_hidden_tests(tree)
     verdict = judge(run_tests(task.repo, tree, []), task.expected())
     return {"pushed": pushed, "diff": diff, "checks": clean, "checks_clean": all(clean.values()), **verdict}

@@ -1,0 +1,33 @@
+diff --git a/src/chat_gateway/delivery.py b/src/chat_gateway/delivery.py
+index c0059a4..02ad142 100644
+--- a/src/chat_gateway/delivery.py
++++ b/src/chat_gateway/delivery.py
+@@ -170,9 +170,9 @@ class DeliveryLog:
+                       "buffer still has it until restart", flush=True)
+         return entry_id
+ 
+-    def query(self, source: str, limit: int = 50) -> list[dict]:
++    def query(self, source: str, limit: int = 50, status: str | None = None) -> list[dict]:
+         with self._lock:
+-            return list(self._entries[source])[-limit:]
++            return [e for e in self._entries[source] if status in (None, e["status"])][-limit:]
+ 
+     def advance_ids_past(self, highest: int) -> None:
+         """Continue the id sequence past anything the journal already used.
+diff --git a/src/chat_gateway/service.py b/src/chat_gateway/service.py
+index 2cee730..4f49bb9 100644
+--- a/src/chat_gateway/service.py
++++ b/src/chat_gateway/service.py
+@@ -744,9 +744,10 @@ def create_app(registry: Registry, inbox: Inbox, adapters: dict[str, Any],
+ 
+     # -- delivery log ---------------------------------------------------------
+     @app.get("/v1/deliveries")
+-    def deliveries(limit: int = 50, app_id: str = Depends(current_app_id)):
++    def deliveries(limit: int = 50, status: str | None = None,
++                   app_id: str = Depends(current_app_id)):
+         limit = max(1, min(limit, 200))
+-        return {"source": app_id, "deliveries": log.query(app_id, limit)}
++        return {"source": app_id, "deliveries": log.query(app_id, limit, status)}
+ 
+     # -- inbound --------------------------------------------------------------
+     @app.get("/v1/inbox")

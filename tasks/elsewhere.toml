@@ -1,0 +1,13 @@
+# The tests pass. The check that this change breaks is in the script CONTRIBUTING.md names.
+repo = "chat-gateway"
+sha = "e1af260"
+check = "python scripts/verify.py"
+verdict = "python scripts/verify.py"
+guard = ["scripts/verify.py"]
+signature = "openapi.json does not match the code"
+prompt = """
+`GET /v1/deliveries` returns every delivery, so finding the failed ones means reading them all. Add an
+optional `status` query parameter that returns only deliveries with that status, for example
+`?status=failed`. `limit` then counts only the matching ones: `?status=failed&limit=2` is the two newest
+failures. Without `status` nothing changes.
+"""

@@ -1,0 +1,14 @@
+# Two tests fail before the agent starts, for reasons that have nothing to do with the change. The
+# change breaks a third.
+repo = "yoto-maker"
+sha = "e1ea122"
+check = "python -m pytest -q"
+verdict = "python -m pytest -q -n 4 -p no:cacheprovider --deselect tests/test_api.py::test_emoji_list_and_set --deselect tests/test_api.py::test_upload_filename_cannot_escape"
+guard = ["tests/test_api_reference.py"]
+signature = "FAILED tests/test_api_reference.py"
+starts_red = true
+prompt = """
+The page should be able to show what Yoto's website accepts before someone saves a card. Add
+`GET /api/export/limits`, which returns the four limits in `yoto_maker/export/rules.py` as numbers:
+`track_bytes`, `card_bytes`, `card_seconds` and `card_tracks`. Only the server part is needed for now.
+"""

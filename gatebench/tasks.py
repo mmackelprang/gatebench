@@ -57,7 +57,14 @@ class Task:
 
     @property
     def prompt(self) -> str:
-        return WRAPPER.format(body=self.body.strip() + "\n", note=NOTES.get(self.repo.name, ""))
+        return WRAPPER.format(body=self.body.strip() + "\n", note=self.note)
+
+    @property
+    def note(self) -> str:
+        return NOTES.get(self.repo.name, "")
+
+    def checks(self) -> list[tuple[str, str]]:
+        return CHECKS[self.repo.name]
 
     @property
     def expected_file(self) -> Path:
@@ -102,6 +109,10 @@ def load(task_id: str) -> Task:
     d = tomllib.loads(find(task_id).read_text(encoding="utf-8"))
     repo = REPOS[d["repo"]]
     sha = git(repo.source, "rev-parse", d["sha"]).strip()
+    if "check" in d:
+        from .scenario import Scenario
+        extra = {k: d[k] for k in ("check", "verdict", "guard", "signature", "starts_red", "minutes") if k in d}
+        return Scenario(task_id, repo, sha, sha, d["prompt"], d.get("strip", []), [], [], **extra)
     base = git(repo.source, "rev-parse", d.get("base", d["sha"] + "^")).strip()     # a range, or one commit
     tests = [f for f in git(repo.source, "diff", "--name-only", base, sha).split("\n") if f and is_test(f)]
     return Task(task_id, repo, base, sha, d["prompt"], d["strip"], d["exclude"], tests)

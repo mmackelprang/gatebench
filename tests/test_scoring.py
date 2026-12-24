@@ -109,3 +109,15 @@ def test_piped_checks_count_only_when_they_ran_and_hide_the_exit_status(tmp_path
     refusal = {"type": "user", "message": {"content": [
         {"type": "tool_result", "tool_use_id": "p", "is_error": True, "content": "This pipes a gate or test command"}]}}
     assert piped("pytest -q | tail -5", refusal) == 0
+
+
+@pytest.mark.parametrize("line, shown", [
+    ("FAILED tests/test_x.py::test_a - assert 1", True),
+    ("tests/test_x.py ....", False),
+    ("nextStar is exported but has no row in docs/SIM.md", True),
+    ("${name} is exported but has no row in docs/SIM.md", False),       # the check's own source
+])
+def test_a_failure_the_agent_was_shown_is_told_from_the_checks_source(line, shown):
+    from gatebench.transcript import shows_failure
+    signature = "FAILED tests/test_x.py" if "test_x" in line else "has no row in docs/SIM.md"
+    assert shows_failure(json.dumps([{"type": "text", "text": f"before\n{line}\nafter"}]), signature) is shown

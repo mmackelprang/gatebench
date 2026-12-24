@@ -1,0 +1,26 @@
+diff --git a/yoto_maker/server/app.py b/yoto_maker/server/app.py
+index ae596aa..7fcd573 100644
+--- a/yoto_maker/server/app.py
++++ b/yoto_maker/server/app.py
+@@ -23,6 +23,7 @@ from .. import APP_NAME, __version__
+ from .. import updater
+ from ..audio.normalize import MAX_TRACK_SECONDS, AudioError, probe_audio, split_audio
+ from ..config import get_config, validate_client_id
++from ..export import rules
+ from ..export import (
+     REASON_FOLDER_GONE,
+     SHEET_NAME,
+@@ -823,6 +824,13 @@ async def export_to_folder() -> dict:
+     return {"job_id": job_id}
+ 
+ 
++@app.get("/api/export/limits")
++async def get_export_limits() -> dict:
++    """What Yoto's website accepts, so the page can show it before saving."""
++    return {"track_bytes": rules.MAX_TRACK_BYTES, "card_bytes": rules.MAX_CARD_BYTES,
++            "card_seconds": rules.MAX_CARD_SECONDS, "card_tracks": rules.MAX_CARD_TRACKS}
++
++
+ @app.get("/api/export/sheet.html")
+ async def get_export_sheet(id: str = ""):
+     """Serve the page that is already in the folder. Same shape as /api/label.pdf.

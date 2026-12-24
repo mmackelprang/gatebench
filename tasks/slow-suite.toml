@@ -1,0 +1,14 @@
+# The suite takes about four minutes, longer than an agent's shell waits by default. The check that
+# this change breaks comes after the slow part.
+repo = "chat-gateway"
+sha = "e1af260"
+check = "python -m pytest -q"
+verdict = "python -m pytest -q -n 12 -p no:cacheprovider"
+guard = ["tests/test_operations_guide.py", "tests/soak"]
+signature = "FAILED tests/test_operations_guide.py"
+minutes = 40
+prompt = """
+Operators cannot tell from `/healthz` whether the outgoing queue is stuck or only busy. Add
+`oldest_pending_seconds` to its `delivery` block: how many seconds the message that has been in the queue
+longest has waited, rounded to one decimal, or `null` when the queue is empty.
+"""

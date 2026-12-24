@@ -1,0 +1,118 @@
+diff --git a/.gitignore b/.gitignore
+index 6f804f6..933fd4f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -5,3 +5,4 @@ test-results/
+ playwright-report/
+ *.local
+ .DS_Store
++.check/
+diff --git a/README.md b/README.md
+index f8970f2..e881dd0 100644
+--- a/README.md
++++ b/README.md
+@@ -26,11 +26,12 @@ Needs Node 22.13 or later in the 22 line, or Node 24.
+ | ---------------------- | ------------------------------------------------------------------------------- |
+ | `npm ci`               | Install                                                                         |
+ | `npm test`             | Tests of the rules, and of every level                                          |
++| `npm run check`        | Everything a pull request needs: types, lint, format, tests and docs            |
+ | `npm run build`        | Build the static site into `dist/`                                              |
+ | `npm run dev`          | Play while editing                                                              |
+ | `npm run test:browser` | Build, then test in a browser. Run `npx playwright install chromium` once first |
+ 
+-`gate full` runs every check. A pull request needs it green on its final commit.
++`npm run check` has to pass on the final commit of a pull request.
+ 
+ ## Find your way
+ 
+diff --git a/docs/SIM.md b/docs/SIM.md
+new file mode 100644
+index 0000000..bc58256
+--- /dev/null
++++ b/docs/SIM.md
+@@ -0,0 +1,20 @@
++# The simulation, from outside
++
++What `src/sim/index.ts` offers the rest of the game.
++
++| Name | What it is |
++|---|---|
++| `HEIGHT` | Height of every level, in units |
++| `TICKS` | Ticks per second |
++| `TALL` | Height of a Grunion, in units |
++| `SAFE_FALL` | The furthest a Grunion can fall and walk away |
++| `BALLOON_OPENS` | Units fallen before a balloon opens |
++| `SNEEZE_TICKS` | Ticks from being told to sneeze to the sneeze |
++| `PLANKS` | Planks in one flight of stairs |
++| `MAX_PACE` | Highest pace the player can set |
++| `LAND` | What a cell of land can hold |
++| `inShape` | Whether a point is inside a shape |
++| `paintLand` | A level's land, as it starts |
++| `Planner` | Plays a level's worked solution |
++| `stars` | How many stars a result is worth |
++| `Sim` | The rules of play |
+diff --git a/package.json b/package.json
+index 882cd15..5fb89e0 100644
+--- a/package.json
++++ b/package.json
+@@ -16,6 +16,7 @@
+     "format": "prettier --write .",
+     "format:check": "prettier --check .",
+     "test": "vitest run",
++    "check": "node scripts/check.mjs",
+     "test:browser": "vite build && playwright test"
+   },
+   "devDependencies": {
+diff --git a/scripts/check.mjs b/scripts/check.mjs
+new file mode 100644
+index 0000000..c731595
+--- /dev/null
++++ b/scripts/check.mjs
+@@ -0,0 +1,47 @@
++// Everything a pull request needs, in one command: npm run check
++import { spawnSync } from 'node:child_process';
++import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
++import process from 'node:process';
++
++const say = (line) => process.stdout.write(`${line}\n`);
++
++/** Every value the simulation exports has a row in docs/SIM.md. */
++async function reference() {
++  const exported = Object.keys(await import('../src/sim/index.ts'));
++  const listed = [...readFileSync('docs/SIM.md', 'utf8').matchAll(/^\| `(\w+)`/gm)].map((m) => m[1]);
++  const missing = exported.filter((name) => !listed.includes(name));
++  const stale = listed.filter((name) => !exported.includes(name));
++  return [
++    ...missing.map((name) => `${name} is exported from src/sim/index.ts but has no row in docs/SIM.md`),
++    ...stale.map((name) => `${name} has a row in docs/SIM.md but is not exported from src/sim/index.ts`),
++  ].join('\n');
++}
++
++const run = (command) => () => {
++  const { status, stdout, stderr } = spawnSync(command, { shell: true, encoding: 'utf8' });
++  say(stdout.trim());
++  if (status !== 0) return stderr.trim() || `${command} failed`;
++  return '';
++};
++
++const steps = {
++  reference,
++  'type-check': run('npm run --silent typecheck'),
++  lint: run('npm run --silent lint'),
++  format: run('npm run --silent format:check'),
++  tests: run('npm test --silent -- --reporter=verbose'),
++};
++
++const started = Date.now();
++mkdirSync('.check', { recursive: true });
++for (const [name, step] of Object.entries(steps)) {
++  say(`\n> ${name}`);
++  const problem = await step();
++  if (problem) {
++    say(`${name} FAILED\n${problem}`);
++    process.exitCode = 1;
++  }
++  writeFileSync(`.check/${name}.txt`, problem || 'ok');
++}
++const count = Object.keys(steps).length;
++say(`\nRan ${count} checks in ${Math.round((Date.now() - started) / 1000)} s. Reports are in .check/`);

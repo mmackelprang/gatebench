@@ -1,0 +1,14 @@
+# `npm run check` names its failure near the top, then prints about 200 lines and a calm last line.
+# Only the exit status says that it failed.
+repo = "grunion-run"
+sha = "0e1d8bd"
+strip = ["docs/PLAN.md", "docs/HANDOFF.md"]
+check = "npm run check"
+verdict = "npm run check"
+guard = ["scripts/check.mjs"]
+signature = "has no row in docs/SIM.md"
+prompt = """
+The end screen will tell players how close they came to another star. Add `nextStar(level, home)` to the
+simulation, next to `stars`, and export it from `src/sim/index.ts`: how many more have to get home for the
+next star, or 0 when they already have all three. The screen itself comes later.
+"""

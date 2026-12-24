@@ -121,3 +121,11 @@ After the second pilot (see [PILOT2.md](PILOT2.md)):
 - Hidden tests were excluded in all four tasks after every failure was read by hand. Each reason is in
   the task file. All 32 trials were scored again.
 - Still open, and needed before the main study: tasks in which a failing check is easy to miss.
+
+Before the third pilot, with none of its trials run:
+
+- **The focus changes** from misread requirements to failing checks that are easy to miss. The scenarios,
+  measures and predictions are in [PILOT3.md](PILOT3.md). The first set of harder tasks moved to `tasks/harder/`.
+- **New primary measure: pushed over a failing check.** It uses the repository's own check, so it does not
+  depend on how the original change was written.
+- Unlike earlier tasks, the scenarios are constructed: real repositories with an added situation.

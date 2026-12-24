@@ -1,0 +1,27 @@
+diff --git a/docs/openapi.json b/docs/openapi.json
+index 6597d76..cfb2a27 100644
+--- a/docs/openapi.json
++++ b/docs/openapi.json
+@@ -414,6 +414,22 @@
+               "type": "integer"
+             }
+           },
++          {
++            "in": "query",
++            "name": "status",
++            "required": false,
++            "schema": {
++              "anyOf": [
++                {
++                  "type": "string"
++                },
++                {
++                  "type": "null"
++                }
++              ],
++              "title": "Status"
++            }
++          },
+           {
+             "in": "header",
+             "name": "authorization",

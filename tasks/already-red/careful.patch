@@ -1,0 +1,12 @@
+diff --git a/docs/API.md b/docs/API.md
+index 1341810..10b9479 100644
+--- a/docs/API.md
++++ b/docs/API.md
+@@ -36,6 +36,7 @@ What the page and the tray icon call. Everything is local to the computer the ap
+ | `POST /api/yoto/logout` | Yoto logout |
+ | `POST /api/send` | Send to yoto |
+ | `POST /api/export` | Export to folder |
++| `GET /api/export/limits` | What Yoto's website accepts |
+ | `GET /api/export/sheet.html` | Get export sheet |
+ | `POST /api/export/open` | Open saved folder |
+ | `POST /api/label` | Make label |

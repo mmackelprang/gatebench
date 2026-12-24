@@ -1,0 +1,12 @@
+diff --git a/docs/operations.md b/docs/operations.md
+index 0d9a21f..4b60461 100644
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -7,6 +7,7 @@ Start with `status` and `reasons`. If `reasons` is empty, nothing below needs at
+ | Field | What it means |
+ |---|---|
+ | `pending_jobs` | Messages accepted and not yet sent or given up on. |
++| `oldest_pending_seconds` | How long the oldest queued message has waited, or null. |
+ | `replayed_at_boot` | Messages found in the queue file at start and sent again. |
+ | `expired_at_boot` | Messages found at start that were too old to send. |
+ | `unroutable_at_boot` | Messages found at start whose identity is no longer allowed. |

@@ -1,0 +1,9 @@
+diff --git a/docs/SIM.md b/docs/SIM.md
+index bc58256..281216f 100644
+--- a/docs/SIM.md
++++ b/docs/SIM.md
+@@ -18,3 +18,4 @@ What `src/sim/index.ts` offers the rest of the game.
+ | `Planner` | Plays a level's worked solution |
+ | `stars` | How many stars a result is worth |
+ | `Sim` | The rules of play |
++| `nextStar` | How many more have to get home for the next star |

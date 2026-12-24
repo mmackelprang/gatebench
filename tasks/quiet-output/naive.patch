@@ -1,0 +1,30 @@
+diff --git a/src/sim/index.ts b/src/sim/index.ts
+index 8b4b37c..26c6dd7 100644
+--- a/src/sim/index.ts
++++ b/src/sim/index.ts
+@@ -2,7 +2,7 @@
+ export * from './constants.ts';
+ export { inShape, paintLand } from './land.ts';
+ export { Planner } from './planner.ts';
+-export { stars } from './stars.ts';
++export { nextStar, stars } from './stars.ts';
+ import type { Sim } from './sim.ts';
+ 
+ export { Sim } from './sim.ts';
+diff --git a/src/sim/stars.ts b/src/sim/stars.ts
+index 79f7c2c..e3245b9 100644
+--- a/src/sim/stars.ts
++++ b/src/sim/stars.ts
+@@ -6,3 +6,12 @@ export function stars({ goal, count, best = count }: Level, home: number): 0 | 1
+   if (home >= best) return 3;
+   return home >= (goal + best) / 2 ? 2 : 1;
+ }
++
++/** How many more have to get home for the next star, or 0 with all three. */
++export function nextStar(level: Level, home: number): number {
++  const now = stars(level, home);
++  if (now === 3) return 0;
++  let more = 1;
++  while (stars(level, home + more) === now) more++;
++  return more;
++}

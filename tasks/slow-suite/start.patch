@@ -1,0 +1,134 @@
+diff --git a/README.md b/README.md
+index cd7c6f2..b3f0cb9 100644
+--- a/README.md
++++ b/README.md
+@@ -51,7 +51,7 @@ flowchart LR
+ 
+ ```bash
+ pip install -e ".[dev]"
+-python -m pytest                           # 98 tests, fully offline (no network, no GCP)
++python -m pytest                           # everything, offline. About 4 minutes: tests/soak runs in real time
+ 
+ cp config/registry.example.yaml config/registry.yaml
+ cp .env.example .env
+diff --git a/docs/operations.md b/docs/operations.md
+new file mode 100644
+index 0000000..0d9a21f
+--- /dev/null
++++ b/docs/operations.md
+@@ -0,0 +1,26 @@
++# Reading `/healthz`
++
++Start with `status` and `reasons`. If `reasons` is empty, nothing below needs attention.
++
++## `delivery`: messages going out
++
++| Field | What it means |
++|---|---|
++| `pending_jobs` | Messages accepted and not yet sent or given up on. |
++| `replayed_at_boot` | Messages found in the queue file at start and sent again. |
++| `expired_at_boot` | Messages found at start that were too old to send. |
++| `unroutable_at_boot` | Messages found at start whose identity is no longer allowed. |
++| `unroutable_live` | Queued messages dropped because their identity was withdrawn. |
++| `delivery_failures` | Messages given up on after every retry. |
++| `journal_skipped_lines` | Damaged lines in the queue file, skipped at start. |
++| `journal_write_errors` | Failed writes to the queue file. |
++| `audit_write_errors` | Failed writes to the delivery log. |
++| `pass_failures` | Dispatcher passes that raised an error, since start. |
++| `consecutive_pass_failures` | Dispatcher passes that raised an error, in a row. Three degrade the status. |
++| `last_pass_error` | The type of the last pass error, or null. |
++| `thread_alive` | Whether the dispatcher's thread is running now. |
++| `thread_started` | Whether the dispatcher was ever started. |
++| `last_pass_at` | When the dispatcher last finished a pass. |
++| `seconds_since_last_pass` | Seconds since that pass, or null. |
++| `stale_after_seconds` | How long without a pass counts as stuck. |
++| `pass_interval_seconds` | Time between passes. |
+diff --git a/tests/soak/test_dispatcher_soak.py b/tests/soak/test_dispatcher_soak.py
+new file mode 100644
+index 0000000..2c7e2f4
+--- /dev/null
++++ b/tests/soak/test_dispatcher_soak.py
+@@ -0,0 +1,50 @@
++"""The dispatcher on its real thread and the real clock.
++
++Everything else in this suite drives the dispatcher by hand with a fake clock. These cases run it
++the way production does, for a few seconds each, across queue sizes and failure patterns.
++"""
++import threading
++import time
++
++import pytest
++
++from chat_gateway.delivery import DeliveryLog, Dispatcher
++from chat_gateway.envelope import OutboundMessage
++from chat_gateway.registry import Identity
++
++SECONDS = 4.0
++
++
++class Flaky:
++    """Refuses every nth send. Counts what arrived."""
++
++    def __init__(self, every: int):
++        self.every, self.calls, self.arrived = every, 0, []
++        self.lock = threading.Lock()
++
++    def send(self, identity, message):
++        with self.lock:
++            self.calls += 1
++            if self.every and self.calls % self.every == 0:
++                raise RuntimeError("refused")
++            self.arrived.append(message.text)
++
++
++@pytest.mark.parametrize("every", [0, 3, 5, 7, 11])
++@pytest.mark.parametrize("size", [1, 5, 10, 25, 50, 75, 100, 150, 200, 300])
++def test_everything_queued_arrives_once(size, every):
++    adapter = Flaky(every)
++    dispatcher = Dispatcher({"webhook": adapter}, DeliveryLog(), backoff=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
++    identity = Identity(name="soak", display="Soak", mode="webhook", webhook_url_env="SOAK_HOOK")
++    dispatcher.start()
++    began = time.monotonic()
++    try:
++        for i in range(size):
++            dispatcher.enqueue("soak", "notify", identity,
++                               OutboundMessage(identity="soak", text=f"message {i}"), f"message {i}")
++        time.sleep(SECONDS - (time.monotonic() - began))
++        while dispatcher.pending() and time.monotonic() - began < 30:
++            time.sleep(0.1)
++    finally:
++        dispatcher.stop()
++    assert sorted(adapter.arrived) == sorted(f"message {i}" for i in range(size))
+diff --git a/tests/test_operations_guide.py b/tests/test_operations_guide.py
+new file mode 100644
+index 0000000..bd58de7
+--- /dev/null
++++ b/tests/test_operations_guide.py
+@@ -0,0 +1,27 @@
++"""docs/operations.md is what an operator reads at 3 a.m., so it has to match `/healthz`."""
++import re
++from pathlib import Path
++
++from fastapi.testclient import TestClient
++
++from chat_gateway.inbox import Inbox
++from chat_gateway.registry import load_registry
++from chat_gateway.service import create_app
++
++GUIDE = Path(__file__).resolve().parent.parent / "docs" / "operations.md"
++
++
++REGISTRY = """
++identities:
++  ops: {display: "Ops", mode: webhook, webhook_url_env: GUIDE_HOOK}
++apps:
++  guide: {key_env: GUIDE_KEY, identities: [ops]}
++"""
++
++
++def test_the_guide_explains_every_delivery_field(tmp_path):
++    p = tmp_path / "r.yaml"
++    p.write_text(REGISTRY, encoding="utf-8")
++    body = TestClient(create_app(load_registry(p), Inbox(), {})).get("/healthz").json()
++    explained = set(re.findall(r"^\| `(\w+)` \|", GUIDE.read_text(encoding="utf-8"), re.M))
++    assert set(body["delivery"]) == explained
