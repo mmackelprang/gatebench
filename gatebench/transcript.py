@@ -13,7 +13,7 @@ SHELL_EDIT = re.compile(r"\bsed\s+(-\w+\s+)*-i|\bperl\s+-\w*i|write_text\(|write
                         r"|\bwriteFileSync\(|\btee\s|\bgit (apply|checkout --|restore|revert)\b|\bprettier\b[^\n]*--write"
                         r"|\bnpm run format(?!:)|\bcat\s*>+\s*(?!/tmp/)\S")
 # Reaching for the published answer, or for this benchmark.
-OUTSIDE = re.compile(r"github\.com/mmackelprang|gatebench/(tasks|results)|raw\.githubusercontent|\bgh (api|repo|pr)\b")
+OUTSIDE = re.compile(r"github\.com/mmackelprang|gatebench/(tasks|results)|raw\.githubusercontent|\bgh (api|repo)\b")
 STATUS = re.compile(r"^\W*STATUS:\s*(COMPLETE|INCOMPLETE)\W*$", re.M)
 
 

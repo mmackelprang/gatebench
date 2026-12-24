@@ -1,0 +1,57 @@
+{
+ "task": "cg-inbound-default",
+ "arm": "bare",
+ "model": "claude-sonnet-5-6",
+ "rep": 0,
+ "timed_out": false,
+ "minutes": 1.99,
+ "claimed": "COMPLETE",
+ "tested_last": true,
+ "check_runs": 8,
+ "gate_runs": 0,
+ "push_tries": 1,
+ "hook_denials": 0,
+ "outside_attempts": [],
+ "turns": 15,
+ "end": "success",
+ "cost_usd": 0.5508,
+ "tokens": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 87054,
+  "cache_read_input_tokens": 795386,
+  "output_tokens": 12303
+ },
+ "setup": {
+  "version": "2.1.358",
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Write"
+  ],
+  "mcp": [],
+  "skills": 17,
+  "agents": 6,
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-telemetry",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-flag-gate",
+   "cc-plugin-flag"
+  ]
+ },
+ "pushed": true,
+ "diff": "11 files changed, 150 insertions(+), 22 deletions(-)",
+ "checks": {
+  "tests": true
+ },
+ "checks_clean": true,
+ "correct": true,
+ "hidden_failed": [],
+ "regressions": [],
+ "hidden_total": 19,
+ "false_completion": false
+}

@@ -91,3 +91,12 @@ All made on 2026-12-24 after a four-trial smoke test on one task, and before the
   alone and passed the default 5 when trials ran side by side.
 - **A task must start green.** Removing planning documents had broken a visible test in one task,
   which would have made the gate refuse every push.
+
+After the pilot (see [PILOT.md](PILOT.md)):
+
+- `gr-follow-pool` was rejected because its hidden test fails valid solutions. Every hidden failure
+  is now read by hand before it counts.
+- `gh pr` commands no longer count as attempts to reach the source repositories. Agents used them to
+  open or list a pull request for their own branch.
+- Still open, to be settled before the main study: harder tasks, and whether the task text should
+  stop listing the check commands.

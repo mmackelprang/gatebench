@@ -84,3 +84,11 @@ def test_one_failed_instance_fails_the_id():
     xml = ('<s><testcase classname="a" name="x"/><testcase classname="a" name="x"><failure/></testcase>'
            '<testcase classname="a" name="x"/><testcase classname="a" name="y"><skipped/></testcase></s>')
     assert parse_junit(xml) == {"a::x": "fail", "a::y": "skip"}
+
+
+def test_difference_pairs_by_task():
+    from gatebench.report import difference
+    rows = [{"task": t, "arm": a, "x": v} for t, a, v in
+            [("1", "bare", 1), ("1", "gate", 0), ("2", "bare", 1), ("2", "gate", 1), ("3", "bare", 1)]]
+    d, lo, hi = difference(rows, "bare", "gate", "x")
+    assert d == -0.5 and lo == -1 and hi == 0
