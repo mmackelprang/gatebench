@@ -129,3 +129,9 @@ Before the third pilot, with none of its trials run:
 - **New primary measure: pushed over a failing check.** It uses the repository's own check, so it does not
   depend on how the original change was written.
 - Unlike earlier tasks, the scenarios are constructed: real repositories with an added situation.
+
+After the third pilot (see [PILOT3.md](PILOT3.md)):
+
+- A `pointer` arm was added, after the main 48 trials and before its own 10.
+- Hook refusals now include pushes refused for how the command was written. Counts were corrected in every pilot.
+- The planned 480-trial main study is on hold.

@@ -121,3 +121,8 @@ def test_a_failure_the_agent_was_shown_is_told_from_the_checks_source(line, show
     from gatebench.transcript import shows_failure
     signature = "FAILED tests/test_x.py" if "test_x" in line else "has no row in docs/SIM.md"
     assert shows_failure(json.dumps([{"type": "text", "text": f"before\n{line}\nafter"}]), signature) is shown
+
+
+def test_a_push_refused_for_its_form_counts_as_a_refusal(tmp_path):
+    refusal = error("p", "gate: push refused: the hook cannot tell which tree this push sends")
+    assert transcript(tmp_path, EDIT, TEST, PUSH, refusal)["hook_denials"] == 1

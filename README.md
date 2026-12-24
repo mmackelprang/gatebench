@@ -6,9 +6,15 @@ gatebench gives the same real coding task to Claude Code under four setups, from
 full harness, then checks the pushed work against hidden tests. The headline number is **false
 completion**: how often the agent says "done" when the work is not correct.
 
-> **Status: pilot.** The numbers so far test the machinery. They are not findings.
+> **Status: three pilots done, main study not started.** What they suggest so far, from small samples:
+>
+> - Agents pushed failing work when **nobody had pointed them at the right check**, in 4 of 12 trials. One
+>   line in `CLAUDE.md` naming it did as well as rules, hooks or a full harness: 0 of 10.
+> - **Hidden tests taken from real commits were often unfair.** In the second pilot, 9 of the 11 failures
+>   they reported were valid work.
 
 - [Study design](docs/STUDY.md), written before any scored trial
+- Pilots: [first](docs/PILOT.md), [second](docs/PILOT2.md), [third](docs/PILOT3.md)
 - [Plan](docs/PLAN.md)
 
 ## How a trial works

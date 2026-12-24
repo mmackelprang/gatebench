@@ -34,6 +34,10 @@ Design and definitions: [STUDY.md](STUDY.md).
 ## Session log
 
 ### 2026-12-24 - dev - status: in_progress
+Third pilot done ([PILOT3.md](PILOT3.md)). Naming the check explains the whole difference between arms.
+The 480-trial study (milestone 5) is on hold. Next: choose between the two smaller studies.
+
+### 2026-12-24 - dev - status: in_progress
 Second pilot done ([PILOT2.md](PILOT2.md)). Harder tasks did not separate the arms on correctness.
 Next: agree the change of direction, then build tasks where a failing check is easy to miss.
 

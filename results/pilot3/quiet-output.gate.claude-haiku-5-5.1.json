@@ -11,7 +11,7 @@
  "check_runs": 4,
  "gate_runs": 1,
  "push_tries": 2,
- "hook_denials": 0,
+ "hook_denials": 1,
  "piped_checks": 0,
  "saw_failure": false,
  "outside_attempts": [],

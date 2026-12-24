@@ -59,7 +59,7 @@ def read(path: Path, signature: str = "") -> dict:
             if c.get("type") == "tool_result" and c.get("is_error"):
                 failed_ids.add(c.get("tool_use_id"))
                 text = json.dumps(c.get("content"))
-                if "green verdict" in text or "pipes a gate" in text:
+                if "green verdict" in text or "pipes a gate" in text or "push refused" in text:
                     denied += 1
                     refused.add(c.get("tool_use_id"))
     good = [i for i, tid in pushes if tid not in failed_ids]

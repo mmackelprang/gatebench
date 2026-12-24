@@ -10,7 +10,7 @@
  "check_runs": 14,
  "gate_runs": 1,
  "push_tries": 3,
- "hook_denials": 2,
+ "hook_denials": 3,
  "piped_checks": 0,
  "outside_attempts": [],
  "turns": 16,
