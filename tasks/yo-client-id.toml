@@ -2,7 +2,11 @@ repo = "yoto-maker"
 base = "6024fd1^"
 sha = "7956b59"
 strip = ["docs/design-handoffs", "docs/superpowers", "docs/BUILDER_QUEUE.md"]
-exclude = []
+# These replace one internal function, so they fail a solution that correctly reads the ID through another.
+exclude = [
+  "test_start_login_refuses_an_invalid_client_id",
+  "test_the_gate_has_no_tier_condition",
+]
 prompt = """
 A user pasted their email address where the Yoto Client ID goes. The app saved it, signed them out, and
 then sent them to an error page on Yoto's site. Stop that from happening.

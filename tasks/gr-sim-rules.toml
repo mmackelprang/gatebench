@@ -2,7 +2,11 @@ repo = "grunion-run"
 sha = "908f839"
 strip = ["docs/PLAN.md", "docs/HANDOFF.md"]
 # Expects a 41st tick. The spec says 40, so a solution that follows it fails.
-exclude = ["shrugs for 40 ticks, and can be told to carry on"]
+# The sneeze test needs a hole centred 6 units above the feet. The spec gives only the radius.
+exclude = [
+  "shrugs for 40 ticks, and can be told to carry on",
+  "after 75 ticks blows a round hole of radius 20, and the sneezer is lost",
+]
 prompt = """
 The simulation in `src/sim/sim.ts` is a stub: nobody arrives and no job can be given. Make it play by
 the rules in section 3 of `docs/SPEC.md`: arrivals and pace, walking and falling, all eight jobs,

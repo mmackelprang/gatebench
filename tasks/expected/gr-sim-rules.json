@@ -43,7 +43,6 @@
   "tests/rules/jobs.test.ts::Slope > breaks through",
   "tests/rules/jobs.test.ts::Slope > clinks on sea glass",
   "tests/rules/jobs.test.ts::Slope > goes 2 across for each 1 down, 1 across every 2 ticks",
-  "tests/rules/jobs.test.ts::Sneeze > after 75 ticks blows a round hole of radius 20, and the sneezer is lost",
   "tests/rules/jobs.test.ts::Sneeze > keeps doing its other job until then",
   "tests/rules/jobs.test.ts::Sneeze > leaves sea glass alone",
   "tests/rules/jobs.test.ts::Stairs > a plank past the edge of the world does not wrap round to the other side",

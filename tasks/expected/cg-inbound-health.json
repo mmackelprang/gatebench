@@ -3,12 +3,9 @@
   "tests.test_adapters::test_pubsub_error_carries_status_not_response_body",
   "tests.test_adapters::test_run_loop_counts_poll_failures_and_clears_the_run_on_recovery",
   "tests.test_service::test_healthz_degrades_on_consecutive_poll_failures_and_recovers",
-  "tests.test_service::test_healthz_degrades_when_polls_go_silent_without_failing",
-  "tests.test_service::test_healthz_degrades_when_subscriber_has_never_polled",
   "tests.test_service::test_healthz_degrades_when_the_polling_thread_died",
   "tests.test_service::test_healthz_degrades_when_tier2_is_on_but_no_routing_target",
-  "tests.test_service::test_healthz_reasons_explain_a_degraded_registry",
-  "tests.test_service::test_healthz_staleness_budget_scales_with_a_slow_interval"
+  "tests.test_service::test_healthz_reasons_explain_a_degraded_registry"
  ],
  "regression": [
   "tests.test_adapters::test_a_real_function_name_is_still_accepted_from_the_native_slot",

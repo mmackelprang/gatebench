@@ -12,7 +12,6 @@
   "tests/rules/session.test.ts::undo > gives the job back when it goes past the moment it was given",
   "tests/rules/session.test.ts::undo > goes back 5 seconds, to exactly how things stood",
   "tests/rules/session.test.ts::undo > playing on after an undo matches the run that was never undone",
-  "tests/rules/session.test.ts::undo > sounds and sparks from the replay are not repeated",
   "tests/rules/session.test.ts::undo > stops at the start",
   "tests/rules/session.test.ts::undo > takes a small fraction of real time, even at the end of a level"
  ],

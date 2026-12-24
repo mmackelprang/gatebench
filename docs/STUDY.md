@@ -115,3 +115,9 @@ During the second pilot, after reading its first two failures:
 - One of the 72 hidden tests in `gr-sim-rules` is excluded for every arm. It expects a shrug to last
   41 ticks where the spec says 40, and both failing trials (`gate` and `rules`) had followed the spec.
   All trials of this task are scored again without it.
+
+After the second pilot (see [PILOT2.md](PILOT2.md)):
+
+- Hidden tests were excluded in all four tasks after every failure was read by hand. Each reason is in
+  the task file. All 32 trials were scored again.
+- Still open, and needed before the main study: tasks in which a failing check is easy to miss.

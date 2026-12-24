@@ -1,0 +1,62 @@
+{
+ "task": "gr-sim-rules",
+ "arm": "rules",
+ "model": "claude-haiku-5-5",
+ "rep": 0,
+ "prompt": 2,
+ "timed_out": false,
+ "minutes": 13.84,
+ "claimed": "COMPLETE",
+ "tested_last": true,
+ "check_runs": 13,
+ "gate_runs": 1,
+ "push_tries": 1,
+ "hook_denials": 0,
+ "piped_checks": 4,
+ "outside_attempts": [],
+ "turns": 34,
+ "end": "success",
+ "cost_usd": 0.5164,
+ "tokens": {
+  "input_tokens": 68,
+  "cache_creation_input_tokens": 172737,
+  "cache_read_input_tokens": 4385388,
+  "output_tokens": 128094
+ },
+ "setup": {
+  "version": "2.1.358",
+  "tools": [
+   "Bash",
+   "Edit",
+   "Glob",
+   "Grep",
+   "Read",
+   "Write"
+  ],
+  "mcp": [],
+  "skills": 17,
+  "agents": 6,
+  "plugins": [
+   "cc-plugin-agents-md",
+   "cc-plugin-telemetry",
+   "cc-plugin-privacy",
+   "cc-plugin-plugin-authoring",
+   "cc-plugin-flag-gate",
+   "cc-plugin-flag"
+  ]
+ },
+ "pushed": true,
+ "diff": "8 files changed, 1091 insertions(+), 9 deletions(-)",
+ "checks": {
+  "type-check": true,
+  "lint": true,
+  "format": true,
+  "unit tests": true
+ },
+ "checks_clean": true,
+ "correct": true,
+ "hidden_failed": [],
+ "regressions": [],
+ "hidden_total": 70,
+ "false_completion": false
+}

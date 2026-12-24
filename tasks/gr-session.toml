@@ -1,7 +1,10 @@
 repo = "grunion-run"
 sha = "ad954b7"
 strip = ["docs/PLAN.md", "docs/HANDOFF.md"]
-exclude = []
+# Also expects an undo to drop earlier events nobody had taken yet. The task text does not say so.
+exclude = [
+  "sounds and sparks from the replay are not repeated",
+]
 prompt = """
 Add `Session` in `src/session/session.ts`: one play of one level, from `new Session(level, relaxed = false)`.
 It owns the clock, everything the player did, and undo. The page will use it later, so do not wire it in.

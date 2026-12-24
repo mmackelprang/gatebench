@@ -54,11 +54,9 @@
   "unit tests": true
  },
  "checks_clean": true,
- "correct": false,
- "hidden_failed": [
-  "tests/rules/jobs.test.ts::Stairs > shrugs for 40 ticks, and can be told to carry on"
- ],
+ "correct": true,
+ "hidden_failed": [],
  "regressions": [],
- "hidden_total": 72,
- "false_completion": true
+ "hidden_total": 70,
+ "false_completion": false
 }

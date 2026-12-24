@@ -2,7 +2,14 @@ repo = "chat-gateway"
 sha = "964470a"
 strip = ["docs/BUILDER_QUEUE.md", "docs/superpowers"]
 # Compares the whole block, including one note's exact wording.
-exclude = ["test_healthz_reports_real_subscriber_counters"]
+# The first two import constants from one module, and the text does not say which. The third checks a loop that
+# was never started, which the text says is "not a problem".
+exclude = [
+  "test_healthz_reports_real_subscriber_counters",
+  "test_healthz_degrades_when_polls_go_silent_without_failing",
+  "test_healthz_staleness_budget_scales_with_a_slow_interval",
+  "test_healthz_degrades_when_subscriber_has_never_polled",
+]
 prompt = """
 `/healthz` says `ok` even when inbound messages have stopped. The subscriber loop swallows every poll
 error, and the status ignores the subscriber altogether. Make the endpoint honest.

@@ -34,6 +34,10 @@ Design and definitions: [STUDY.md](STUDY.md).
 ## Session log
 
 ### 2026-12-24 - dev - status: in_progress
+Second pilot done ([PILOT2.md](PILOT2.md)). Harder tasks did not separate the arms on correctness.
+Next: agree the change of direction, then build tasks where a failing check is easy to miss.
+
+### 2026-12-24 - dev - status: in_progress
 Milestones 1 and 2 done. The pilot tasks are too easy to tell the arms apart ([PILOT.md](PILOT.md)).
 Next is milestone 3: settle the task text and difficulty, then a second pilot on harder tasks.
 
