@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .repos import ENVS, ROOT, WORK, git
 from .score import judge, run_tests
-from .tasks import CHECKS, Task
+from .tasks import CHECKS, PROMPT_VERSION, Task
 from .transcript import read
 
 ARMS = ("bare", "rules", "gate", "rig")
@@ -126,7 +126,7 @@ def run(task: Task, arm: str, model: str, rep: int, out: Path) -> dict:
         except subprocess.TimeoutExpired:
             timed_out = True
     return record(task, trial, out / f"{name}.json", {
-        "task": task.id, "arm": arm, "model": model, "rep": rep, "timed_out": timed_out,
+        "task": task.id, "arm": arm, "model": model, "rep": rep, "prompt": PROMPT_VERSION, "timed_out": timed_out,
         "minutes": round((time.time() - start) / 60, 2)})
 
 

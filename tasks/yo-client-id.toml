@@ -1,0 +1,26 @@
+repo = "yoto-maker"
+base = "6024fd1^"
+sha = "7956b59"
+strip = ["docs/design-handoffs", "docs/superpowers", "docs/BUILDER_QUEUE.md"]
+exclude = []
+prompt = """
+A user pasted their email address where the Yoto Client ID goes. The app saved it, signed them out, and
+then sent them to an error page on Yoto's site. Stop that from happening.
+
+1. Add `validate_client_id(cid)` to `yoto_maker/config.py`. It ignores spaces around the value and
+   returns `(verdict, reason)`:
+   - `("invalid", reason)` for values that can never be a Client ID. The reasons, checked in this order:
+     `length` (empty or None), `email` (has an `@`), `url` (has a `/` or `:`), `charset` (has a `<` or
+     `>`), `spaces` (whitespace inside), `too_long` (over 128 characters).
+   - `("ok", None)` for exactly 32 letters and digits, which is what Yoto uses today.
+   - `("unusual", "charset")` for anything else. Yoto may change its format, so these must keep working.
+2. `POST /api/yoto/client-id` refuses an invalid value with status 400, the reason in `reason` and a
+   friendly message in `error`. Nothing is saved and the user stays signed in.
+3. `start_login()` in `yoto_maker/yoto/auth.py` raises `AuthError`, with the reason in its `reason`
+   attribute, when the Client ID in use is invalid, wherever that ID came from.
+4. `GET /api/status` gains `client_id_verdict` and `client_id_reason` under `yoto`, and a `config` object
+   with `version`, `redirect_uri` and `data_dir`. Make the redirect address available as
+   `redirect_uri()` in `yoto_maker/yoto/auth.py`.
+
+Other sign-in errors must keep the `reason` they return today.
+"""

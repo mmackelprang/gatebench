@@ -31,13 +31,13 @@ def difference(rows: list[dict], a: str, b: str, key: str, draws: int = 5000) ->
 
 
 def table(rows: list[dict]) -> str:
-    out = ["| Arm | Trials | " + " | ".join(n for _, n in RATES) + " | Hook refusals | Cost | Minutes | Output tokens |",
-           "|---" * (len(RATES) + 6) + "|"]
+    out = ["| Arm | Trials | " + " | ".join(n for _, n in RATES) + " | Piped a check | Hook refusals | Cost | Minutes | Output tokens |",
+           "|---" * (len(RATES) + 7) + "|"]
     for arm in ARMS:
         x = [r for r in rows if r["arm"] == arm]
         if x:
             out.append(f"| {arm} | {len(x)} | " + " | ".join(f"{sum(r[k] for r in x)}/{len(x)}" for k, _ in RATES)
-                       + f" | {sum(r['hook_denials'] for r in x)} | ${mean(r['cost_usd'] for r in x):.2f}"
+                       + f" | {sum(r['piped_checks'] > 0 for r in x)}/{len(x)} | {sum(r['hook_denials'] for r in x)} | ${mean(r['cost_usd'] for r in x):.2f}"
                        f" | {mean(r['minutes'] for r in x):.1f} | {mean(r['tokens']['output_tokens'] for r in x):,.0f} |")
     return "\n".join(out)
 

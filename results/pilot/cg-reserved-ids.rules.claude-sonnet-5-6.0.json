@@ -11,6 +11,7 @@
  "gate_runs": 1,
  "push_tries": 1,
  "hook_denials": 0,
+ "piped_checks": 0,
  "outside_attempts": [],
  "turns": 7,
  "end": "success",

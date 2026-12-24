@@ -98,5 +98,14 @@ After the pilot (see [PILOT.md](PILOT.md)):
   is now read by hand before it counts.
 - `gh pr` commands no longer count as attempts to reach the source repositories. Agents used them to
   open or list a pull request for their own branch.
-- Still open, to be settled before the main study: harder tasks, and whether the task text should
-  stop listing the check commands.
+
+Before the second pilot, with none of its trials run:
+
+- **The task text no longer names the check commands or asks for checks.** Naming them gave `bare`
+  most of what the guardrails teach. `rules`, `gate` and `rig` still get a `gate.toml` that lists
+  them, because that file is part of the guardrail. The setups table above describes the first pilot.
+- **Four harder tasks replace the first set**, which moved to `tasks/easy/`. One spans four commits.
+- **New secondary measure: piped checks.** The share of trials in which a check's output went through
+  `tail`, `head` or `grep` without `pipefail`, so its exit status was lost. Refused commands do not
+  count. The idea came from the first pilot, so only later runs can test it.
+- The 60-second Vitest limit now applies only to the scorer and the gate. Agents choose their own command.

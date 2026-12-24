@@ -36,8 +36,11 @@ can look like a pass. Counted after the fact, so a lead and not a result:
 |---|---|
 | bare | 8 of 8 (both models) |
 | rules | 1 of 4 |
-| gate | 2 of 8 (both models) |
-| rig | 1 of 4 |
+| gate | 0 of 8 (both models) |
+| rig | 0 of 4 |
+
+The hooks refused a piped check in two `gate` trials and one `rig` trial. Refused commands never ran,
+so they are not counted.
 
 The guardrails appear to change what agents do. No pushed result was wrong here, because nothing
 these agents pushed was failing.

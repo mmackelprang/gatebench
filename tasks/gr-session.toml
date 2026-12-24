@@ -1,0 +1,23 @@
+repo = "grunion-run"
+sha = "ad954b7"
+strip = ["docs/PLAN.md", "docs/HANDOFF.md"]
+exclude = []
+prompt = """
+Add `Session` in `src/session/session.ts`: one play of one level, from `new Session(level, relaxed = false)`.
+It owns the clock, everything the player did, and undo. The page will use it later, so do not wire it in.
+
+- `sim` is the current `Sim`, and `over` says whether it has ended. `paused` and `fast` are plain
+  properties that can be set, both false at first.
+- `advance(seconds)` lets real time go by, at the simulation's fixed tick rate whatever the frame rate.
+  `fast` is 4 times as quick. Nothing moves while paused. A single call never counts for more than 0.1
+  seconds, so the game does not race ahead after a stall.
+- `give(id, job)` gives a job, also while paused, and returns whether it was taken. `changePace(by)`
+  raises or lowers the pace. `giveUp()` makes everyone sneeze, and starts a paused game again.
+- `log` lists the player's commands in order, and only those that changed something. Nothing is taken
+  once the level is over.
+- `undo(seconds)` goes back that much game time, to exactly how things stood, and no further than the
+  start. Commands given since then are gone from the log. It can bring a finished level back to life.
+  It must take well under 150 ms, even at the end of a level.
+- `takeEvents()` returns the simulation's events since it was last called. Events from an undo's replay
+  are never returned.
+"""

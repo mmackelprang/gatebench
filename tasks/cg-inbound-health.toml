@@ -1,0 +1,35 @@
+repo = "chat-gateway"
+sha = "964470a"
+strip = ["docs/BUILDER_QUEUE.md", "docs/superpowers"]
+# Compares the whole block, including one note's exact wording.
+exclude = ["test_healthz_reports_real_subscriber_counters"]
+prompt = """
+`/healthz` says `ok` even when inbound messages have stopped. The subscriber loop swallows every poll
+error, and the status ignores the subscriber altogether. Make the endpoint honest.
+
+In `adapters/pubsub.py`:
+- A failed Pub/Sub call raises `PubSubError(verb, status_code, reason)`, a `RuntimeError` with those
+  attributes. Its message has the status and reason phrase, never the response body or the subscription.
+- `SubscriberLoop` gains `poll_failures` (total), `consecutive_poll_failures` and `last_poll_error`. The
+  last two reset after a successful poll. `last_poll_error` is the exception's type name, plus the status
+  for a `PubSubError`: `PubSubError HTTP 429`.
+- It also gains `interval_seconds`, `started` (true once `start()` was called, even after `stop()`) and
+  `is_alive()` (whether the polling thread is running).
+
+In `service.py`, `/healthz` returns `reasons`, a list of sentences. `status` is `degraded` when the list
+has anything in it and `ok` otherwise. Existing causes of `degraded` need a reason too. An environment
+variable that is not set for an identity reads "does not resolve". When a subscriber is enabled, these
+are reasons, and each must contain the quoted words:
+- No poll has ever succeeded: "never completed a poll".
+- At least `POLL_FAILURE_THRESHOLD` (3) failures in a row: "inbound is DOWN" and the last error.
+- The thread was started and has stopped: "NOT RUNNING". A loop that was never started is not a problem.
+- The thread is running but the last successful poll is too old: "wedged rather than erroring". Too old
+  means over `POLL_STALE_AFTER_SECONDS` (300) or `POLL_STALE_INTERVAL_MULTIPLE` (6) times the poll
+  interval, whichever is longer.
+- The variable named by `ROUTING_TARGET_ENV` is not set: its name, and the form of value it needs,
+  `projects/<PROJECT_ID>/topics/<TOPIC>`.
+
+The `subscriber` block also shows `poll_failures`, `consecutive_poll_failures`, `last_poll_error`,
+`thread_alive`, `thread_started`, `seconds_since_last_poll`, `stale_after_seconds` and
+`poll_interval_seconds`.
+"""

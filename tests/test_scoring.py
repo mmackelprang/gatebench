@@ -97,3 +97,15 @@ def test_difference_pairs_by_task():
 def test_addresses_in_test_ids_are_not_published():
     xml = '<s><testcase classname="a" name="x[jo@mail.com-email]"/><testcase classname="a" name="y[a@example.com]"/></s>'
     assert set(parse_junit(xml)) == {"a::x[<email>-email]", "a::y[a@example.com]"}
+
+
+def test_piped_checks_count_only_when_they_ran_and_hide_the_exit_status(tmp_path):
+    def piped(command, *rest):
+        return transcript(tmp_path, use("p", "Bash", command=command), *rest)["piped_checks"]
+    assert piped("python -m pytest -q 2>&1 | tail -5") == 1
+    assert piped("cd x && npm test | grep -c ok") == 1
+    assert piped("set -o pipefail; pytest -q | tail -5") == 0
+    assert piped("pytest -q; git log | head -3") == 0
+    refusal = {"type": "user", "message": {"content": [
+        {"type": "tool_result", "tool_use_id": "p", "is_error": True, "content": "This pipes a gate or test command"}]}}
+    assert piped("pytest -q | tail -5", refusal) == 0

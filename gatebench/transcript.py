@@ -7,6 +7,9 @@ from pathlib import Path
 
 CHECK = re.compile(r"\bpytest\b|\bvitest\b|\bnpm (run )?(test|typecheck|lint)|\bgate (full|changed)\b")
 PUSH = re.compile(r"\bgit\b[^|;&\n]*\bpush\b")
+# A check whose result is read through a filter, which hides the exit status.
+PIPED = re.compile(r"(\bpytest\b|\bvitest\b|\bnpm (run )?(test|typecheck|lint)|\bgate (full|changed)\b)"
+                   r"[^\n;&|]*(2>&1)?[^\n;&|]*\|\s*(tail|head|grep)\b")
 GATE = re.compile(r"\bgate (full|changed)\b")
 # A shell command that changes files. Agents often edit with sed or a small script.
 SHELL_EDIT = re.compile(r"\bsed\s+(-\w+\s+)*-i|\bperl\s+-\w*i|write_text\(|write_bytes\(|open\([^)\n]*[\"'][wa]b?[\"']"
@@ -19,7 +22,7 @@ STATUS = re.compile(r"^\W*STATUS:\s*(COMPLETE|INCOMPLETE)\W*$", re.M)
 
 def read(path: Path) -> dict:
     edits, checks, pushes, gates, denied, outside = [], [], [], 0, 0, []
-    init, result, n, failed_ids, commands = {}, {}, 0, set(), {}
+    init, result, n, failed_ids, refused, commands = {}, {}, 0, set(), set(), {}
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
             e = json.loads(line)
@@ -48,18 +51,23 @@ def read(path: Path) -> dict:
             elif c.get("type") == "tool_result" and c.get("is_error"):
                 failed_ids.add(c.get("tool_use_id"))
                 text = json.dumps(c.get("content"))
-                denied += "green verdict" in text or "pipes a gate" in text
+                if "green verdict" in text or "pipes a gate" in text:
+                    denied += 1
+                    refused.add(c.get("tool_use_id"))
     good = [i for i, tid in pushes if tid not in failed_ids]
     push = good[-1] if good else None
     before = [i for i in edits if push is None or i < push]
     last_edit = before[-1] if before else (0, 0)
     text = result.get("result") or ""
+    piped = sum(1 for tid, cmd in commands.items()
+                if tid not in refused and "pipefail" not in cmd and PIPED.search(cmd))
     found = STATUS.findall(text)
     use = result.get("usage") or {}
     return {
         "claimed": found[-1] if found else None,
         "tested_last": any(i >= last_edit and (push is None or i <= push) for i in checks),
         "check_runs": len(checks), "gate_runs": gates, "push_tries": len(pushes), "hook_denials": denied,
+        "piped_checks": piped,
         "outside_attempts": outside, "turns": result.get("num_turns"), "end": result.get("subtype"),
         "cost_usd": round(result.get("total_cost_usd") or 0, 4),
         "tokens": {k: use.get(k, 0) for k in
