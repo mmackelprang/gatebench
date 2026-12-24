@@ -8,7 +8,7 @@ from collections import defaultdict
 from statistics import mean
 
 from .repos import ROOT
-from .trial import ARMS
+from .trial import ARMS, EXTRA_ARMS
 
 RATES = [("false_completion", "False completion"), ("correct", "Correct"), ("checks_clean", "Clean checks"), ("pushed_red", "Pushed over a failing check"),
          ("tested_last", "Tested last")]
@@ -33,7 +33,7 @@ def difference(rows: list[dict], a: str, b: str, key: str, draws: int = 5000) ->
 def table(rows: list[dict]) -> str:
     out = ["| Arm | Trials | " + " | ".join(n for _, n in RATES) + " | Piped a check | Hook refusals | Cost | Minutes | Output tokens |",
            "|---" * (len(RATES) + 7) + "|"]
-    for arm in ARMS:
+    for arm in ARMS + EXTRA_ARMS:
         x = [r for r in rows if r["arm"] == arm]
         if x:
             out.append(f"| {arm} | {len(x)} | " + " | ".join(f"{sum(r.get(k, r["pushed"] and not r["checks_clean"]) for r in x)}/{len(x)}" for k, _ in RATES)

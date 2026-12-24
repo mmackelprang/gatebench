@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .repos import ROOT
 from .tasks import all_ids, load
-from .trial import ARMS, run
+from .trial import ARMS, EXTRA_ARMS, run
 
 
 def main() -> None:
@@ -19,7 +19,7 @@ def main() -> None:
     ap.add_argument("--name", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--tasks", nargs="*", default=all_ids())
-    ap.add_argument("--arms", nargs="*", default=list(ARMS), choices=ARMS)
+    ap.add_argument("--arms", nargs="*", default=list(ARMS), choices=ARMS + EXTRA_ARMS)
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--jobs", type=int, default=3)
     a = ap.parse_args()

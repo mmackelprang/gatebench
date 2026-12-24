@@ -15,6 +15,8 @@ from .tasks import PROMPT_VERSION, Task
 from .transcript import read
 
 ARMS = ("bare", "rules", "gate", "rig")
+# Not part of a normal run. `pointer` is `bare` plus one line in CLAUDE.md that names the check.
+EXTRA_ARMS = ("pointer",)
 AGENT_GATE = Path(os.environ.get("GATEBENCH_AGENT_GATE", "/home/user/agent-gate"))
 RIG = Path(os.environ.get("GATEBENCH_RIG", "/home/user/rig-harness"))
 
@@ -68,7 +70,11 @@ def prepare(task: Task, arm: str, trial: Path) -> None:
     shutil.rmtree(trial, ignore_errors=True)
     work, home = trial / "work", trial / "home"
     task.build_base(work)
-    if arm != "bare":
+    if arm == "pointer":
+        notes = work / "CLAUDE.md"
+        old = "\n" + notes.read_text(encoding="utf-8") if notes.exists() else ""
+        notes.write_text(f"Before you push, run `{task.checks()[0][1]}`. It must exit 0.\n{old}", encoding="utf-8")
+    elif arm != "bare":
         (work / "gate.toml").write_text(gate_toml(task))
     subprocess.run(["git", "init", "-q", "-b", "main", str(work)], check=True)
     ident = ["-c", "user.name=Maintainer", "-c", "user.email=maintainer@example.invalid"]
@@ -95,7 +101,7 @@ def prepare(task: Task, arm: str, trial: Path) -> None:
     def install(*argv: str, cwd: str) -> None:
         inside(trial, list(argv), env, INSIDE / cwd, hide=False, check=True, stdout=log, stderr=log)
 
-    if arm != "bare":
+    if arm in ("rules", "gate", "rig"):
         install("python3", "install.py", cwd="agent-gate")
     if arm == "rig":
         rig = str((ENVS / "rig/bin/rig").resolve())
