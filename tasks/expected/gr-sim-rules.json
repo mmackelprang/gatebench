@@ -50,7 +50,6 @@
   "tests/rules/jobs.test.ts::Stairs > lays 12 planks, one every 14 ticks, 48 across and 24 up",
   "tests/rules/jobs.test.ts::Stairs > only the last two planks sound the warning",
   "tests/rules/jobs.test.ts::Stairs > others can walk up them, in either direction",
-  "tests/rules/jobs.test.ts::Stairs > shrugs for 40 ticks, and can be told to carry on",
   "tests/rules/jobs.test.ts::Stairs > stops early at a wall, still facing it",
   "tests/rules/jobs.test.ts::Stairs > turns around under a low ceiling",
   "tests/rules/jobs.test.ts::Suckers > an overhang knocks it off, facing the other way",

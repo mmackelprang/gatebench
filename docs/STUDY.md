@@ -109,3 +109,9 @@ Before the second pilot, with none of its trials run:
   `tail`, `head` or `grep` without `pipefail`, so its exit status was lost. Refused commands do not
   count. The idea came from the first pilot, so only later runs can test it.
 - The 60-second Vitest limit now applies only to the scorer and the gate. Agents choose their own command.
+
+During the second pilot, after reading its first two failures:
+
+- One of the 72 hidden tests in `gr-sim-rules` is excluded for every arm. It expects a shrug to last
+  41 ticks where the spec says 40, and both failing trials (`gate` and `rules`) had followed the spec.
+  All trials of this task are scored again without it.
