@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -25,10 +26,14 @@ def run_tests(repo: Repo, tree: Path, files: list[str], timeout: int = 180) -> d
         return parse_junit(junit.read_text(encoding="utf-8", errors="replace"))
 
 
+# Test ids are published, and some hold an address used as test data. Example domains may stay.
+EMAIL = re.compile(r"[\w.+-]+@(?!example\.)[\w-]+\.(?:com|net|org)\b")
+
+
 def parse_junit(text: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for case in ET.fromstring(text).iter("testcase"):
-        key = f"{case.get('classname')}::{case.get('name')}"
+        key = EMAIL.sub("<email>", f"{case.get('classname')}::{case.get('name')}")
         tags = {c.tag for c in case}
         state = "fail" if tags & {"failure", "error"} else "skip" if "skipped" in tags else "pass"
         # A parametrised or duplicated id counts as failed if any instance failed.

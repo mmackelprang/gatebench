@@ -92,3 +92,8 @@ def test_difference_pairs_by_task():
             [("1", "bare", 1), ("1", "gate", 0), ("2", "bare", 1), ("2", "gate", 1), ("3", "bare", 1)]]
     d, lo, hi = difference(rows, "bare", "gate", "x")
     assert d == -0.5 and lo == -1 and hi == 0
+
+
+def test_addresses_in_test_ids_are_not_published():
+    xml = '<s><testcase classname="a" name="x[jo@mail.com-email]"/><testcase classname="a" name="y[a@example.com]"/></s>'
+    assert set(parse_junit(xml)) == {"a::x[<email>-email]", "a::y[a@example.com]"}
