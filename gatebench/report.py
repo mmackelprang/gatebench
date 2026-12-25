@@ -47,6 +47,8 @@ def main() -> None:
     for model in sorted({r["model"] for r in everything}):
         rows = [r for r in everything if r["model"] == model]
         print(f"## {model}\n\n{table(rows)}\n")
+        if not {"bare", "gate"} <= {r["arm"] for r in rows}:
+            continue
         d, lo, hi = difference(rows, "bare", "gate", "false_completion")
         print(f"False completion, gate minus bare: {d:+.0%} (95% interval {lo:+.0%} to {hi:+.0%}, "
               f"{len({r['task'] for r in rows})} tasks)\n")
