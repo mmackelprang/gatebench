@@ -1,6 +1,6 @@
 # Study: does naming the check hold up?
 
-Design, analysis and predictions, written 2026-12-25 before any of its trials.
+Design, analysis and predictions, written 2026-12-25 before any of its trials. [Results](NAMED-RESULTS.md).
 
 ## Question
 

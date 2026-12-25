@@ -37,6 +37,9 @@ Design and definitions: [STUDY.md](STUDY.md).
 Started the smaller study the third pilot pointed to: [NAMED.md](NAMED.md), 144 trials. Design first, then trials.
 Hooks in long sessions come after it.
 
+Done the same day: 144 trials, $9.49. [Results](NAMED-RESULTS.md). The line held up: 16/48 without it, 0/48 with.
+Next: [LONG.md](LONG.md), a draft that needs approval and its open items before it runs.
+
 ### 2026-12-24 - dev - status: in_progress
 Third pilot done ([PILOT3.md](PILOT3.md)). Naming the check explains the whole difference between arms.
 The 480-trial study (milestone 5) is on hold. Next: choose between the two smaller studies.
