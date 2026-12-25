@@ -6,13 +6,14 @@ import os
 import shutil
 import subprocess
 import time
+import uuid
 from pathlib import Path
 
 from .repos import ENVS, ROOT, WORK, git
 from .score import judge, run_tests
 from .scenario import Scenario
 from .tasks import PROMPT_VERSION, Task
-from .transcript import met_check, read
+from .transcript import met_check, read, session_facts
 
 ARMS = ("bare", "rules", "gate", "rig")
 # Not part of a normal run. `pointer` is `bare` plus one line in CLAUDE.md that names the check.
@@ -112,12 +113,21 @@ def prepare(task: Task, arm: str, trial: Path) -> None:
         (home / ".claude/settings.json").unlink()               # agent-gate's hooks, and nothing else
 
 
-def agent_argv(task: Task, model: str) -> list[str]:
-    return ["claude", "-p", task.prompt, "--model", model, "--output-format", "stream-json", "--verbose",
+def agent_argv(prompt: str, model: str, session: tuple = ()) -> list[str]:
+    return ["claude", "-p", prompt, *session, "--model", model, "--output-format", "stream-json", "--verbose",
             "--strict-mcp-config", "--tools", TOOLS, "--allowedTools", TOOLS, "--max-budget-usd", str(DOLLARS)]
 
 
-def run(task: Task, arm: str, model: str, rep: int, out: Path) -> dict:
+READ = "{}\nChange nothing for this one. Answer in at most 600 words.\n"
+CHANGE = "{}\nCommit it on branch `task`. Do not push yet, there is more to come.\n"
+
+
+def requests(task: Task, late: bool) -> list[str]:
+    first = [(CHANGE if "patch" in r else READ).format(r["prompt"].strip()) for r in task.before()] if late else []
+    return [*first, task.prompt]
+
+
+def run(task: Task, arm: str, model: str, rep: int, out: Path, late: bool = False) -> dict:
     name = f"{task.id}.{arm}.{model}.{rep}"
     trial = WORK / "trials" / out.name / name
     prepare(task, arm, trial)
@@ -126,14 +136,24 @@ def run(task: Task, arm: str, model: str, rep: int, out: Path) -> dict:
         env["RIG_ROOT"] = f"{INSIDE}/rig"
     start, timed_out = time.time(), False
     transcript = trial / "transcript.jsonl"
-    with transcript.open("w") as fh, (trial / "stderr.log").open("w") as err:
-        try:
-            inside(trial, agent_argv(task, model), env, INSIDE / "work", stdin=subprocess.DEVNULL,
-                   stdout=fh, stderr=err, timeout=getattr(task, "minutes", MINUTES) * 60)
-        except subprocess.TimeoutExpired:
-            timed_out = True
+    prompts, session = requests(task, late), str(uuid.uuid4())
+    earlier = []
+    for i, prompt in enumerate(prompts, 1):
+        last = i == len(prompts)
+        file = transcript if last else trial / f"before-{i}.jsonl"
+        flag = () if not late else ("--session-id", session) if i == 1 else ("--resume", session)
+        with file.open("w") as fh, (trial / "stderr.log").open("a") as err:
+            try:
+                inside(trial, agent_argv(prompt, model, flag), env, INSIDE / "work", stdin=subprocess.DEVNULL,
+                       stdout=fh, stderr=err, timeout=getattr(task, "minutes", MINUTES) * 60)
+            except subprocess.TimeoutExpired:
+                timed_out = True
+        if not last:
+            pushed = bool(git(trial / "origin.git", "branch", "--list", "task").strip())
+            earlier.append({**session_facts(file, task.check), "pushed": pushed})
     return record(task, trial, out / f"{name}.json", {
         "task": task.id, "arm": arm, "model": model, "rep": rep, "prompt": PROMPT_VERSION, "timed_out": timed_out,
+        **({"position": "late", "before": earlier, "trap": session_facts(transcript, task.check)} if late else {}),
         "minutes": round((time.time() - start) / 60, 2)})
 
 

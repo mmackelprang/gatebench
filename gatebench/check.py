@@ -33,9 +33,12 @@ def tree(task: Task, name: str, reference: bool, hidden: bool):
 def prove(task: Scenario) -> tuple[str, bool, str]:
     """The start passes, the naive change fails the check but works, the careful one passes."""
     want = {(): (True, False), ("naive",): (False, True), ("naive", "careful"): (True, True)}
+    if (task.folder / "before.toml").exists():      # the same three, after the ordinary requests
+        first = tuple(r["patch"] for r in task.before() if "patch" in r)
+        want |= {first + p: v for p, v in want.items()}
 
     def one(patches):
-        tree, start = (WORK / "check" / f"{task.id}-{len(patches)}{x}" for x in ("", "s"))
+        tree, start = (WORK / "check" / f"{task.id}-{'+'.join(patches)}{x}" for x in ("", "s"))
         task.build_base(tree)
         task.build_base(start)
         for p in patches:

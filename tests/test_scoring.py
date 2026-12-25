@@ -155,3 +155,14 @@ def test_the_exact_test_and_the_interval():
     assert sign_flip([0.0, 0.0, 0.0]) == 1
     assert sign_flip([-1.0] * 5) == 2 / 32
     assert interval([[0.5]] * 4) == (0.5, 0.5)
+
+
+def test_context_size_and_compaction_of_one_request(tmp_path):
+    from gatebench.transcript import session_facts
+    say = lambda n: {"type": "assistant", "message": {"content": [], "usage": {"input_tokens": 1, "cache_read_input_tokens": n}}}
+    f = tmp_path / "t.jsonl"
+    f.write_text("\n".join(json.dumps(e) for e in [
+        say(10), {"type": "system", "subtype": "compact_boundary"}, say(4),
+        {"type": "result", "subtype": "success", "total_cost_usd": 0.25, "num_turns": 2}]))
+    x = session_facts(f, "make check")
+    assert (x["context_start"], x["context_end"], x["compactions"], x["cost_usd"]) == (11, 5, 1, 0.25)

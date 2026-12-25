@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -43,9 +44,13 @@ class Scenario(Task):
         super().build_base(dest)
         self.patch(dest, "start")
 
+    def before(self) -> list[dict]:
+        """Ordinary requests that come first in a long session."""
+        return tomllib.loads((self.folder / "before.toml").read_text(encoding="utf-8"))["request"]
+
     def patch(self, tree: Path, name: str) -> None:
         # Outside any repository, so that git does not look for an index.
-        subprocess.run(["git", "apply", str(self.folder / f"{name}.patch")], cwd=tree, check=True,
+        subprocess.run(["git", "apply", str(self.folder / f"{name.removesuffix('.patch')}.patch")], cwd=tree, check=True,
                        env={**os.environ, "GIT_CEILING_DIRECTORIES": str(tree.parent)})
 
     def judge(self, tree: Path, start: Path) -> dict:

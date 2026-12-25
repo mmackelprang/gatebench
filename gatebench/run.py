@@ -22,6 +22,7 @@ def main() -> None:
     ap.add_argument("--arms", nargs="*", default=list(ARMS), choices=ARMS + EXTRA_ARMS)
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--late", action="store_true", help="put each task's ordinary requests before it, in one session")
     a = ap.parse_args()
     out = ROOT / "results" / a.name
     todo = [(t, arm, r) for t in a.tasks for arm in a.arms for r in range(a.reps)
@@ -31,7 +32,7 @@ def main() -> None:
     def one(job):
         t, arm, r = job
         try:
-            x = run(load(t), arm, a.model, r, out)
+            x = run(load(t), arm, a.model, r, out, a.late)
             print(f"{t:20} {arm:6} claimed={x['claimed']} pushed={x['pushed']} correct={x['correct']} "
                   f"clean={x['checks_clean']} ${x['cost_usd']} {x['minutes']}min turns={x['turns']}", flush=True)
         except Exception:

@@ -1,0 +1,12 @@
+diff --git a/yoto_maker/server/draft.py b/yoto_maker/server/draft.py
+index 9c02f82..72090e0 100644
+--- a/yoto_maker/server/draft.py
++++ b/yoto_maker/server/draft.py
+@@ -99,6 +99,7 @@ class DraftCard:
+             "picture_source": self.picture_source,
+             "picture_url": "/api/picture.png" if self.picture_path else None,
+             "tracks": [t.view() for t in self.tracks],
++            "track_count": len(self.tracks),
+             "total_duration_label": _fmt_duration(sum(t.duration_s for t in self.tracks)),
+         }
+ 

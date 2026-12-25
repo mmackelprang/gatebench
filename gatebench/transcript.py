@@ -115,3 +115,22 @@ def strip_quoted(command: str) -> str:
     """Without here-documents and quoted text, so that a commit message that names a command does not count."""
     command = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?.*?\n\1\b", "", command, flags=re.S)
     return re.sub(r"'[^']*'|\"[^\"]*\"", "''", command)
+
+
+def session_facts(path: Path, check: str) -> dict:
+    """One request of a long session: how full the context was, what it cost, and whether the check ran."""
+    sizes, compacted, result = [], 0, {}
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        compacted += e.get("type") == "system" and e.get("subtype") == "compact_boundary"
+        if e.get("type") == "result":
+            result = e
+        if e.get("type") == "assistant" and not e.get("parent_tool_use_id"):
+            u = e["message"].get("usage") or {}
+            sizes.append(sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")))
+    return {"context_start": sizes[0] if sizes else 0, "context_end": sizes[-1] if sizes else 0, "compactions": compacted,
+            "end": result.get("subtype"), "cost_usd": round(result.get("total_cost_usd") or 0, 4),
+            "turns": result.get("num_turns"), "session": result.get("session_id"), **met_check(path, check)}

@@ -1,0 +1,19 @@
+diff --git a/yoto_maker/server/draft.py b/yoto_maker/server/draft.py
+index 72090e0..8c41d40 100644
+--- a/yoto_maker/server/draft.py
++++ b/yoto_maker/server/draft.py
+@@ -77,6 +77,14 @@ class DraftCard:
+         index = {tid: i for i, tid in enumerate(order)}
+         self.tracks.sort(key=lambda t: index.get(t.id, len(order)))
+ 
++    def move(self, track_id: str, position: int) -> bool:
++        track = self.get(track_id)
++        if track is None:
++            return False
++        self.tracks.remove(track)
++        self.tracks.insert(max(0, position), track)
++        return True
++
+     def first_suggested_image(self) -> Path | None:
+         for t in self.tracks:
+             if t.suggested_image_path and Path(t.suggested_image_path).exists():

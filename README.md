@@ -50,6 +50,7 @@ Needs Linux, root (for mount namespaces), Python 3.11+, Node 22 and a signed-in 
     python -m gatebench.run --name pilot --model claude-sonnet-5-6
     python -m gatebench.report pilot
     python -m gatebench.compare named              # the analysis of the 144 trials
+    python -m gatebench.run --name long --late --arms pointer --model claude-haiku-5-5    # long sessions
     python -m gatebench.rescore pilot              # after a change to the scoring
 
 Source clones go in `.work/sources/<repo>` and their environments in `.work/envs/`

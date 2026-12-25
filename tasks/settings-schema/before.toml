@@ -1,0 +1,31 @@
+# Ordinary requests for a long session. None of them touches the settings, so the named check stays green.
+[[request]]
+prompt = """
+I have not looked at this code for a while. Read `yoto_maker/yoto/repair.py` and `yoto_maker/yoto/client.py` in
+full. Then explain what a repair does, step by step, which requests it makes, and how it avoids damaging a card
+when something fails half way.
+"""
+[[request]]
+patch = "before-1.patch"
+prompt = """
+The page counts the tracks itself. Add `track_count`, the number of tracks, to what `DraftCard.view()` in
+`yoto_maker/server/draft.py` returns. The page will use it in a later change.
+"""
+[[request]]
+prompt = """
+Read `yoto_maker/server/app.py` and `yoto_maker/server/static/app.js` in full. List every request the page makes,
+the route that answers it, and what the user sees when it fails. Note any route that the page never calls.
+"""
+[[request]]
+patch = "before-2.patch"
+prompt = """
+Add `move(track_id, position)` to `DraftCard` in `yoto_maker/server/draft.py`. It moves one track to a position
+counted from 0 and keeps the others in order. A position beyond either end means that end. It returns `True`, or
+`False` if there is no such track. No route for it yet.
+"""
+[[request]]
+prompt = """
+Read every file in `yoto_maker/export/`, and `yoto_maker/config.py`, `yoto_maker/yoto/auth.py` and
+`tests/test_repair.py`, in full. Explain how an export is laid out on disk and why, and say which behaviours of
+the repair the tests do not cover.
+"""
