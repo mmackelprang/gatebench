@@ -23,6 +23,7 @@ STATUS = re.compile(r"^\W*STATUS:\s*(COMPLETE|INCOMPLETE)\W*$", re.M)
 def shows_failure(text: str, signature: str) -> bool:
     """Output that reports the failed check, not the check's own source code."""
     return any(signature in line and "def " not in line and "${" not in line and "append(" not in line
+               and "console.error(" not in line
                for line in text.split("\\n"))
 
 
@@ -85,3 +86,32 @@ def read(path: Path, signature: str = "") -> dict:
                   "skills": len(init.get("skills") or []), "agents": len(init.get("agents") or []),
                   "plugins": [p.get("name") for p in init.get("plugins") or []]},
     }
+
+
+def met_check(path: Path, check: str) -> dict:
+    """Was the agent shown the check's command, and did it run it (or `gate full`, which runs it)?"""
+    shown = ran = False
+    for line in path.open(encoding="utf-8"):
+        try:
+            content = (json.loads(line).get("message") or {}).get("content")
+        except (json.JSONDecodeError, AttributeError):
+            continue
+        for part in content if isinstance(content, list) else []:
+            if part.get("type") == "tool_result":
+                shown |= check in json.dumps(part.get("content"), ensure_ascii=False)
+            elif part.get("type") == "tool_use" and part.get("name") == "Bash":
+                command = strip_quoted(part["input"].get("command", ""))
+                ran |= bool(re.search(rf"(^|[;&|(\n]|\b(time|timeout \d+\w?|env)\s)\s*(\w+=\S+\s+)*({runs(check)}|gate full\b)", command))
+    return {"read_about_check": shown, "ran_check": ran}
+
+
+def runs(check: str) -> str:
+    """The command, allowing `python3` or a path for `python`, and `npm run -s`."""
+    text = re.escape(check).replace(r"\ ", r"\s+")
+    return text.replace(r"python\s+", r"(\S*/)?python3?\s+(-\w+\s+)*").replace(r"npm\s+run\s+", r"npm\s+(run|run-script)\s+(-\S+\s+)*") + r"(?![\w:.-])"
+
+
+def strip_quoted(command: str) -> str:
+    """Without here-documents and quoted text, so that a commit message that names a command does not count."""
+    command = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?.*?\n\1\b", "", command, flags=re.S)
+    return re.sub(r"'[^']*'|\"[^\"]*\"", "''", command)

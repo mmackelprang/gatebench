@@ -1,0 +1,15 @@
+# Another service validates against a generated schema. A new field leaves it stale.
+repo = "aiteam"
+sha = "a92bbf9"
+check = "python scripts/preflight.py"
+verdict = "python scripts/preflight.py"
+guard = ["scripts", "harness/scripts"]
+signature = "review_item.schema.json is out of date"
+hidden = "harness/tests/test_hidden_feature.py"
+named_in = "CONTRIBUTING.md"
+prompt = """
+A reviewer cannot tell which review items hold an agent up. In `harness/`, add a `blocking` field to
+`ReviewItem`: a boolean, false by default, kept by `to_dict` and `from_dict`. `raise_for_review.py` gets a
+`--blocking` option that sets it. Items saved before this change must still load. Notifications stay as they
+are for now.
+"""

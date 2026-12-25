@@ -1,0 +1,10 @@
+diff --git a/docs/SETTINGS.md b/docs/SETTINGS.md
+index c309e06..e22d6f5 100644
+--- a/docs/SETTINGS.md
++++ b/docs/SETTINGS.md
+@@ -8,4 +8,5 @@ What `src/shell/settings.ts` keeps in the browser.
+ | `lives` | 3 | 1 to 9 | Lives at the start of a game |
+ | `sparxTimeS` | 37 | 10 to 99 | Seconds before more Sparx arrive |
+ | `speedPercent` | 100 | 50 to 200 | Game speed. 100 is the arcade's |
++| `startLevel` | 1 | 1 to 9 | Level a new game starts at |
+ | `touch` | auto | auto, on, off | Whether the touch controls show |

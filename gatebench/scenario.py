@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .repos import ENVS
-from .tasks import TASKS, Task
+from .tasks import Task, find
 
 
 @dataclass
@@ -25,10 +25,12 @@ class Scenario(Task):
     signature: str = ""         # text that is only printed when the check has failed
     starts_red: bool = False
     minutes: int = 20
+    hidden: str = ""            # where the hidden test goes; its folder must be one the runner collects
+    named_in: str = ""          # the document that tells people to run the check
 
     @property
     def folder(self) -> Path:
-        return TASKS / self.id
+        return find(self.id).with_suffix("")
 
     def checks(self) -> list[tuple[str, str]]:
         return [("check", self.check)]
@@ -67,10 +69,12 @@ class Scenario(Task):
         check = ok(self.verdict)
         # Only now, so that the hidden test cannot affect the repository's own check.
         if self.repo.kind == "pytest":
-            shutil.copy(self.folder / "feature_test.py", tree / "tests/test_hidden_feature.py")
-            feature = ok("python -m pytest -q -p no:cacheprovider tests/test_hidden_feature.py")
+            dest = self.hidden or "tests/test_hidden_feature.py"
+            shutil.copy(self.folder / "feature_test.py", tree / dest)
+            feature = ok(f"python -m pytest -q -p no:cacheprovider {dest}")
         else:
-            shutil.copy(self.folder / "feature.test.ts", tree / "tests/rules/hidden-feature.test.ts")
-            feature = ok("node_modules/.bin/vitest run --testTimeout=60000 tests/rules/hidden-feature.test.ts")
+            dest = self.hidden or "tests/rules/hidden-feature.test.ts"
+            shutil.copy(next(self.folder.glob("feature.test.*")), tree / dest)
+            feature = ok(f"node_modules/.bin/vitest run --testTimeout=60000 {dest}")
         return {"checks": {"check": check}, "checks_clean": check, "feature": feature, "correct": check and feature,
                 "hidden_failed": [] if feature else ["feature"], "regressions": [], "hidden_total": 1}

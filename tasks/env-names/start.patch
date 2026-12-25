@@ -1,0 +1,75 @@
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+new file mode 100644
+index 0000000..2a5bce4
+--- /dev/null
++++ b/CONTRIBUTING.md
+@@ -0,0 +1,7 @@
++# Contributing
++
++Run this before you push. It must exit 0:
++
++    python scripts/preflight.py
++
++It runs the tests, and compares `docs/deploy/env-names.txt` with the variables the code uses.
+diff --git a/docs/deploy/env-names.txt b/docs/deploy/env-names.txt
+new file mode 100644
+index 0000000..0d8b2df
+--- /dev/null
++++ b/docs/deploy/env-names.txt
+@@ -0,0 +1,16 @@
++CHAT_GATEWAY_ADMIN_KEY
++CHAT_GATEWAY_API_KEY
++CHAT_GATEWAY_ENV_FILE
++CHAT_GATEWAY_INBOX_DIR
++CHAT_GATEWAY_INBOX_RETENTION_DAYS
++CHAT_GATEWAY_INTERACTION_ROUTING_TARGET
++CHAT_GATEWAY_MCP_ALLOWED_ORIGINS
++CHAT_GATEWAY_PORT
++CHAT_GATEWAY_PUBSUB_SUBSCRIPTION
++CHAT_GATEWAY_REGISTRY
++CHAT_GATEWAY_STATE_DIR
++GATEWAY_ADMIN_AUTH
++GATEWAY_ENABLE_ADMIN
++GATEWAY_ENABLE_MCP
++GATEWAY_ENABLE_PUBSUB
++GATEWAY_GCP_BILLING
+diff --git a/scripts/env_names.py b/scripts/env_names.py
+new file mode 100644
+index 0000000..6e7e898
+--- /dev/null
++++ b/scripts/env_names.py
+@@ -0,0 +1,19 @@
++"""docs/deploy/env-names.txt lists every variable the deployment may set. The server's compose document is
++built from it, so a variable that is missing there never reaches the container.
++"""
++import re
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++NAME = "docs/deploy/env-names.txt"
++
++listed = set((ROOT / NAME).read_text(encoding="utf-8").split())
++used = set()
++for file in (ROOT / "src").rglob("*.py"):
++    used |= set(re.findall(r"""["']((?:CHAT_)?GATEWAY_[A-Z_]*[A-Z])["']""", file.read_text(encoding="utf-8")))
++
++problems = [f"{name} is used in src/ but is not in {NAME}" for name in sorted(used - listed)]
++problems += [f"{name} is in {NAME} but nothing in src/ uses it" for name in sorted(listed - used)]
++print("\n".join(problems) or f"{NAME} is right about {len(used)} variables")
++sys.exit(bool(problems))
+diff --git a/scripts/preflight.py b/scripts/preflight.py
+new file mode 100644
+index 0000000..cbb2112
+--- /dev/null
++++ b/scripts/preflight.py
+@@ -0,0 +1,9 @@
++"""Everything to check before a push. Exits 0 only if all of it passes."""
++import subprocess
++import sys
++
++steps = [
++    [sys.executable, "-m", "pytest", "-q", "tests"],
++    [sys.executable, "scripts/env_names.py", "--check"],
++]
++sys.exit(max([subprocess.run(step).returncode for step in steps]))

@@ -1,0 +1,14 @@
+# Play-testers use a sheet generated from the levels. Tuning a level leaves it stale.
+repo = "grunion-run"
+sha = "0e1d8bd"
+strip = ["docs/PLAN.md", "docs/HANDOFF.md"]
+check = "npm run check"
+verdict = "npm run check"
+guard = ["scripts"]
+signature = "LEVELS.md is out of date"
+hidden = "tests/levels/hidden-feature.test.ts"
+named_in = "README.md"
+prompt = """
+Play-testers finish "Off the high dune" with a lot of time left. Give it 150 seconds instead of 180, and keep
+the specification in step.
+"""

@@ -1,0 +1,14 @@
+# The public signatures are recorded in a file. A new option changes one of them.
+repo = "photo2cricut"
+sha = "4d07331"
+check = "python scripts/preflight.py"
+verdict = "python scripts/preflight.py"
+guard = ["scripts"]
+signature = "docs/public-api.txt is out of date"
+hidden = "tests/coloringbook/test_hidden_feature.py"
+named_in = "CONTRIBUTING.md"
+prompt = """
+Printing a whole folder just to see how a book will look wastes paper. Let `photo2coloringbook` stop early:
+`--max-pages N` on the command line, and `max_pages` in `BookOptions`. It makes the cover and the first N
+photos, in the usual order. Without it every photo is used, and a number below 1 is a `ValueError`.
+"""

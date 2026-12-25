@@ -1,0 +1,13 @@
+# A printed card is generated from the key list. Adding a key leaves it stale.
+repo = "StarRaiders-ts"
+sha = "1c22718"
+check = "npm run preflight"
+verdict = "npm run preflight"
+guard = ["scripts"]
+signature = "key-card.md is out of date"
+hidden = "tests/input/hidden-feature.test.ts"
+named_in = "CONTRIBUTING.md"
+prompt = """
+Players with a full keyboard press the digits of the number pad and nothing happens. Make the number pad's 0 to
+9 set the speed, exactly as the digits in the top row do. The help on the screen stays as it is.
+"""

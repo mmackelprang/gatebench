@@ -1,0 +1,26 @@
+diff --git a/docs/SPEC.md b/docs/SPEC.md
+index b3fcdc3..2b698c1 100644
+--- a/docs/SPEC.md
++++ b/docs/SPEC.md
+@@ -211,7 +211,7 @@ Teaches Stairs. A ledge too high to step onto. Starting too close wastes a job b
+ Teaches Balloon. One drop beyond the safe height; every Grunion needs a balloon.
+ 
+ - Width 640; entrance at (50, 50) facing right; pool at (540, 256)
+-- Crowd 10, goal 6, three stars at 10, time 180 s, starting pace 20
++- Crowd 10, goal 6, three stars at 10, time 150 s, starting pace 20
+ - Jobs: balloon 10
+ - Terrain, in paint order: soft rect [0, 92, 250, 228]; soft rect [250, 256, 390, 64]; soft oval [420, 258, 50, 10]
+ - Tip: "It is a long way down! Give everyone a balloon before the edge."
+diff --git a/src/levels/moonlight-beach.ts b/src/levels/moonlight-beach.ts
+index 02b4bf0..da07c18 100644
+--- a/src/levels/moonlight-beach.ts
++++ b/src/levels/moonlight-beach.ts
+@@ -46,7 +46,7 @@ export const MOONLIGHT_BEACH: readonly Level[] = [
+     pool: { x: 540, y: 256 },
+     count: 10,
+     goal: 6,
+-    seconds: 180,
++    seconds: 150,
+     pace: 20,
+     jobs: { balloon: 10 },
+     shapes: [soft(0, 92, 250, 228), soft(250, 256, 390, 64), softOval(420, 258, 50, 10)],

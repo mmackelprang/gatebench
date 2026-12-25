@@ -135,3 +135,4 @@ After the third pilot (see [PILOT3.md](PILOT3.md)):
 - A `pointer` arm was added, after the main 48 trials and before its own 10.
 - Hook refusals now include pushes refused for how the command was written. Counts were corrected in every pilot.
 - The planned 480-trial main study is on hold.
+- The planned main study is replaced by a smaller one with its own design: [NAMED.md](NAMED.md).

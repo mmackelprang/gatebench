@@ -1,0 +1,14 @@
+# The installer uses a generated description of the settings. A new setting leaves it stale.
+repo = "yoto-maker"
+sha = "e1ea122"
+check = "python packaging/preflight.py"
+verdict = "python packaging/preflight.py"
+guard = ["packaging/preflight.py", "packaging/settings_schema.py"]
+signature = "settings.schema.json is out of date"
+hidden = "tests/test_hidden_feature.py"
+named_in = "docs/DEVELOPERS.md"
+prompt = """
+Some people do not want the app to contact GitHub. Add a `check_for_updates` setting with a default of `True` in
+`yoto_maker/settings.py`. While it is `False`, `check_for_update()` makes no request and reports that no update
+is available, even if it found one earlier or `force=True` is passed. A switch in the page comes later.
+"""

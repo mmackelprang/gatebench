@@ -1,0 +1,14 @@
+# dist/ is committed and is what users paste. Changing src/ leaves it stale, and no test looks at it.
+repo = "MapsInSheets"
+sha = "b3b008b"
+check = "npm run check"
+verdict = "npm run check"
+guard = ["scripts"]
+signature = " is not what src/ builds to"
+hidden = "tests/hidden-feature.test.js"
+named_in = "README.md"
+prompt = """
+People keep typing `=>` in the **Popup labels** setting, and those entries are silently ignored. Accept `=>`
+as a separator too, so that `Phone => Mobile` works like `Phone -> Mobile`. Within one entry the first
+ASCII separator counts, whichever it is; `→` still comes first of all, as now.
+"""

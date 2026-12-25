@@ -1,0 +1,93 @@
+diff --git a/src/shell/settings.ts b/src/shell/settings.ts
+index 0a41796..3e4bc3b 100644
+--- a/src/shell/settings.ts
++++ b/src/shell/settings.ts
+@@ -11,6 +11,8 @@ export interface Settings {
+   /** Game speed percent — 100 matches the 1981 arcade timing. */
+   speedPercent: number;
+   touch: 'auto' | 'on' | 'off';
++  /** Level a new game starts at. */
++  startLevel: number;
+ }
+ 
+ export const DEFAULT_SETTINGS: Settings = {
+@@ -19,6 +21,7 @@ export const DEFAULT_SETTINGS: Settings = {
+   sparxTimeS: 37,
+   speedPercent: 100,
+   touch: 'auto',
++  startLevel: 1,
+ };
+ 
+ export const SETTING_RANGES = {
+@@ -26,6 +29,7 @@ export const SETTING_RANGES = {
+   lives: { min: 1, max: 9, step: 1 },
+   sparxTimeS: { min: 10, max: 99, step: 1 },
+   speedPercent: { min: 50, max: 200, step: 10 },
++  startLevel: { min: 1, max: 9, step: 1 },
+ } as const;
+ 
+ const KEY = 'qix.settings.v1';
+@@ -74,6 +78,11 @@ export function loadSettings(storage?: StorageLike): Settings {
+           SETTING_RANGES.speedPercent.max,
+         ),
+         touch: p.touch === 'on' || p.touch === 'off' ? p.touch : 'auto',
++        startLevel: clamp(
++          typeof p.startLevel === 'number' ? p.startLevel : 1,
++          SETTING_RANGES.startLevel.min,
++          SETTING_RANGES.startLevel.max,
++        ),
+       };
+     }
+   } catch {
+@@ -96,6 +105,7 @@ export function isCustom(settings: Settings): boolean {
+     settings.targetPercent !== DEFAULT_SETTINGS.targetPercent ||
+     settings.lives !== DEFAULT_SETTINGS.lives ||
+     settings.sparxTimeS !== DEFAULT_SETTINGS.sparxTimeS ||
+-    settings.speedPercent !== DEFAULT_SETTINGS.speedPercent
++    settings.speedPercent !== DEFAULT_SETTINGS.speedPercent ||
++    settings.startLevel !== DEFAULT_SETTINGS.startLevel
+   );
+ }
+diff --git a/tests/settings.test.ts b/tests/settings.test.ts
+index 15ed78c..27d52de 100644
+--- a/tests/settings.test.ts
++++ b/tests/settings.test.ts
+@@ -19,13 +19,21 @@ describe('operator settings (PRD §8.5)', () => {
+       sparxTimeS: 37,
+       speedPercent: 100,
+       touch: 'auto',
++      startLevel: 1,
+     });
+   });
+ 
+   it('round-trips through storage', () => {
+     const store = new FakeStorage();
+     saveSettings(
+-      { targetPercent: 60, lives: 5, sparxTimeS: 20, speedPercent: 150, touch: 'on' },
++      {
++        targetPercent: 60,
++        lives: 5,
++        sparxTimeS: 20,
++        speedPercent: 150,
++        touch: 'on',
++        startLevel: 4,
++      },
+       store,
+     );
+     expect(loadSettings(store)).toEqual({
+@@ -34,6 +42,7 @@ describe('operator settings (PRD §8.5)', () => {
+       sparxTimeS: 20,
+       speedPercent: 150,
+       touch: 'on',
++      startLevel: 4,
+     });
+   });
+ 
+@@ -55,6 +64,7 @@ describe('operator settings (PRD §8.5)', () => {
+       sparxTimeS: 10,
+       speedPercent: 200,
+       touch: 'auto',
++      startLevel: 1,
+     });
+   });
+ 

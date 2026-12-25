@@ -1,0 +1,25 @@
+diff --git a/.env.example b/.env.example
+index 1efed00..3db046d 100644
+--- a/.env.example
++++ b/.env.example
+@@ -24,6 +24,7 @@
+ # --- gateway ---
+ CHAT_GATEWAY_REGISTRY=config/registry.yaml   # identities + apps config
+ CHAT_GATEWAY_PORT=8085
++CHAT_GATEWAY_HOST=0.0.0.0                    # address to listen on
+ CHAT_GATEWAY_INBOX_DIR=inbox-data            # JSONL audit trail of inbound replies
+ # How long a day-file in the directory above is kept, in DAYS. It holds a
+ # human's message text, sender_email and whole raw event, so "forever" was a v0
+diff --git a/src/chat_gateway/__main__.py b/src/chat_gateway/__main__.py
+index c8c9ad1..e3c8d72 100644
+--- a/src/chat_gateway/__main__.py
++++ b/src/chat_gateway/__main__.py
+@@ -325,7 +325,7 @@ def main(argv: list[str] | None = None) -> int:
+         )
+         app.state.dispatcher.start()
+         app.state.monitor.start()
+-        uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("CHAT_GATEWAY_PORT", "8085")))
++        uvicorn.run(app, host=os.environ.get("CHAT_GATEWAY_HOST") or "0.0.0.0", port=int(os.environ.get("CHAT_GATEWAY_PORT", "8085")))
+         return 0
+ 
+     print(f"unknown command {cmd!r} (serve | mint-key | check)", file=sys.stderr)

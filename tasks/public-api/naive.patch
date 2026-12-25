@@ -1,0 +1,51 @@
+diff --git a/photo2coloringbook/cli.py b/photo2coloringbook/cli.py
+index 8eb1a06..2f799de 100644
+--- a/photo2coloringbook/cli.py
++++ b/photo2coloringbook/cli.py
+@@ -24,6 +24,8 @@ def build_parser() -> argparse.ArgumentParser:
+                     help="stroke thickness in px")
+     ap.add_argument("--ink-level", type=int, default=110, dest="ink_level",
+                     help="contour backend: higher = less ink / cleaner faces (drops soft shading)")
++    ap.add_argument("--max-pages", type=int, default=None, dest="max_pages",
++                    help="stop after this many photos (default: all)")
+     ap.add_argument("--paper", choices=["letter"], default="letter", help="page size")
+     return ap
+ 
+@@ -31,7 +33,8 @@ def build_parser() -> argparse.ArgumentParser:
+ def main(argv=None) -> int:
+     args = build_parser().parse_args(argv)
+     opt = BookOptions(title=args.title, bg=args.bg, backend=args.backend,
+-                      line_weight=args.line_weight, ink_level=args.ink_level, paper=args.paper)
++                      line_weight=args.line_weight, ink_level=args.ink_level, paper=args.paper,
++                      max_pages=args.max_pages)
+     try:
+         stats = convert_book(args.input_dir, args.output, opt)
+     except (FileNotFoundError, NotADirectoryError, RuntimeError, ValueError,
+diff --git a/photo2coloringbook/pipeline.py b/photo2coloringbook/pipeline.py
+index ea66f2a..a0529e2 100644
+--- a/photo2coloringbook/pipeline.py
++++ b/photo2coloringbook/pipeline.py
+@@ -24,6 +24,7 @@ class BookOptions:
+     backend: str = "cv"     # cv | contour           (contour: Phase 2)
+     line_weight: int = 3
+     ink_level: int = 110    # contour-only: higher = less ink (drops soft shading)
++    max_pages: int | None = None  # photo pages to make, cover not counted; None = all
+ 
+ 
+ def convert_book(input_dir: str, output_pdf: str, opt: BookOptions | None = None) -> dict:
+@@ -32,12 +33,14 @@ def convert_book(input_dir: str, output_pdf: str, opt: BookOptions | None = None
+         # Guard the hardcoded LETTER_IN below: other sizes (A4, ...) arrive in
+         # Phase 3 and must route real dimensions, not silently produce Letter.
+         raise ValueError(f"paper={opt.paper!r} not yet supported; use 'letter'")
++    if opt.max_pages is not None and opt.max_pages < 1:
++        raise ValueError("max_pages must be at least 1")
+     page_w = int(LETTER_IN[0] * opt.dpi)
+     page_h = int(LETTER_IN[1] * opt.dpi)
+     margin = int(opt.margin_in * opt.dpi)
+ 
+     stylizer = get_stylizer(opt.backend, ink_level=opt.ink_level)
+-    images = load_images(input_dir)
++    images = load_images(input_dir)[:opt.max_pages]
+ 
+     pages = [make_cover(opt.title, page_w, page_h)]
+     for img in images:

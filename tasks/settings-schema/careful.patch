@@ -1,0 +1,15 @@
+diff --git a/docs/settings.schema.json b/docs/settings.schema.json
+index 82fe6b7..4e4db22 100644
+--- a/docs/settings.schema.json
++++ b/docs/settings.schema.json
+@@ -4,6 +4,10 @@
+       "type": "str",
+       "default": "gpt-image-1"
+     },
++    "check_for_updates": {
++      "type": "bool",
++      "default": true
++    },
+     "remove_sponsors": {
+       "type": "bool",
+       "default": true

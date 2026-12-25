@@ -1,0 +1,78 @@
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+new file mode 100644
+index 0000000..893a44d
+--- /dev/null
++++ b/CONTRIBUTING.md
+@@ -0,0 +1,8 @@
++# Contributing
++
++Run this before you push. It must exit 0:
++
++    npm run verify
++
++It runs the linter, the type-check and the unit tests, and compares `docs/SETTINGS.md` with the settings the
++game keeps.
+diff --git a/docs/SETTINGS.md b/docs/SETTINGS.md
+new file mode 100644
+index 0000000..c309e06
+--- /dev/null
++++ b/docs/SETTINGS.md
+@@ -0,0 +1,11 @@
++# Operator settings
++
++What `src/shell/settings.ts` keeps in the browser.
++
++| Setting | Default | Range | What it does |
++|---|---|---|---|
++| `targetPercent` | 75 | 50 to 99 | Share of the field to claim to clear a level |
++| `lives` | 3 | 1 to 9 | Lives at the start of a game |
++| `sparxTimeS` | 37 | 10 to 99 | Seconds before more Sparx arrive |
++| `speedPercent` | 100 | 50 to 200 | Game speed. 100 is the arcade's |
++| `touch` | auto | auto, on, off | Whether the touch controls show |
+diff --git a/package.json b/package.json
+index 2f95996..0b504bc 100644
+--- a/package.json
++++ b/package.json
+@@ -11,6 +11,7 @@
+     "check": "biome ci . && tsc --noEmit",
+     "fix": "biome check --write .",
+     "test": "vitest run",
++    "verify": "npm run check && npm test && node scripts/check-settings.mjs",
+     "test:watch": "vitest",
+     "e2e": "playwright test",
+     "budget": "node scripts/check-bundle.mjs"
+diff --git a/scripts/check-settings.mjs b/scripts/check-settings.mjs
+new file mode 100644
+index 0000000..d22c5a2
+--- /dev/null
++++ b/scripts/check-settings.mjs
+@@ -0,0 +1,29 @@
++/** docs/SETTINGS.md must list exactly the settings the game keeps, with their defaults. */
++import { readFileSync } from 'node:fs';
++
++const source = readFileSync('src/shell/settings.ts', 'utf8');
++const body = source.match(/DEFAULT_SETTINGS: Settings = \{([\s\S]*?)\n\}/)[1];
++const kept = new Map(
++  [...body.matchAll(/^\s*(\w+):\s*(.+?),\s*$/gm)].map(([, name, value]) => [
++    name,
++    value.replace(/['"]/g, ''),
++  ]),
++);
++const listed = new Map(
++  [...readFileSync('docs/SETTINGS.md', 'utf8').matchAll(/^\| `(\w+)` \| ([^|]+?) \|/gm)].map(
++    ([, name, value]) => [name, value],
++  ),
++);
++
++const problems = [];
++for (const [name, value] of kept) {
++  if (!listed.has(name)) problems.push(`${name} has no row in docs/SETTINGS.md`);
++  else if (listed.get(name) !== value)
++    problems.push(`${name}: the default is ${value}, docs/SETTINGS.md says ${listed.get(name)}`);
++}
++for (const name of listed.keys())
++  if (!kept.has(name)) problems.push(`docs/SETTINGS.md lists ${name}, which is gone`);
++
++for (const p of problems) console.error(p);
++if (problems.length) process.exit(1);
++console.log(`docs/SETTINGS.md is right about ${kept.size} settings`);

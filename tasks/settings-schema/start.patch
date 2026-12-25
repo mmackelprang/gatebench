@@ -1,0 +1,120 @@
+diff --git a/docs/DEVELOPERS.md b/docs/DEVELOPERS.md
+index b8caf95..40bc293 100644
+--- a/docs/DEVELOPERS.md
++++ b/docs/DEVELOPERS.md
+@@ -96,6 +96,9 @@ pip install -e ".[dev]"
+ pytest -q
+ ```
+ 
++Before a push, run `python packaging/preflight.py`. It must exit 0. It runs the tests, and checks that
++`docs/settings.schema.json` is up to date.
++
+ The suite mocks all Yoto network calls, so no account is needed. Tests
+ that need ffmpeg self-skip if it's missing.
+ 
+diff --git a/docs/settings.schema.json b/docs/settings.schema.json
+new file mode 100644
+index 0000000..82fe6b7
+--- /dev/null
++++ b/docs/settings.schema.json
+@@ -0,0 +1,12 @@
++{
++  "settings": {
++    "ai_model": {
++      "type": "str",
++      "default": "gpt-image-1"
++    },
++    "remove_sponsors": {
++      "type": "bool",
++      "default": true
++    }
++  }
++}
+diff --git a/packaging/preflight.py b/packaging/preflight.py
+new file mode 100644
+index 0000000..5c80937
+--- /dev/null
++++ b/packaging/preflight.py
+@@ -0,0 +1,9 @@
++"""Everything to check before a push. Exits 0 only if all of it passes."""
++import subprocess
++import sys
++
++steps = [
++    [sys.executable, "-m", "pytest", "-q", "tests"],
++    [sys.executable, "packaging/settings_schema.py", "--check"],
++]
++sys.exit(max([subprocess.run(step).returncode for step in steps]))
+diff --git a/packaging/settings_schema.py b/packaging/settings_schema.py
+new file mode 100644
+index 0000000..97b30f0
+--- /dev/null
++++ b/packaging/settings_schema.py
+@@ -0,0 +1,38 @@
++"""Writes docs/settings.schema.json. The installer uses it to repair a damaged settings file.
++
++    python packaging/settings_schema.py           write it
++    python packaging/settings_schema.py --check   fail if it is out of date
++"""
++import json
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++
++from yoto_maker.settings import _DEFAULTS  # noqa: E402
++
++NAME, ME = "docs/settings.schema.json", "packaging/settings_schema.py"
++FILE = ROOT / NAME
++
++
++def render() -> str:
++    settings = {k: {"type": type(v).__name__, "default": v} for k, v in sorted(_DEFAULTS.items())}
++    return json.dumps({"settings": settings}, indent=2) + "\n"
++
++
++def main() -> int:
++    text = render()
++    if "--check" not in sys.argv:
++        FILE.write_text(text, encoding="utf-8")
++        print(f"wrote {NAME}")
++        return 0
++    if not FILE.exists() or FILE.read_text(encoding="utf-8") != text:
++        print(f"{NAME} is out of date. Run: python {ME}")
++        return 1
++    print(f"{NAME} is up to date")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tests/test_api.py b/tests/test_api.py
+index a8128ea..abe90ab 100644
+--- a/tests/test_api.py
++++ b/tests/test_api.py
+@@ -1,6 +1,8 @@
+ """End-to-end API tests via FastAPI TestClient (no real Yoto network)."""
+ from __future__ import annotations
+ 
++import sys
++
+ import pytest
+ from fastapi.testclient import TestClient
+ 
+@@ -161,6 +163,7 @@ def test_auto_apply_picture_skips_when_no_art_and_when_already_set(temp_config):
+     assert draft.picture_source == "upload"
+ 
+ 
++@pytest.mark.skipif(sys.platform != "win32", reason="needs the Windows emoji font")
+ def test_emoji_list_and_set(client):
+     r = client.get("/api/emoji")
+     assert r.status_code == 200
+@@ -205,6 +208,7 @@ def test_reset(client, sample_mp3):
+     assert client.get("/api/draft").json()["tracks"] == []
+ 
+ 
++@pytest.mark.skipif(sys.platform != "win32", reason="uses a Windows path")
+ def test_upload_filename_cannot_escape(client, sample_mp3, temp_config):
+     # A path-traversal filename must be reduced to its basename.
+     with open(sample_mp3, "rb") as fh:

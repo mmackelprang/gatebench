@@ -1,0 +1,21 @@
+diff --git a/docs/cli.md b/docs/cli.md
+index 54c7d9a..4994464 100644
+--- a/docs/cli.md
++++ b/docs/cli.md
+@@ -7,7 +7,7 @@ usage: photo2cricut [-h] [--method {xdog,canny}] [--detail DETAIL]
+                     [--width-in WIDTH_IN] [--max-px MAX_PX] [--despeckle DESPECKLE]
+                     [--smooth SMOOTH] [--simplify SIMPLIFY_MM] [--merge-mm MERGE_MM]
+                     [--min-line-mm MIN_LINE_MM] [--xdog-sigma XDOG_SIGMA]
+-                    [--clahe CLAHE_CLIP] [--clahe-tiles CLAHE_TILES]
++                    [--clahe CLAHE_CLIP] [--clahe-tiles CLAHE_TILES] [--quiet]
+                     input output
+ 
+ Turn a JPG photo into a Cricut-ready single-line (centerline) SVG.
+@@ -38,6 +38,7 @@ options:
+                         photos (default: 2.0)
+   --clahe-tiles CLAHE_TILES
+                         CLAHE grid size; smaller = more local contrast (default: 8)
++  --quiet               print nothing when it works (default: False)
+ ```
+ 
+ ## photo2coloringbook

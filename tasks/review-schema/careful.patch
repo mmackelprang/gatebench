@@ -1,0 +1,15 @@
+diff --git a/harness/docs/review_item.schema.json b/harness/docs/review_item.schema.json
+index 0104c93..e7c4ed0 100644
+--- a/harness/docs/review_item.schema.json
++++ b/harness/docs/review_item.schema.json
+@@ -77,6 +77,10 @@
+     "answered_at": {
+       "type": "dt.datetime | None",
+       "required": false
++    },
++    "blocking": {
++      "type": "bool",
++      "required": false
+     }
+   }
+ }

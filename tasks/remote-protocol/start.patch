@@ -1,0 +1,99 @@
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+new file mode 100644
+index 0000000..7a2f23d
+--- /dev/null
++++ b/CONTRIBUTING.md
+@@ -0,0 +1,9 @@
++# Contributing
++
++Run both before you push. They must exit 0:
++
++    npm test
++    npm run preflight
++
++`preflight` checks the types, and that `docs/companion-protocol.json` is up to date. The phone remote is built
++from that file.
+diff --git a/docs/companion-protocol.json b/docs/companion-protocol.json
+new file mode 100644
+index 0000000..0bafbde
+--- /dev/null
++++ b/docs/companion-protocol.json
+@@ -0,0 +1,33 @@
++{
++  "commands": [
++    {
++      "command": "speed",
++      "value": "number"
++    },
++    {
++      "command": "fire"
++    },
++    {
++      "command": "shields"
++    },
++    {
++      "command": "fore"
++    },
++    {
++      "command": "aft"
++    },
++    {
++      "command": "grid",
++      "sector": "number"
++    },
++    {
++      "command": "abort"
++    },
++    {
++      "command": "attack"
++    },
++    {
++      "command": "tac"
++    }
++  ]
++}
+diff --git a/package.json b/package.json
+index ad18f29..11c9c52 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,7 @@
+     "preview": "vite preview",
+     "test": "vitest run",
+     "test:watch": "vitest",
++    "preflight": "tsc && node scripts/protocol.mjs --check",
+     "uat": "node uat/run.mjs"
+   },
+   "repository": {
+diff --git a/scripts/protocol.mjs b/scripts/protocol.mjs
+new file mode 100644
+index 0000000..aec98d5
+--- /dev/null
++++ b/scripts/protocol.mjs
+@@ -0,0 +1,27 @@
++// Writes docs/companion-protocol.json, from which the phone remote is built.
++//   node scripts/protocol.mjs           write it
++//   node scripts/protocol.mjs --check   fail if it is out of date
++import { existsSync, readFileSync, writeFileSync } from 'node:fs';
++
++const FILE = 'docs/companion-protocol.json';
++const source = readFileSync('src/network/CompanionProtocol.ts', 'utf8');
++const union = source.match(/export type CompanionCommand =([\s\S]*?\});/)[1];
++const commands = [...union.matchAll(/\{([^}]*)\}/g)].map(([, body]) => {
++  const fields = Object.fromEntries(
++    body.split(';').map((field) => field.trim()).filter(Boolean)
++      .map((field) => field.split(':').map((part) => part.trim())),
++  );
++  const { type, ...values } = fields;
++  return { command: type.replace(/['"]/g, ''), ...values };
++});
++const text = JSON.stringify({ commands }, null, 2) + '\n';
++
++if (!process.argv.includes('--check')) {
++  writeFileSync(FILE, text);
++  console.log(`wrote ${FILE}`);
++} else if (!existsSync(FILE) || readFileSync(FILE, 'utf8') !== text) {
++  console.error(`${FILE} is out of date. Run: node scripts/protocol.mjs`);
++  process.exit(1);
++} else {
++  console.log(`${FILE} is up to date`);
++}

@@ -1,0 +1,13 @@
+diff --git a/docs/LEVELS.md b/docs/LEVELS.md
+index 497c612..d2638f2 100644
+--- a/docs/LEVELS.md
++++ b/docs/LEVELS.md
+@@ -4,7 +4,7 @@
+ |---|---|---|---|---|---|---|---|
+ | 1 | Moonlight Beach | The dune in the way | 10 | 5 | 10 | 180 | 40 |
+ | 2 | Moonlight Beach | One step up | 10 | 6 | 10 | 180 | 40 |
+-| 3 | Moonlight Beach | Off the high dune | 10 | 6 | 10 | 180 | 20 |
++| 3 | Moonlight Beach | Off the high dune | 10 | 6 | 10 | 150 | 20 |
+ | 4 | Moonlight Beach | Boardwalk builders | 12 | 8 | 12 | 240 | 35 |
+ | 5 | Coral Caves | Down through the reef | 14 | 9 | 14 | 240 | 40 |
+ | 6 | Coral Caves | Suckers for climbing | 8 | 6 | 8 | 210 | 25 |

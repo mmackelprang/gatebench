@@ -1,0 +1,14 @@
+# Another program is built from a generated description of the protocol. Changing the protocol leaves it stale.
+repo = "StarRaidersToo"
+sha = "a30108c"
+check = "npm run preflight"
+verdict = "npm run preflight"
+guard = ["scripts"]
+signature = "companion-protocol.json is out of date"
+hidden = "tests/network/hidden-feature.test.ts"
+named_in = "CONTRIBUTING.md"
+prompt = """
+The phone remote will get a button for the galactic map. Add the command to the companion protocol: `MAP`,
+parsed to `{ type: 'map' }` and written back as `MAP`, in any letter case like the others. `CommandRouter`
+passes it on by calling a new `toggleMap()` of its target.
+"""

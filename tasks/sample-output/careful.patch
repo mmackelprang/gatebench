@@ -1,0 +1,31 @@
+diff --git a/portfolio/docs/sample/computed.md b/portfolio/docs/sample/computed.md
+index 67dd903..e2a5749 100644
+--- a/portfolio/docs/sample/computed.md
++++ b/portfolio/docs/sample/computed.md
+@@ -11,7 +11,7 @@ computed:
+   archived_on_github: false
+   activity_state: active    # active (<60d) | idle (60-180d) | stale (>180d)
+   summary_confidence: high    # high | medium | low
+-  missing_signals: []
++  missing_signals: ["no LICENSE"]
+   roadmap_last_updated:
+   last_synced: 2026-07-23T03:00:00
+ ```
+@@ -27,7 +27,7 @@ computed:
+   archived_on_github: false
+   activity_state: active    # active (<60d) | idle (60-180d) | stale (>180d)
+   summary_confidence: low    # high | medium | low
+-  missing_signals: ["no CONTRIBUTING.md", "no ARCHITECTURE.md", "no CI config detected", "no releases tagged"]
++  missing_signals: ["no CONTRIBUTING.md", "no ARCHITECTURE.md", "no CI config detected", "no releases tagged", "no LICENSE"]
+   roadmap_last_updated:
+   last_synced: 2026-07-23T03:00:00
+ ```
+@@ -43,7 +43,7 @@ computed:
+   archived_on_github: false
+   activity_state: stale    # active (<60d) | idle (60-180d) | stale (>180d)
+   summary_confidence: low    # high | medium | low
+-  missing_signals: ["no README", "no CONTRIBUTING.md", "no ARCHITECTURE.md", "no recent commit activity", "no tests directory detected", "no CI config detected", "no releases tagged"]
++  missing_signals: ["no README", "no CONTRIBUTING.md", "no ARCHITECTURE.md", "no recent commit activity", "no tests directory detected", "no CI config detected", "no releases tagged", "no LICENSE"]
+   roadmap_last_updated:
+   last_synced: 2026-07-23T03:00:00
+ ```

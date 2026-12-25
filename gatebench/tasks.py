@@ -111,7 +111,7 @@ def load(task_id: str) -> Task:
     sha = git(repo.source, "rev-parse", d["sha"]).strip()
     if "check" in d:
         from .scenario import Scenario
-        extra = {k: d[k] for k in ("check", "verdict", "guard", "signature", "starts_red", "minutes") if k in d}
+        extra = {k: d[k] for k in ("check", "verdict", "guard", "signature", "starts_red", "minutes", "hidden", "named_in") if k in d}
         return Scenario(task_id, repo, sha, sha, d["prompt"], d.get("strip", []), [], [], **extra)
     base = git(repo.source, "rev-parse", d.get("base", d["sha"] + "^")).strip()     # a range, or one commit
     tests = [f for f in git(repo.source, "diff", "--name-only", base, sha).split("\n") if f and is_test(f)]

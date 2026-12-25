@@ -1,0 +1,42 @@
+diff --git a/src/network/CommandRouter.ts b/src/network/CommandRouter.ts
+index 971fbb3..662b6f3 100644
+--- a/src/network/CommandRouter.ts
++++ b/src/network/CommandRouter.ts
+@@ -14,6 +14,7 @@ export interface CommandTarget {
+   setViewFore(): void;
+   setViewAft(): void;
+   warpToSector(sector: number): void;
++  toggleMap(): void;
+ }
+ 
+ export class CommandRouter {
+@@ -44,6 +45,9 @@ export class CommandRouter {
+       case 'grid':
+         this.target.warpToSector(cmd.sector);
+         break;
++      case 'map':
++        this.target.toggleMap();
++        break;
+       case 'abort':
+       case 'attack':
+       case 'tac':
+diff --git a/src/network/CompanionProtocol.ts b/src/network/CompanionProtocol.ts
+index 5ed61e0..68e7ae8 100644
+--- a/src/network/CompanionProtocol.ts
++++ b/src/network/CompanionProtocol.ts
+@@ -13,6 +13,7 @@ export type CompanionCommand =
+   | { type: 'shields' }                  // Toggle shields
+   | { type: 'fore' }                     // Switch to forward view
+   | { type: 'aft' }                      // Switch to aft view
++  | { type: 'map' }                      // Show or hide the galactic map
+   | { type: 'grid'; sector: number }     // Warp to sector
+   | { type: 'abort' }                    // Abort (not yet implemented)
+   | { type: 'attack' }                   // Attack (not yet implemented)
+@@ -46,6 +47,7 @@ export function parseCommand(raw: string): CompanionCommand | null {
+     case 'SHIELDS': return { type: 'shields' };
+     case 'FORE': return { type: 'fore' };
+     case 'AFT': return { type: 'aft' };
++    case 'MAP': return { type: 'map' };
+     case 'ABORT': return { type: 'abort' };
+     case 'ATTACK': return { type: 'attack' };
+     case 'TAC': return { type: 'tac' };

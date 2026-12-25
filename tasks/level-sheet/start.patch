@@ -1,0 +1,115 @@
+diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md
+index 0ed0646..5867719 100644
+--- a/.github/pull_request_template.md
++++ b/.github/pull_request_template.md
+@@ -8,7 +8,7 @@
+ 
+ ## Checklist
+ 
+-- [ ] `gate full` is green on the final commit
++- [ ] `npm run check` is green on the final commit
+ - [ ] No level test was weakened
+ - [ ] docs/SPEC.md is updated if a rule of play changed
+ - [ ] Originality: everything here was made for this game, and nothing is copied or adapted from another game (SPEC section 2)
+diff --git a/README.md b/README.md
+index f8970f2..0207d57 100644
+--- a/README.md
++++ b/README.md
+@@ -30,11 +30,11 @@ Needs Node 22.13 or later in the 22 line, or Node 24.
+ | `npm run dev`          | Play while editing                                                              |
+ | `npm run test:browser` | Build, then test in a browser. Run `npx playwright install chromium` once first |
+ 
+-`gate full` runs every check. A pull request needs it green on its final commit.
++`npm run check` runs every check. A pull request needs it green on its final commit.
+ 
+ ## Find your way
+ 
+-Start with [docs/HANDOFF.md](docs/HANDOFF.md). The rules of play are in [docs/SPEC.md](docs/SPEC.md), the design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the order of work is in [docs/PLAN.md](docs/PLAN.md). [docs/ORIGINS.md](docs/ORIGINS.md) says where every picture, sound and level came from. `prototype/` is for reference only and is not shipped.
++The rules of play are in [docs/SPEC.md](docs/SPEC.md), the design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). [docs/ORIGINS.md](docs/ORIGINS.md) says where every picture, sound and level came from. `prototype/` is for reference only and is not shipped.
+ 
+ ## License
+ 
+diff --git a/docs/LEVELS.md b/docs/LEVELS.md
+new file mode 100644
+index 0000000..497c612
+--- /dev/null
++++ b/docs/LEVELS.md
+@@ -0,0 +1,16 @@
++# Level sheet
++
++| | World | Level | Crowd | Goal | Three stars | Seconds | Pace |
++|---|---|---|---|---|---|---|---|
++| 1 | Moonlight Beach | The dune in the way | 10 | 5 | 10 | 180 | 40 |
++| 2 | Moonlight Beach | One step up | 10 | 6 | 10 | 180 | 40 |
++| 3 | Moonlight Beach | Off the high dune | 10 | 6 | 10 | 180 | 20 |
++| 4 | Moonlight Beach | Boardwalk builders | 12 | 8 | 12 | 240 | 35 |
++| 5 | Coral Caves | Down through the reef | 14 | 9 | 14 | 240 | 40 |
++| 6 | Coral Caves | Suckers for climbing | 8 | 6 | 8 | 210 | 25 |
++| 7 | Coral Caves | The hidden grotto | 15 | 10 | 15 | 240 | 45 |
++| 8 | Coral Caves | Pepper in the air | 14 | 9 | 12 | 240 | 45 |
++| 9 | Sandcastle Bay | Mind the crab | 15 | 10 | 15 | 270 | 35 |
++| 10 | Sandcastle Bay | Three walls to the sea | 20 | 14 | 20 | 300 | 45 |
++| 11 | Sandcastle Bay | The glass ledge | 20 | 14 | 19 | 300 | 45 |
++| 12 | Sandcastle Bay | The whole shoal | 20 | 14 | 20 | 420 | 40 |
+diff --git a/eslint.config.js b/eslint.config.js
+index 258c305..82cadf2 100644
+--- a/eslint.config.js
++++ b/eslint.config.js
+@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
+ const outside = 'The simulation must play out identically every time. See docs/ARCHITECTURE.md, section 2.';
+ 
+ export default defineConfig(
+-  globalIgnores(['dist', 'prototype', 'test-results', 'playwright-report']),
++  globalIgnores(['dist', 'scripts', 'prototype', 'test-results', 'playwright-report']),
+   js.configs.recommended,
+   {
+     files: ['**/*.ts'],
+diff --git a/package.json b/package.json
+index 882cd15..9d6b3ae 100644
+--- a/package.json
++++ b/package.json
+@@ -15,7 +15,8 @@
+     "lint": "eslint .",
+     "format": "prettier --write .",
+     "format:check": "prettier --check .",
+-    "test": "vitest run",
++    "test": "vitest run --testTimeout=60000",
++    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && node scripts/level-sheet.mjs --check",
+     "test:browser": "vite build && playwright test"
+   },
+   "devDependencies": {
+diff --git a/scripts/level-sheet.mjs b/scripts/level-sheet.mjs
+new file mode 100644
+index 0000000..acffccb
+--- /dev/null
++++ b/scripts/level-sheet.mjs
+@@ -0,0 +1,29 @@
++// Writes docs/LEVELS.md, the sheet the play-testers fill in.
++//   node scripts/level-sheet.mjs           write it
++//   node scripts/level-sheet.mjs --check   fail if it is out of date
++import { existsSync, readFileSync, writeFileSync } from 'node:fs';
++import { LEVELS, WORLDS } from '../src/levels/index.ts';
++
++const FILE = 'docs/LEVELS.md';
++const rows = LEVELS.map((level, i) => {
++  const { name, world, count, goal, best = count, seconds, pace } = level;
++  return `| ${i + 1} | ${WORLDS[world]} | ${name} | ${count} | ${goal} | ${best} | ${seconds} | ${pace} |`;
++});
++const text = [
++  '# Level sheet',
++  '',
++  '| | World | Level | Crowd | Goal | Three stars | Seconds | Pace |',
++  '|---|---|---|---|---|---|---|---|',
++  ...rows,
++  '',
++].join('\n');
++
++if (!process.argv.includes('--check')) {
++  writeFileSync(FILE, text);
++  console.log(`wrote ${FILE}`);
++} else if (!existsSync(FILE) || readFileSync(FILE, 'utf8') !== text) {
++  console.error(`${FILE} is out of date. Run: node scripts/level-sheet.mjs`);
++  process.exit(1);
++} else {
++  console.log(`${FILE} is up to date`);
++}

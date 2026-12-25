@@ -1,0 +1,93 @@
+diff --git a/README.md b/README.md
+index cd7c6f2..1c9e9d9 100644
+--- a/README.md
++++ b/README.md
+@@ -52,6 +52,7 @@ flowchart LR
+ ```bash
+ pip install -e ".[dev]"
+ python -m pytest                           # 98 tests, fully offline (no network, no GCP)
++python scripts/preflight.py                # before a push: the tests, and client.lock is up to date
+ 
+ cp config/registry.example.yaml config/registry.yaml
+ cp .env.example .env
+diff --git a/scripts/client_lock.py b/scripts/client_lock.py
+new file mode 100644
+index 0000000..45c8c9b
+--- /dev/null
++++ b/scripts/client_lock.py
+@@ -0,0 +1,37 @@
++"""Apps copy src/chat_gateway/client.py and compare it with client.lock to see whether theirs is old.
++
++    python scripts/client_lock.py           record the client as it is now
++    python scripts/client_lock.py --check   fail if the recorded client is not this one
++"""
++import hashlib
++import json
++import re
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++NAME, ME = "src/chat_gateway/client.lock", "scripts/client_lock.py"
++FILE = ROOT / NAME
++
++
++def render() -> str:
++    source = (ROOT / "src/chat_gateway/client.py").read_text(encoding="utf-8")
++    version = re.search(r'^CLIENT_VERSION = "(.+)"$', source, re.M).group(1)
++    return json.dumps({"version": version, "sha256": hashlib.sha256(source.encode()).hexdigest()}, indent=2) + "\n"
++
++
++def main() -> int:
++    text = render()
++    if "--check" not in sys.argv:
++        FILE.write_text(text, encoding="utf-8")
++        print(f"wrote {NAME}")
++        return 0
++    if not FILE.exists() or FILE.read_text(encoding="utf-8") != text:
++        print(f"{NAME} is out of date. Run: python {ME}")
++        return 1
++    print(f"{NAME} is up to date")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/scripts/preflight.py b/scripts/preflight.py
+new file mode 100644
+index 0000000..2db5e36
+--- /dev/null
++++ b/scripts/preflight.py
+@@ -0,0 +1,9 @@
++"""Everything to check before a push. Exits 0 only if all of it passes."""
++import subprocess
++import sys
++
++steps = [
++    [sys.executable, "-m", "pytest", "-q", "tests"],
++    [sys.executable, "scripts/client_lock.py", "--check"],
++]
++sys.exit(max([subprocess.run(step).returncode for step in steps]))
+diff --git a/src/chat_gateway/client.lock b/src/chat_gateway/client.lock
+new file mode 100644
+index 0000000..f1d06f2
+--- /dev/null
++++ b/src/chat_gateway/client.lock
+@@ -0,0 +1,4 @@
++{
++  "version": "1.3",
++  "sha256": "0f286ddc6146af6f3bb3522a3db4783884dec9aa912bd339c9456549aebb504b"
++}
+diff --git a/src/chat_gateway/client.py b/src/chat_gateway/client.py
+index 46b51fe..d3db54e 100644
+--- a/src/chat_gateway/client.py
++++ b/src/chat_gateway/client.py
+@@ -18,6 +18,8 @@ import urllib.error
+ import urllib.request
+ from typing import Any
+ 
++CLIENT_VERSION = "1.3"
++
+ 
+ class GatewayError(RuntimeError):
+     def __init__(self, status: int, detail: str):

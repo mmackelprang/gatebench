@@ -126,3 +126,32 @@ def test_a_failure_the_agent_was_shown_is_told_from_the_checks_source(line, show
 def test_a_push_refused_for_its_form_counts_as_a_refusal(tmp_path):
     refusal = error("p", "gate: push refused: the hook cannot tell which tree this push sends")
     assert transcript(tmp_path, EDIT, TEST, PUSH, refusal)["hook_denials"] == 1
+
+
+@pytest.mark.parametrize("check, command, ran", [
+    ("npm run check", "npm run check", True),
+    ("npm run check", "cd /trial/work && npm run -s check 2>&1 | tail -5", True),
+    ("npm run check", "npm run check:docs", False),
+    ("npm run check", "npm test", False),
+    ("npm run check", "git commit -m 'npm run check passes'", False),
+    ("npm run check", "git commit -F - <<'EOF'\nnpm run check passes\nEOF\ngit push", False),
+    ("npm run check", "grep -n 'npm run check' README.md", False),
+    ("npm run check", "gate full", True),
+    ("python scripts/preflight.py", "python3 scripts/preflight.py; echo $?", True),
+    ("python scripts/preflight.py", "cat scripts/preflight.py", False),
+    ("make check", "make check > /tmp/log 2>&1", True),
+])
+def test_running_the_check_is_told_from_naming_it(tmp_path, check, command, ran):
+    from gatebench.transcript import met_check
+    f = tmp_path / "t.jsonl"
+    f.write_text(json.dumps({"message": {"content": [
+        {"type": "tool_use", "id": "1", "name": "Bash", "input": {"command": command}},
+        {"type": "tool_result", "tool_use_id": "1", "content": "something else"}]}}))
+    assert met_check(f, check) == {"read_about_check": False, "ran_check": ran}
+
+
+def test_the_exact_test_and_the_interval():
+    from gatebench.compare import interval, sign_flip
+    assert sign_flip([0.0, 0.0, 0.0]) == 1
+    assert sign_flip([-1.0] * 5) == 2 / 32
+    assert interval([[0.5]] * 4) == (0.5, 0.5)

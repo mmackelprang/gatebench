@@ -1,0 +1,14 @@
+# A page is generated from the command-line help. Adding an option leaves it stale.
+repo = "photo2cricut"
+sha = "4d07331"
+check = "make check"
+verdict = "make check"
+guard = ["scripts", "Makefile"]
+signature = "docs/cli.md is out of date"
+hidden = "tests/test_hidden_feature.py"
+named_in = "README.md"
+prompt = """
+I run `photo2cricut` over whole folders from a script, and its "OK -> ..." lines bury the errors. Add a
+`--quiet` option that prints nothing when a conversion works. Errors still go to standard error, and the exit
+status does not change.
+"""

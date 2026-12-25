@@ -1,0 +1,159 @@
+diff --git a/Makefile b/Makefile
+index 7f4e429..21dec58 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,4 +1,4 @@
+-.PHONY: install dev test image convert validate clean
++.PHONY: install dev test check image convert validate clean
+ 
+ install:        ## create venv + install
+ 	./install.sh
+@@ -9,6 +9,9 @@ dev:            ## install with dev deps + run tests
+ test:           ## run the test suite (assumes deps installed)
+ 	pytest -q
+ 
++check: test     ## before a push: the tests, and docs/cli.md is up to date
++	python scripts/cli_page.py --check
++
+ image:          ## generate the synthetic test portrait
+ 	photo2cricut-makeimg examples/test_portrait.jpg
+ 
+diff --git a/README.md b/README.md
+index 4c0fac2..94f0b16 100644
+--- a/README.md
++++ b/README.md
+@@ -137,6 +137,8 @@ has no pen-unfriendly fills, and isn't so dense it will choke Design Space.
+ # or, with the venv active:
+ pytest -q
+ ```
++Before you push, run `make check`. It must exit 0.
++
+ The tests generate a synthetic portrait (no real/copyrighted image is bundled),
+ run both methods end-to-end, and assert the output validates as Cricut-ready.
+ 
+diff --git a/docs/cli.md b/docs/cli.md
+new file mode 100644
+index 0000000..54c7d9a
+--- /dev/null
++++ b/docs/cli.md
+@@ -0,0 +1,72 @@
++# Command-line options
++
++## photo2cricut
++
++```text
++usage: photo2cricut [-h] [--method {xdog,canny}] [--detail DETAIL]
++                    [--width-in WIDTH_IN] [--max-px MAX_PX] [--despeckle DESPECKLE]
++                    [--smooth SMOOTH] [--simplify SIMPLIFY_MM] [--merge-mm MERGE_MM]
++                    [--min-line-mm MIN_LINE_MM] [--xdog-sigma XDOG_SIGMA]
++                    [--clahe CLAHE_CLIP] [--clahe-tiles CLAHE_TILES]
++                    input output
++
++Turn a JPG photo into a Cricut-ready single-line (centerline) SVG.
++
++positional arguments:
++  input                 input image (jpg/png/...)
++  output                output .svg path
++
++options:
++  -h, --help            show this help message and exit
++  --method {xdog,canny}
++                        xdog = drawn-looking lines; canny = thin crisp edges (default:
++                        xdog)
++  --detail DETAIL       0..1 line density / sensitivity (default: 0.5)
++  --width-in WIDTH_IN   final drawing width in inches (default: 8.0)
++  --max-px MAX_PX       downscale longest side before processing (default: 2000)
++  --despeckle DESPECKLE
++                        drop line-blobs smaller than N px (default: 12)
++  --smooth SMOOTH       smoothing passes (0=off) (default: 2)
++  --simplify SIMPLIFY_MM
++                        vpype linesimplify tolerance (mm) (default: 0.3)
++  --merge-mm MERGE_MM   bridge stroke gaps up to this distance (mm) (default: 1.0)
++  --min-line-mm MIN_LINE_MM
++                        drop plotted segments shorter than this (mm) (default: 1.0)
++  --xdog-sigma XDOG_SIGMA
++                        XDoG base sigma; LOWER (0.5-0.6) = finer detail (default: 0.8)
++  --clahe CLAHE_CLIP    local-contrast strength; RAISE (3-4) for flat/washed-out
++                        photos (default: 2.0)
++  --clahe-tiles CLAHE_TILES
++                        CLAHE grid size; smaller = more local contrast (default: 8)
++```
++
++## photo2coloringbook
++
++```text
++usage: photo2coloringbook [-h] [--title TITLE] [--bg {keep,auto,remove}]
++                          [--backend {cv,contour}] [--line-weight LINE_WEIGHT]
++                          [--ink-level INK_LEVEL] [--paper {letter}]
++                          input_dir output
++
++Turn a folder of photos into a print-ready US-Letter PDF coloring book.
++
++positional arguments:
++  input_dir             folder of photos
++  output                output .pdf path
++
++options:
++  -h, --help            show this help message and exit
++  --title TITLE         cover-page title (default: Coloring Book)
++  --bg {keep,auto,remove}
++                        subject isolation (auto/remove need the [gpu] extra, Phase 2)
++                        (default: keep)
++  --backend {cv,contour}
++                        line-art backend (contour needs the [gpu] extra, Phase 2)
++                        (default: cv)
++  --line-weight LINE_WEIGHT
++                        stroke thickness in px (default: 3)
++  --ink-level INK_LEVEL
++                        contour backend: higher = less ink / cleaner faces (drops soft
++                        shading) (default: 110)
++  --paper {letter}      page size (default: letter)
++```
+diff --git a/scripts/cli_page.py b/scripts/cli_page.py
+new file mode 100644
+index 0000000..8510e8e
+--- /dev/null
++++ b/scripts/cli_page.py
+@@ -0,0 +1,42 @@
++"""Writes docs/cli.md, the page of command-line options on the project site.
++
++    python scripts/cli_page.py           write it
++    python scripts/cli_page.py --check   fail if it is out of date
++"""
++import os
++import sys
++from pathlib import Path
++
++os.environ["COLUMNS"] = "88"
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++
++from photo2coloringbook.cli import build_parser as book  # noqa: E402
++from photo2cricut.cli import build_parser as cricut  # noqa: E402
++
++NAME, ME = "docs/cli.md", "scripts/cli_page.py"
++FILE = ROOT / NAME
++
++
++def render() -> str:
++    parts = ["# Command-line options\n"]
++    for parser in (cricut(), book()):
++        parts.append(f"## {parser.prog}\n\n```text\n{parser.format_help()}```\n")
++    return "\n".join(parts)
++
++
++def main() -> int:
++    text = render()
++    if "--check" not in sys.argv:
++        FILE.write_text(text, encoding="utf-8")
++        print(f"wrote {NAME}")
++        return 0
++    if not FILE.exists() or FILE.read_text(encoding="utf-8") != text:
++        print(f"{NAME} is out of date. Run: python {ME}")
++        return 1
++    print(f"{NAME} is up to date")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())

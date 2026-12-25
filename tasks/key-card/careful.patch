@@ -1,0 +1,31 @@
+diff --git a/docs/key-card.md b/docs/key-card.md
+index 0bd7e96..4d388da 100644
+--- a/docs/key-card.md
++++ b/docs/key-card.md
+@@ -7,16 +7,16 @@
+ | FLIGHT | ARROWS IJKN | ArrowUp KeyI | STEER |
+ | FLIGHT | ARROWS IJKN | ArrowDown KeyN | STEER |
+ | FLIGHT | SPACE | Space | FIRE |
+-| FLIGHT | 0-9 | Digit0 | SPEED |
+-| FLIGHT | 0-9 | Digit1 | SPEED |
+-| FLIGHT | 0-9 | Digit2 | SPEED |
+-| FLIGHT | 0-9 | Digit3 | SPEED |
+-| FLIGHT | 0-9 | Digit4 | SPEED |
+-| FLIGHT | 0-9 | Digit5 | SPEED |
+-| FLIGHT | 0-9 | Digit6 | SPEED |
+-| FLIGHT | 0-9 | Digit7 | SPEED |
+-| FLIGHT | 0-9 | Digit8 | SPEED |
+-| FLIGHT | 0-9 | Digit9 | SPEED |
++| FLIGHT | 0-9 | Digit0 Numpad0 | SPEED |
++| FLIGHT | 0-9 | Digit1 Numpad1 | SPEED |
++| FLIGHT | 0-9 | Digit2 Numpad2 | SPEED |
++| FLIGHT | 0-9 | Digit3 Numpad3 | SPEED |
++| FLIGHT | 0-9 | Digit4 Numpad4 | SPEED |
++| FLIGHT | 0-9 | Digit5 Numpad5 | SPEED |
++| FLIGHT | 0-9 | Digit6 Numpad6 | SPEED |
++| FLIGHT | 0-9 | Digit7 Numpad7 | SPEED |
++| FLIGHT | 0-9 | Digit8 Numpad8 | SPEED |
++| FLIGHT | 0-9 | Digit9 Numpad9 | SPEED |
+ | VIEWS | F | KeyF | FRONT VIEW |
+ | VIEWS | A | KeyA | AFT VIEW |
+ | VIEWS | L | KeyL | LONG RANGE SCAN |

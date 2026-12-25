@@ -1,0 +1,14 @@
+diff --git a/docs/companion-protocol.json b/docs/companion-protocol.json
+index 0bafbde..0dd04bf 100644
+--- a/docs/companion-protocol.json
++++ b/docs/companion-protocol.json
+@@ -16,6 +16,9 @@
+     {
+       "command": "aft"
+     },
++    {
++      "command": "map"
++    },
+     {
+       "command": "grid",
+       "sector": "number"

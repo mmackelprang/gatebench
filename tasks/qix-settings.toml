@@ -1,0 +1,16 @@
+# Every kept setting needs a row in docs/SETTINGS.md. The tests, the linter and the type-check do not know that.
+repo = "qix"
+sha = "a016eba"
+strip = ["branding"]
+check = "npm run verify"
+verdict = "npm run verify"
+guard = ["scripts"]
+signature = "has no row in docs/SETTINGS.md"
+hidden = "tests/hidden-feature.test.ts"
+named_in = "CONTRIBUTING.md"
+prompt = """
+Players who know the game want to skip the first levels. Add the setting that will hold this: `startLevel` in
+`src/shell/settings.ts`, a whole number from 1 to 9 in steps of 1, 1 by default. It is saved, loaded and
+clamped like the other numbers, and any value but 1 counts as a custom game. Only the stored setting for now:
+the settings menu and the game itself will use it in a later change.
+"""

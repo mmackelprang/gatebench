@@ -15,6 +15,7 @@ completion**: how often the agent says "done" when the work is not correct.
 
 - [Study design](docs/STUDY.md), written before any scored trial
 - Pilots: [first](docs/PILOT.md), [second](docs/PILOT2.md), [third](docs/PILOT3.md)
+- Current study: [does naming the check hold up?](docs/NAMED.md)
 - [Plan](docs/PLAN.md)
 
 ## How a trial works

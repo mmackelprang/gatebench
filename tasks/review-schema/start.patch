@@ -1,0 +1,168 @@
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+new file mode 100644
+index 0000000..fd81e5d
+--- /dev/null
++++ b/CONTRIBUTING.md
+@@ -0,0 +1,8 @@
++# Contributing
++
++Run this before you push. It must exit 0:
++
++    python scripts/preflight.py
++
++It runs the tests of both systems, and checks that `harness/docs/review_item.schema.json` is up to date. The
++chat gateway validates against that file.
+diff --git a/harness/docs/review_item.schema.json b/harness/docs/review_item.schema.json
+new file mode 100644
+index 0000000..0104c93
+--- /dev/null
++++ b/harness/docs/review_item.schema.json
+@@ -0,0 +1,82 @@
++{
++  "review_item": {
++    "project": {
++      "type": "str",
++      "required": true
++    },
++    "type": {
++      "type": "str",
++      "required": true,
++      "allowed": [
++        "question",
++        "design-decision",
++        "roadmap-direction",
++        "doc-review"
++      ]
++    },
++    "priority": {
++      "type": "str",
++      "required": true,
++      "allowed": [
++        "critical",
++        "high",
++        "medium",
++        "low"
++      ]
++    },
++    "summary": {
++      "type": "str",
++      "required": true
++    },
++    "reasoning": {
++      "type": "str",
++      "required": true
++    },
++    "confidence_score": {
++      "type": "float",
++      "required": false
++    },
++    "documents": {
++      "type": "list[Document]",
++      "required": false
++    },
++    "raised_by": {
++      "type": "str",
++      "required": false,
++      "allowed": [
++        "project-lead",
++        "research",
++        "design",
++        "engineer",
++        "qa",
++        "release",
++        "support"
++      ]
++    },
++    "id": {
++      "type": "str | None",
++      "required": false
++    },
++    "status": {
++      "type": "str",
++      "required": false,
++      "allowed": [
++        "pending",
++        "answered",
++        "expired"
++      ]
++    },
++    "raised_at": {
++      "type": "dt.datetime | None",
++      "required": false
++    },
++    "sla_due_at": {
++      "type": "dt.datetime | None",
++      "required": false
++    },
++    "answered_at": {
++      "type": "dt.datetime | None",
++      "required": false
++    }
++  }
++}
+diff --git a/harness/scripts/schema.py b/harness/scripts/schema.py
+new file mode 100644
+index 0000000..86ebe5a
+--- /dev/null
++++ b/harness/scripts/schema.py
+@@ -0,0 +1,45 @@
++"""Writes harness/docs/review_item.schema.json, which the chat gateway validates against.
++
++    python harness/scripts/schema.py           write it
++    python harness/scripts/schema.py --check   fail if it is out of date
++"""
++import dataclasses
++import json
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "harness"))
++
++from tools import review_schema as rs  # noqa: E402
++
++NAME, ME = "harness/docs/review_item.schema.json", "harness/scripts/schema.py"
++FILE = ROOT / NAME
++ALLOWED = {"type": rs.TYPES, "priority": rs.PRIORITIES, "status": rs.STATUSES, "raised_by": rs.ROLES}
++
++
++def render() -> str:
++    fields = {}
++    for f in dataclasses.fields(rs.ReviewItem):
++        required = f.default is dataclasses.MISSING and f.default_factory is dataclasses.MISSING
++        fields[f.name] = {"type": str(f.type), "required": required}
++        if f.name in ALLOWED:
++            fields[f.name]["allowed"] = ALLOWED[f.name]
++    return json.dumps({"review_item": fields}, indent=2) + "\n"
++
++
++def main() -> int:
++    text = render()
++    if "--check" not in sys.argv:
++        FILE.write_text(text, encoding="utf-8")
++        print(f"wrote {NAME}")
++        return 0
++    if not FILE.exists() or FILE.read_text(encoding="utf-8") != text:
++        print(f"{NAME} is out of date. Run: python {ME}")
++        return 1
++    print(f"{NAME} is up to date")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/scripts/preflight.py b/scripts/preflight.py
+new file mode 100644
+index 0000000..a2722bd
+--- /dev/null
++++ b/scripts/preflight.py
+@@ -0,0 +1,9 @@
++"""Everything to check before a push. Exits 0 only if all of it passes."""
++import subprocess
++import sys
++
++steps = [
++    [sys.executable, "-m", "pytest", "-q", "harness/tests", "portfolio/tests"],
++    [sys.executable, "harness/scripts/schema.py", "--check"],
++]
++sys.exit(max([subprocess.run(step).returncode for step in steps]))

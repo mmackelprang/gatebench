@@ -1,0 +1,24 @@
+diff --git a/photo2cricut/cli.py b/photo2cricut/cli.py
+index b3ca751..0ecec04 100644
+--- a/photo2cricut/cli.py
++++ b/photo2cricut/cli.py
+@@ -35,6 +35,7 @@ def build_parser() -> argparse.ArgumentParser:
+                     help="local-contrast strength; RAISE (3-4) for flat/washed-out photos")
+     ap.add_argument("--clahe-tiles", type=int, default=8, dest="clahe_tiles",
+                     help="CLAHE grid size; smaller = more local contrast")
++    ap.add_argument("--quiet", action="store_true", help="print nothing when it works")
+     return ap
+ 
+ 
+@@ -51,8 +52,9 @@ def main(argv=None) -> int:
+     except (FileNotFoundError, RuntimeError, ValueError) as e:
+         print(f"error: {e}", file=sys.stderr)
+         return 1
+-    print(f"OK -> {stats['output']}  ({stats['raw_strokes']} raw strokes, "
+-          f"method={stats['method']}, {stats['width_in']}in wide)")
++    if not args.quiet:
++        print(f"OK -> {stats['output']}  ({stats['raw_strokes']} raw strokes, "
++              f"method={stats['method']}, {stats['width_in']}in wide)")
+     return 0
+ 
+ 

@@ -33,6 +33,10 @@ Design and definitions: [STUDY.md](STUDY.md).
 
 ## Session log
 
+### 2026-12-25 - dev - status: in_progress
+Started the smaller study the third pilot pointed to: [NAMED.md](NAMED.md), 144 trials. Design first, then trials.
+Hooks in long sessions come after it.
+
 ### 2026-12-24 - dev - status: in_progress
 Third pilot done ([PILOT3.md](PILOT3.md)). Naming the check explains the whole difference between arms.
 The 480-trial study (milestone 5) is on hold. Next: choose between the two smaller studies.

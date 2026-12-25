@@ -1,0 +1,14 @@
+diff --git a/dist/lib_popup_labels.gs b/dist/lib_popup_labels.gs
+index 2b28fe8..469684f 100644
+--- a/dist/lib_popup_labels.gs
++++ b/dist/lib_popup_labels.gs
+@@ -12,7 +12,8 @@ function parsePopupLabels(value) {
+     let sepIndex = piece.indexOf('→');
+     let sepLen = 1;
+     if (sepIndex === -1) {
+-      sepIndex = piece.indexOf('->');
++      const ascii = piece.match(/->|=>/);
++      sepIndex = ascii ? ascii.index : -1;
+       sepLen = 2;
+     }
+     if (sepIndex === -1) continue;

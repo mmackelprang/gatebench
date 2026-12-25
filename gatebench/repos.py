@@ -41,6 +41,12 @@ REPOS = {r.name: r for r in (
     Repo("chat-gateway", "pytest", "cg", "src"),
     Repo("yoto-maker", "pytest", "yo", "."),
     Repo("grunion-run", "vitest", "node"),
+    Repo("aiteam", "pytest", "aiteam", "."),
+    Repo("photo2cricut", "pytest", "photo2cricut", "."),
+    Repo("MapsInSheets", "vitest", "node"),
+    Repo("qix", "vitest", "node"),
+    Repo("StarRaiders-ts", "vitest", "node"),
+    Repo("StarRaidersToo", "vitest", "node"),
 )}
 
 

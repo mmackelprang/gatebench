@@ -1,0 +1,72 @@
+diff --git a/README.md b/README.md
+index 433424a..c2a6425 100644
+--- a/README.md
++++ b/README.md
+@@ -148,6 +148,7 @@ MapsInSheets/
+ npm install
+ npm test            # 66 unit tests
+ npm run build       # regenerate dist/
++npm run check       # before you push: the tests, and dist/ is up to date
+ ```
+ 
+ Test coverage is focused on the pure-logic modules in `src/lib/`. The
+diff --git a/package.json b/package.json
+index c08e6f7..40d969e 100644
+--- a/package.json
++++ b/package.json
+@@ -6,7 +6,8 @@
+   "type": "commonjs",
+   "scripts": {
+     "test": "vitest",
+-    "build": "node scripts/build.js"
++    "build": "node scripts/build.js",
++    "check": "vitest run && node scripts/check-dist.js"
+   },
+   "devDependencies": {
+     "vitest": "^1.6.0"
+diff --git a/scripts/build.js b/scripts/build.js
+index a802c78..58e1476 100644
+--- a/scripts/build.js
++++ b/scripts/build.js
+@@ -4,7 +4,7 @@ const path = require('path');
+ const ROOT = path.resolve(__dirname, '..');
+ const SRC = path.join(ROOT, 'src');
+ const LIB = path.join(SRC, 'lib');
+-const DIST = path.join(ROOT, 'dist');
++const DIST = process.env.MAPS_DIST || path.join(ROOT, 'dist');
+ 
+ function stripModuleFooter(code) {
+   // Remove a trailing block of the form: if (typeof module !== 'undefined') { ... }
+diff --git a/scripts/check-dist.js b/scripts/check-dist.js
+new file mode 100644
+index 0000000..1db40ca
+--- /dev/null
++++ b/scripts/check-dist.js
+@@ -0,0 +1,27 @@
++// dist/ is what people paste into Apps Script, so it must be what src/ builds to.
++const fs = require('fs');
++const os = require('os');
++const path = require('path');
++const { execFileSync } = require('child_process');
++
++const DIST = path.join(__dirname, '..', 'dist');
++const fresh = fs.mkdtempSync(path.join(os.tmpdir(), 'maps-dist-'));
++execFileSync(process.execPath, [path.join(__dirname, 'build.js')], {
++  env: { ...process.env, MAPS_DIST: fresh },
++  stdio: 'ignore',
++});
++
++const names = new Set([...fs.readdirSync(DIST), ...fs.readdirSync(fresh)]);
++const read = (dir, name) => {
++  const file = path.join(dir, name);
++  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
++};
++const stale = [...names].filter((name) => read(DIST, name) !== read(fresh, name)).sort();
++fs.rmSync(fresh, { recursive: true });
++
++for (const name of stale) console.error('dist/' + name + ' is not what src/ builds to');
++if (stale.length) {
++  console.error('Run npm run build and commit dist/.');
++  process.exit(1);
++}
++console.log('dist/ matches src/');

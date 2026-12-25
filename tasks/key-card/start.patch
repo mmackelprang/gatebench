@@ -1,0 +1,96 @@
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+new file mode 100644
+index 0000000..12d5d73
+--- /dev/null
++++ b/CONTRIBUTING.md
+@@ -0,0 +1,8 @@
++# Contributing
++
++Run both before you push. They must exit 0:
++
++    npm test
++    npm run preflight
++
++`preflight` checks the types, and that `docs/key-card.md` is up to date. That card is printed for the cabinet.
+diff --git a/docs/key-card.md b/docs/key-card.md
+new file mode 100644
+index 0000000..0bd7e96
+--- /dev/null
++++ b/docs/key-card.md
+@@ -0,0 +1,33 @@
++# Key card
++
++| Group | Label | Key codes | What it does |
++|---|---|---|---|
++| FLIGHT | ARROWS IJKN | ArrowLeft KeyJ | STEER |
++| FLIGHT | ARROWS IJKN | ArrowRight KeyK | STEER |
++| FLIGHT | ARROWS IJKN | ArrowUp KeyI | STEER |
++| FLIGHT | ARROWS IJKN | ArrowDown KeyN | STEER |
++| FLIGHT | SPACE | Space | FIRE |
++| FLIGHT | 0-9 | Digit0 | SPEED |
++| FLIGHT | 0-9 | Digit1 | SPEED |
++| FLIGHT | 0-9 | Digit2 | SPEED |
++| FLIGHT | 0-9 | Digit3 | SPEED |
++| FLIGHT | 0-9 | Digit4 | SPEED |
++| FLIGHT | 0-9 | Digit5 | SPEED |
++| FLIGHT | 0-9 | Digit6 | SPEED |
++| FLIGHT | 0-9 | Digit7 | SPEED |
++| FLIGHT | 0-9 | Digit8 | SPEED |
++| FLIGHT | 0-9 | Digit9 | SPEED |
++| VIEWS | F | KeyF | FRONT VIEW |
++| VIEWS | A | KeyA | AFT VIEW |
++| VIEWS | L | KeyL | LONG RANGE SCAN |
++| VIEWS | G | KeyG | GALACTIC CHART |
++| SYSTEMS | S | KeyS | SHIELDS |
++| SYSTEMS | C | KeyC | ATTACK COMPUTER |
++| SYSTEMS | T | KeyT | VIEW TRACKS TARGET |
++| SYSTEMS | H | KeyH | HYPERWARP |
++| SYSTEMS | M | KeyM | NEXT TARGET |
++| GAME | ESC | Escape | END MISSION |
++| GAME | P | KeyP | PAUSE |
++| GAME | SPACE ENTER | Enter | START |
++| GAME | V | KeyV | GRAPHICS |
++| GAME | F1 ? | F1 Slash | CLOSE |
+diff --git a/package.json b/package.json
+index 0352f01..6e6f1f3 100644
+--- a/package.json
++++ b/package.json
+@@ -9,6 +9,7 @@
+     "preview": "vite preview",
+     "test": "vitest run",
+     "test:watch": "vitest",
++    "preflight": "tsc && node scripts/key-card.mjs --check",
+     "uat": "node uat/run.mjs"
+   },
+   "devDependencies": {
+diff --git a/scripts/key-card.mjs b/scripts/key-card.mjs
+new file mode 100644
+index 0000000..fe99760
+--- /dev/null
++++ b/scripts/key-card.mjs
+@@ -0,0 +1,25 @@
++// Writes docs/key-card.md, the card that is printed for the cabinet.
++//   node scripts/key-card.mjs           write it
++//   node scripts/key-card.mjs --check   fail if it is out of date
++import { existsSync, readFileSync, writeFileSync } from 'node:fs';
++import { build } from 'esbuild';
++
++const FILE = 'docs/key-card.md';
++const { outputFiles } = await build({
++  entryPoints: ['src/input/KeyBindings.ts'], bundle: true, format: 'esm', write: false,
++});
++const code = Buffer.from(outputFiles[0].text).toString('base64');
++const { KEY_BINDINGS } = await import(`data:text/javascript;base64,${code}`);
++
++const rows = KEY_BINDINGS.map((b) => `| ${b.group} | ${b.keyLabel} | ${b.codes.join(' ')} | ${b.longAction ?? b.action} |`);
++const text = ['# Key card', '', '| Group | Label | Key codes | What it does |', '|---|---|---|---|', ...rows, ''].join('\n');
++
++if (!process.argv.includes('--check')) {
++  writeFileSync(FILE, text);
++  console.log(`wrote ${FILE}`);
++} else if (!existsSync(FILE) || readFileSync(FILE, 'utf8') !== text) {
++  console.error(`${FILE} is out of date. Run: node scripts/key-card.mjs`);
++  process.exit(1);
++} else {
++  console.log(`${FILE} is up to date`);
++}

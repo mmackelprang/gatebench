@@ -1,0 +1,14 @@
+diff --git a/src/chat_gateway/client.py b/src/chat_gateway/client.py
+index d3db54e..067787f 100644
+--- a/src/chat_gateway/client.py
++++ b/src/chat_gateway/client.py
+@@ -66,6 +66,9 @@ class GatewayClient:
+     def poll_inbox(self) -> list[dict]:
+         return self._request("GET", "/v1/inbox").get("replies", [])
+ 
++    def health(self) -> dict:
++        return self._request("GET", "/healthz")
++
+     def identities(self) -> list[dict]:
+         return self._request("GET", "/v1/identities").get("identities", [])
+ 

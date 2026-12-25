@@ -1,0 +1,84 @@
+diff --git a/portfolio/common/confidence.py b/portfolio/common/confidence.py
+index a6562b0..f8b9722 100644
+--- a/portfolio/common/confidence.py
++++ b/portfolio/common/confidence.py
+@@ -20,6 +20,7 @@ SIGNAL_TABLE: list[tuple[str, str]] = [
+     ("tests_dir", "no tests directory detected"),
+     ("ci_config", "no CI config detected"),
+     ("releases_present", "no releases tagged"),
++    ("license_present", "no LICENSE"),
+ ]
+ 
+ STAGES = ["research", "design", "development", "testing", "deployment", "support"]
+@@ -52,6 +53,7 @@ class RepoFacts:
+     tests_dir: bool = False
+     ci_config: bool = False
+     releases_present: bool = False
++    license_present: bool = False
+     roadmap_present: bool = False
+     roadmap_last_updated: dt.date | None = None
+     extra: dict = field(default_factory=dict)
+@@ -83,6 +85,7 @@ def missing_signals(facts: RepoFacts, today: dt.date) -> list[str]:
+         "tests_dir": facts.tests_dir,
+         "ci_config": facts.ci_config,
+         "releases_present": facts.releases_present,
++        "license_present": facts.license_present,
+     }
+     return [msg for key, msg in SIGNAL_TABLE if not flags[key]]
+ 
+diff --git a/portfolio/common/github_api.py b/portfolio/common/github_api.py
+index c321e06..e4776a6 100644
+--- a/portfolio/common/github_api.py
++++ b/portfolio/common/github_api.py
+@@ -189,6 +189,7 @@ class GitHubSource:
+             names = {e["name"].lower(): e.get("type", "file") for e in root}
+         f.contributing_present = "contributing.md" in names
+         f.architecture_present = "architecture.md" in names
++        f.license_present = any(n in names for n in ("license", "license.md", "license.txt"))
+         f.tests_dir = any(
+             names.get(n) == "dir" for n in ("test", "tests", "spec", "specs", "__tests__")
+         )
+diff --git a/portfolio/sync/fixture.example.json b/portfolio/sync/fixture.example.json
+index db36f15..eaf6f42 100644
+--- a/portfolio/sync/fixture.example.json
++++ b/portfolio/sync/fixture.example.json
+@@ -20,7 +20,8 @@
+       "releases_present": true,
+       "roadmap_present": true,
+       "roadmap_last_updated": "2026-06-01",
+-      "default_branch": "master"
++      "default_branch": "master",
++      "license_present": true
+     },
+     "mmackelprang/homelab": {
+       "description": "Private DR documentation + config for the homelab",
+@@ -40,7 +41,8 @@
+       "ci_config": false,
+       "releases_present": false,
+       "roadmap_present": false,
+-      "roadmap_last_updated": null
++      "roadmap_last_updated": null,
++      "license_present": true
+     },
+     "mmackelprang/RTest": {
+       "description": "Large, deep test repo",
+@@ -60,7 +62,8 @@
+       "ci_config": true,
+       "releases_present": true,
+       "roadmap_present": true,
+-      "roadmap_last_updated": "2026-05-10"
++      "roadmap_last_updated": "2026-05-10",
++      "license_present": true
+     },
+     "mmackelprang/old-experiment": {
+       "description": "Abandoned spike",
+@@ -80,7 +83,8 @@
+       "ci_config": false,
+       "releases_present": false,
+       "roadmap_present": false,
+-      "roadmap_last_updated": null
++      "roadmap_last_updated": null,
++      "license_present": true
+     }
+   }
+ }

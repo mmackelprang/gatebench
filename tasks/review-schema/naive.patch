@@ -1,0 +1,33 @@
+diff --git a/harness/tools/raise_for_review.py b/harness/tools/raise_for_review.py
+index 7d20b2f..a2c3ce9 100644
+--- a/harness/tools/raise_for_review.py
++++ b/harness/tools/raise_for_review.py
+@@ -104,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
+     ap.add_argument("--dry-run", action="store_true",
+                     help="validate + print the item JSON; create nothing, send nothing")
+     ap.add_argument("--no-notify", action="store_true")
++    ap.add_argument("--blocking", action="store_true",
++                    help="the raising agent cannot go on without an answer")
+     args = ap.parse_args(argv)
+ 
+     try:
+@@ -116,6 +118,7 @@ def main(argv: list[str] | None = None) -> int:
+             confidence_score=args.confidence,
+             raised_by=args.raised_by,
+             documents=[parse_document(d) for d in args.document],
++            blocking=args.blocking,
+         )
+     except SchemaError as exc:
+         print(f"schema error: {exc}", file=sys.stderr)
+diff --git a/harness/tools/review_schema.py b/harness/tools/review_schema.py
+index 94fec68..b3b3ffc 100644
+--- a/harness/tools/review_schema.py
++++ b/harness/tools/review_schema.py
+@@ -57,6 +57,7 @@ class ReviewItem:
+     raised_at: dt.datetime | None = None
+     sla_due_at: dt.datetime | None = None
+     answered_at: dt.datetime | None = None
++    blocking: bool = False            # the raising agent cannot go on without an answer
+ 
+     # -- construction ---------------------------------------------------------
+     @classmethod

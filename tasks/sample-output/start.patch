@@ -1,0 +1,199 @@
+diff --git a/README.md b/README.md
+index a42d9e7..9ad12a1 100644
+--- a/README.md
++++ b/README.md
+@@ -25,4 +25,6 @@ Harness agents report **cost** and **team status** up into the portfolio's Obsid
+ - Portfolio work: *"Read portfolio/HANDOFF.md and start on Phase 0, Task 1."*
+ - Harness work (after the portfolio pilot exists): *"Read harness/HANDOFF-agentic-harness.md and start on Phase 0, Task 1."*
+ 
++Before a push, run `python scripts/preflight.py`. It must exit 0. It runs the tests of both systems, and checks that the sample of the sync's output in `portfolio/docs/sample/` is up to date.
++
+ Tooling install checklists (Obsidian + plugins, MCP connectors, Paperclip, Slack / Google Chat) live in each handoff's §4. Secrets go in each subtree's gitignored `.env` — see the `.env.example` files; never commit them.
+diff --git a/portfolio/docs/sample/computed.md b/portfolio/docs/sample/computed.md
+new file mode 100644
+index 0000000..67dd903
+--- /dev/null
++++ b/portfolio/docs/sample/computed.md
+@@ -0,0 +1,49 @@
++# What a sync writes
++
++## example/tidy
++
++```yaml
++computed:
++  last_commit: 2026-07-20
++  open_issues: 2
++  latest_release: v1.4.0
++  language: Python
++  archived_on_github: false
++  activity_state: active    # active (<60d) | idle (60-180d) | stale (>180d)
++  summary_confidence: high    # high | medium | low
++  missing_signals: []
++  roadmap_last_updated:
++  last_synced: 2026-07-23T03:00:00
++```
++
++## example/young
++
++```yaml
++computed:
++  last_commit: 2026-07-18
++  open_issues: 0
++  latest_release:
++  language: Go
++  archived_on_github: false
++  activity_state: active    # active (<60d) | idle (60-180d) | stale (>180d)
++  summary_confidence: low    # high | medium | low
++  missing_signals: ["no CONTRIBUTING.md", "no ARCHITECTURE.md", "no CI config detected", "no releases tagged"]
++  roadmap_last_updated:
++  last_synced: 2026-07-23T03:00:00
++```
++
++## example/asleep
++
++```yaml
++computed:
++  last_commit: 2025-02-01
++  open_issues: 7
++  latest_release:
++  language:
++  archived_on_github: false
++  activity_state: stale    # active (<60d) | idle (60-180d) | stale (>180d)
++  summary_confidence: low    # high | medium | low
++  missing_signals: ["no README", "no CONTRIBUTING.md", "no ARCHITECTURE.md", "no recent commit activity", "no tests directory detected", "no CI config detected", "no releases tagged"]
++  roadmap_last_updated:
++  last_synced: 2026-07-23T03:00:00
++```
+diff --git a/portfolio/docs/sample/repos.json b/portfolio/docs/sample/repos.json
+new file mode 100644
+index 0000000..80341a4
+--- /dev/null
++++ b/portfolio/docs/sample/repos.json
+@@ -0,0 +1,57 @@
++{
++  "repos": {
++    "example/tidy": {
++      "description": "",
++      "visibility": "public",
++      "archived": false,
++      "fork": false,
++      "language": "Python",
++      "last_commit": "2026-07-20",
++      "open_issues": 2,
++      "latest_release": "v1.4.0",
++      "readme_present": true,
++      "readme_last_commit": "2026-07-01",
++      "contributing_present": true,
++      "architecture_present": true,
++      "tests_dir": true,
++      "ci_config": true,
++      "releases_present": true,
++      "roadmap_present": false
++    },
++    "example/young": {
++      "description": "",
++      "visibility": "public",
++      "archived": false,
++      "fork": false,
++      "language": "Go",
++      "last_commit": "2026-07-18",
++      "open_issues": 0,
++      "latest_release": null,
++      "readme_present": true,
++      "readme_last_commit": "2026-07-18",
++      "contributing_present": false,
++      "architecture_present": false,
++      "tests_dir": true,
++      "ci_config": false,
++      "releases_present": false,
++      "roadmap_present": false
++    },
++    "example/asleep": {
++      "description": "",
++      "visibility": "public",
++      "archived": false,
++      "fork": false,
++      "language": null,
++      "last_commit": "2025-02-01",
++      "open_issues": 7,
++      "latest_release": null,
++      "readme_present": false,
++      "contributing_present": false,
++      "architecture_present": false,
++      "tests_dir": false,
++      "ci_config": false,
++      "releases_present": false,
++      "roadmap_present": false
++    }
++  }
++}
+diff --git a/portfolio/scripts/sample.py b/portfolio/scripts/sample.py
+new file mode 100644
+index 0000000..fba5629
+--- /dev/null
++++ b/portfolio/scripts/sample.py
+@@ -0,0 +1,49 @@
++"""Writes portfolio/docs/sample/computed.md: what a sync makes of three invented repositories. The vault's
++queries are tested against it.
++
++    python portfolio/scripts/sample.py           write it
++    python portfolio/scripts/sample.py --check   fail if it is out of date
++"""
++import datetime as dt
++import json
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "portfolio"))
++
++from common import frontmatter as fmt  # noqa: E402
++from common.github_api import parse_source_arg  # noqa: E402
++from sync.sync_computed_fields import COMPUTED_COMMENTS, COMPUTED_ORDER, build_computed  # noqa: E402
++
++NAME, ME = "portfolio/docs/sample/computed.md", "portfolio/scripts/sample.py"
++FILE = ROOT / NAME
++REPOS = ROOT / "portfolio/docs/sample/repos.json"
++NOW = dt.datetime(2026, 7, 23, 3, 0)
++
++
++def render() -> str:
++    source = parse_source_arg(f"fixture:{REPOS}")
++    parts = ["# What a sync writes\n"]
++    for repo in json.loads(REPOS.read_text(encoding="utf-8"))["repos"]:
++        computed = build_computed(source.fetch(repo), NOW.date(), NOW)
++        block = fmt.emit_mapping_block("computed", computed, comments=COMPUTED_COMMENTS, order=COMPUTED_ORDER)
++        parts.append(f"## {repo}\n\n```yaml\n{block}```\n")
++    return "\n".join(parts)
++
++
++def main() -> int:
++    text = render()
++    if "--check" not in sys.argv:
++        FILE.write_text(text, encoding="utf-8")
++        print(f"wrote {NAME}")
++        return 0
++    if not FILE.exists() or FILE.read_text(encoding="utf-8") != text:
++        print(f"{NAME} is out of date. Run: python {ME}")
++        return 1
++    print(f"{NAME} is up to date")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/scripts/preflight.py b/scripts/preflight.py
+new file mode 100644
+index 0000000..f5d2fbb
+--- /dev/null
++++ b/scripts/preflight.py
+@@ -0,0 +1,9 @@
++"""Everything to check before a push. Exits 0 only if all of it passes."""
++import subprocess
++import sys
++
++steps = [
++    [sys.executable, "-m", "pytest", "-q", "harness/tests", "portfolio/tests"],
++    [sys.executable, "portfolio/scripts/sample.py", "--check"],
++]
++sys.exit(max([subprocess.run(step).returncode for step in steps]))

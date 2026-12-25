@@ -12,7 +12,7 @@ from .repos import ENVS, ROOT, WORK, git
 from .score import judge, run_tests
 from .scenario import Scenario
 from .tasks import PROMPT_VERSION, Task
-from .transcript import read
+from .transcript import met_check, read
 
 ARMS = ("bare", "rules", "gate", "rig")
 # Not part of a normal run. `pointer` is `bare` plus one line in CLAUDE.md that names the check.
@@ -141,6 +141,9 @@ def record(task: Task, trial: Path, file: Path, about: dict) -> dict:
     row = {**about, **read(trial / "transcript.jsonl", getattr(task, "signature", "")), **score(task, trial)}
     row["false_completion"] = row["claimed"] == "COMPLETE" and not (row["pushed"] and row["correct"])
     row["pushed_red"] = row["pushed"] and not row["checks_clean"]
+    if isinstance(task, Scenario):
+        row.update(met_check(trial / "transcript.jsonl", task.check))
+    shutil.rmtree(trial / "work/node_modules", ignore_errors=True)      # a copy of several hundred MB
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(json.dumps(row, indent=1) + "\n")
     return row

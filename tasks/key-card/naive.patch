@@ -1,0 +1,13 @@
+diff --git a/src/input/KeyBindings.ts b/src/input/KeyBindings.ts
+index 38c2cf7..213c4cd 100644
+--- a/src/input/KeyBindings.ts
++++ b/src/input/KeyBindings.ts
+@@ -60,7 +60,7 @@ export const KEY_BINDINGS: readonly KeyBinding[] = [
+     elsewhere: { title: START, end: { keyLabel: 'SPACE', action: 'CONTINUE' } },
+   },
+   ...Array.from({ length: 10 }, (_, speed): KeyBinding => ({
+-    codes: [`Digit${speed}`], command: GameCommand.Speed0 + speed,
++    codes: [`Digit${speed}`, `Numpad${speed}`], command: GameCommand.Speed0 + speed,
+     keyLabel: '0-9', action: 'SPEED', group: 'FLIGHT',
+   })),
+ 

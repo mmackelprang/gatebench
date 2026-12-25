@@ -1,0 +1,44 @@
+diff --git a/yoto_maker/settings.py b/yoto_maker/settings.py
+index 4a83df9..b3b1c7a 100644
+--- a/yoto_maker/settings.py
++++ b/yoto_maker/settings.py
+@@ -14,6 +14,8 @@ _DEFAULTS: dict[str, Any] = {
+     "ai_model": "gpt-image-1",
+     # Skip advertising segments in YouTube audio (SponsorBlock). On by default.
+     "remove_sponsors": True,
++    # Ask GitHub whether there is a newer version. On by default.
++    "check_for_updates": True,
+ }
+ 
+ 
+diff --git a/yoto_maker/updater.py b/yoto_maker/updater.py
+index c3aa6d3..5924936 100644
+--- a/yoto_maker/updater.py
++++ b/yoto_maker/updater.py
+@@ -22,6 +22,7 @@ import httpx
+ 
+ from . import __version__
+ from .config import get_config
++from .settings import get_settings
+ 
+ REPO = "mmackelprang/yoto-maker"
+ _LATEST_API = f"https://api.github.com/repos/{REPO}/releases/latest"
+@@ -64,7 +65,8 @@ def _current_exe() -> Path | None:
+ def check_for_update(force: bool = False) -> dict:
+     """Return update info. Cached for an hour; never raises (offline → no update)."""
+     now = time.time()
+-    if not force and _cache["data"] and (now - _cache["ts"] < 3600):
++    enabled = get_settings().get("check_for_updates", True)
++    if enabled and not force and _cache["data"] and (now - _cache["ts"] < 3600):
+         return _cache["data"]
+ 
+     result = {
+@@ -75,6 +77,8 @@ def check_for_update(force: bool = False) -> dict:
+         "download_url": None,
+         "can_self_update": can_self_update(),
+     }
++    if not enabled:
++        return result
+     try:
+         # Test/override hooks so the flow can be exercised without a real release.
+         forced_tag = os.environ.get("YOTO_LATEST_VERSION")

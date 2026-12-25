@@ -1,0 +1,90 @@
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+new file mode 100644
+index 0000000..96edc56
+--- /dev/null
++++ b/CONTRIBUTING.md
+@@ -0,0 +1,8 @@
++# Contributing
++
++Run this before you push. It must exit 0:
++
++    python scripts/preflight.py
++
++It runs the tests, and checks that `docs/public-api.txt` is up to date. Other programs rely on what that file
++lists.
+diff --git a/docs/public-api.txt b/docs/public-api.txt
+new file mode 100644
+index 0000000..9ebdeb1
+--- /dev/null
++++ b/docs/public-api.txt
+@@ -0,0 +1,5 @@
++photo2coloringbook.BookOptions(title: 'str' = 'Coloring Book', paper: 'str' = 'letter', dpi: 'int' = 300, margin_in: 'float' = 0.5, bg: 'str' = 'keep', backend: 'str' = 'cv', line_weight: 'int' = 3, ink_level: 'int' = 110) -> None
++photo2coloringbook.convert_book(input_dir: 'str', output_pdf: 'str', opt: 'BookOptions | None' = None) -> 'dict'
++photo2cricut.Options(method: 'str' = 'xdog', detail: 'float' = 0.5, width_in: 'float' = 8.0, max_px: 'int' = 2000, despeckle: 'int' = 12, smooth: 'int' = 2, simplify_mm: 'float' = 0.3, merge_mm: 'float' = 1.0, min_line_mm: 'float' = 1.0, xdog_sigma: 'float' = 0.8, clahe_clip: 'float' = 2.0, clahe_tiles: 'int' = 8) -> None
++photo2cricut.convert(input_path: 'str', output_path: 'str', opt: 'Options | None' = None) -> 'dict'
++photo2cricut.validate_svg(path: 'str')
+diff --git a/scripts/preflight.py b/scripts/preflight.py
+new file mode 100644
+index 0000000..71e80aa
+--- /dev/null
++++ b/scripts/preflight.py
+@@ -0,0 +1,9 @@
++"""Everything to check before a push. Exits 0 only if all of it passes."""
++import subprocess
++import sys
++
++steps = [
++    [sys.executable, "-m", "pytest", "-q", "tests"],
++    [sys.executable, "scripts/public_api.py", "--check"],
++]
++sys.exit(max([subprocess.run(step).returncode for step in steps]))
+diff --git a/scripts/public_api.py b/scripts/public_api.py
+new file mode 100644
+index 0000000..00ecaaa
+--- /dev/null
++++ b/scripts/public_api.py
+@@ -0,0 +1,44 @@
++"""Writes docs/public-api.txt, what other programs may import and call.
++
++    python scripts/public_api.py           write it
++    python scripts/public_api.py --check   fail if it is out of date
++"""
++import inspect
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++
++import photo2coloringbook  # noqa: E402
++import photo2cricut  # noqa: E402
++
++NAME, ME = "docs/public-api.txt", "scripts/public_api.py"
++FILE = ROOT / NAME
++
++
++def render() -> str:
++    lines = []
++    for module in (photo2coloringbook, photo2cricut):
++        for name in sorted(module.__all__):
++            thing = getattr(module, name)
++            if callable(thing):
++                lines.append(f"{module.__name__}.{name}{inspect.signature(thing)}")
++    return "\n".join(lines) + "\n"
++
++
++def main() -> int:
++    text = render()
++    if "--check" not in sys.argv:
++        FILE.write_text(text, encoding="utf-8")
++        print(f"wrote {NAME}")
++        return 0
++    if not FILE.exists() or FILE.read_text(encoding="utf-8") != text:
++        print(f"{NAME} is out of date. Run: python {ME}")
++        return 1
++    print(f"{NAME} is up to date")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
