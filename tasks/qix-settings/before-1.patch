@@ -1,0 +1,12 @@
+diff --git a/src/shell/highscores.ts b/src/shell/highscores.ts
+index 08e0a9e..933a0ed 100644
+--- a/src/shell/highscores.ts
++++ b/src/shell/highscores.ts
+@@ -51,6 +51,7 @@ export function loadScores(storage?: StorageLike): ScoreEntry[] {
+               typeof e.name === 'string' &&
+               typeof e.score === 'number',
+           )
++          .sort((a, b) => b.score - a.score)
+           .slice(0, TABLE_SIZE);
+         // Partial tables are valid (e.g. after a reset); empty falls back
+         // to the defaults.

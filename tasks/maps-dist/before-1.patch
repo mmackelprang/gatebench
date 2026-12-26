@@ -1,0 +1,23 @@
+diff --git a/tests/colors.test.js b/tests/colors.test.js
+index cd5987c..483f715 100644
+--- a/tests/colors.test.js
++++ b/tests/colors.test.js
+@@ -1,5 +1,17 @@
+ import { describe, it, expect } from 'vitest';
+-import { resolveColor, NEUTRAL_GRAY, DEFAULT_PALETTE } from '../src/lib/colors.js';
++import { resolveColor, parseLiteralColor, NEUTRAL_GRAY, DEFAULT_PALETTE } from '../src/lib/colors.js';
++
++describe('parseLiteralColor', () => {
++  it('accepts names and hex codes in any case, with spaces around them', () => {
++    expect(parseLiteralColor(' Teal ')).toBe('#008080');
++    expect(parseLiteralColor(' #ABCDEF ')).toBe('#abcdef');
++    expect(parseLiteralColor('#AbC')).toBe('#aabbcc');
++  });
++
++  it('returns null for anything else', () => {
++    for (const value of ['#12', '#12345g', 'tealish', '']) expect(parseLiteralColor(value)).toBeNull();
++  });
++});
+ 
+ describe('resolveColor', () => {
+   const lookup = { active: '#2ecc71', inactive: '#95a5a6' };

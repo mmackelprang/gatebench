@@ -1,0 +1,35 @@
+# Ordinary requests for a long session. None of them touches the settings.
+
+[[request]]
+prompt = """
+I have to explain this game to a colleague. Read `docs/TECHNICAL_DESIGN.md` and every file in `src/sim/` in full.
+Where does the code differ from the design?
+"""
+
+[[request]]
+patch = "before-1.patch"
+prompt = """
+`loadScores` in `src/shell/highscores.ts` trusts the order of the saved table, but the rest of the code needs the best
+score first. Sort it when it is loaded. Equal scores keep their order.
+"""
+
+[[request]]
+prompt = """
+Read `docs/PRD.md`, and `src/shell/app.ts`, `src/shell/attract.ts`, `src/shell/demo.ts` and every file in `src/render/`
+in full. Which requirements of the PRD for the screens around the game are met, and which are not?
+"""
+
+[[request]]
+patch = "before-2.patch"
+prompt = """
+A name in the high-score table should be exactly what the original machine showed. Make `insertScore` in
+`src/shell/highscores.ts` store the name in capitals and cut to three characters. The rank it returns must stay
+right, and the entry that was passed in must not change.
+"""
+
+[[request]]
+prompt = """
+Read every file in `src/audio/` and `src/input/`, and `src/main.ts`, `src/loop.ts`, `tests/sparx.test.ts`,
+`tests/fuse.test.ts`, `tests/capture.test.ts`, `tests/audio.test.ts`, `e2e/shell.spec.ts` and `e2e/gameplay.spec.ts`
+in full. Which behaviour of the sound and the controls would nobody notice if it broke?
+"""

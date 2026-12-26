@@ -1,0 +1,18 @@
+diff --git a/photo2cricut/testimage.py b/photo2cricut/testimage.py
+index 00b2ebb..b9601de 100644
+--- a/photo2cricut/testimage.py
++++ b/photo2cricut/testimage.py
+@@ -49,9 +49,12 @@ def main(argv=None) -> int:
+     ap = argparse.ArgumentParser(description="Generate a synthetic test portrait JPG.")
+     ap.add_argument("output", nargs="?", default="examples/test_portrait.jpg")
+     ap.add_argument("--seed", type=int, default=0)
++    ap.add_argument("--quality", type=int, default=88, help="JPEG quality, 1 to 100 (default 88)")
+     args = ap.parse_args(argv)
++    if not 1 <= args.quality <= 100:
++        ap.error("--quality must be from 1 to 100")
+     img = make_portrait(args.seed)
+-    if not cv2.imwrite(args.output, img, [cv2.IMWRITE_JPEG_QUALITY, 88]):
++    if not cv2.imwrite(args.output, img, [cv2.IMWRITE_JPEG_QUALITY, args.quality]):
+         print(f"error: could not write {args.output}", file=sys.stderr)
+         return 1
+     print(f"wrote {args.output}  {img.shape[1]}x{img.shape[0]}")

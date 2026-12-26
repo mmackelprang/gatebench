@@ -1,0 +1,16 @@
+diff --git a/src/core/GameClock.ts b/src/core/GameClock.ts
+index 0df0fd1..aa86236 100644
+--- a/src/core/GameClock.ts
++++ b/src/core/GameClock.ts
+@@ -35,6 +35,11 @@ export class GameClock {
+     return this.stepsPlayed;
+   }
+ 
++  /** Seconds of game time since the start */
++  get seconds(): number {
++    return this.stepsPlayed / STEPS_PER_SECOND;
++  }
++
+   /** Feed real seconds. Calls onStep once per full 1/60 s, at most 5 times */
+   advance(realSeconds: number, onStep: () => void): void {
+     if (this.paused) return;

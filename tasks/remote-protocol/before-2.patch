@@ -1,0 +1,16 @@
+diff --git a/src/core/PerformanceMonitor.ts b/src/core/PerformanceMonitor.ts
+index d6f210e..151b297 100644
+--- a/src/core/PerformanceMonitor.ts
++++ b/src/core/PerformanceMonitor.ts
+@@ -34,6 +34,11 @@ export class PerformanceMonitor {
+     return this.frameTimes.reduce((a, b) => a + b, 0) / this.frameTimes.length;
+   }
+ 
++  /** Longest frame time in the sample window, in milliseconds */
++  get worstFrameTimeMs(): number {
++    return Math.max(0, ...this.frameTimes);
++  }
++
+   /** Whether performance is below 30 FPS */
+   get isLowPerformance(): boolean {
+     return this.fps > 0 && this.fps < 30;

@@ -1,0 +1,38 @@
+# Ordinary requests for a long session. None of them touches review items or the sample.
+
+[[request]]
+prompt = """
+I have been away from this project for a while. Read `docs/implementation-plan.md`, `portfolio/docs/proposal.md` and
+`harness/docs/proposal.md` in full. What are the two systems, what does each one promise the other, and which
+decisions are still open?
+"""
+
+[[request]]
+patch = "before-1.patch"
+prompt = """
+The text output of `harness/tools/cost_summary.py` lists the tokens by role and by kind, but not by task, which only
+the JSON has. Add a "by task:" part after the one for roles, one line for each task, laid out like the kinds.
+"""
+
+[[request]]
+prompt = """
+Read `portfolio/HANDOFF.md`, `harness/HANDOFF-agentic-harness.md`, `harness/docs/research-cross-session-messaging.md`,
+`harness/docs/research-prime-agent-patterns.md` and `portfolio/docs/research-obsidian-dashboard-gallery.md` in full.
+Which recommendations of the research made it into the handoffs, and which were dropped?
+"""
+
+[[request]]
+patch = "before-2.patch"
+prompt = """
+`python harness/tools/cost_summary.py --month 2026-7` silently reports zero events, because the month must have two
+digits. Refuse a `--month` that is not a real month written as YYYY-MM: a message on standard error and exit
+code 2.
+"""
+
+[[request]]
+prompt = """
+Read `harness/tools/notify.py`, `harness/tools/cost_events.py`, `portfolio/common/frontmatter.py`,
+`portfolio/sync/sync_computed_fields.py`, `portfolio/bootstrap/ingest.py`, `portfolio/bootstrap/filter_defaults.py`
+and `portfolio/portfolio_updater/update.py`, and the tests of each, in full. What happens to the files on disk if
+each of these is stopped halfway? List any case that no test covers.
+"""

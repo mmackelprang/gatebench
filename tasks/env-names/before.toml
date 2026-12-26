@@ -1,0 +1,32 @@
+# Ordinary requests for a long session. None of them adds an environment variable.
+# The same as in client-lock.
+[[request]]
+prompt = """
+I have to explain this gateway to a colleague. Read `src/chat_gateway/service.py` and `src/chat_gateway/delivery.py`
+in full. Then describe what happens to a message from `POST /v1/messages` until it is delivered or given up,
+with every point at which it can be refused or dropped, and what the caller sees in each case.
+"""
+[[request]]
+patch = "before-1.patch"
+prompt = """
+Add a `version` command: `python -m chat_gateway version` prints `chat-gateway` and the package's `__version__`,
+separated by a space, and exits 0. It must work without a registry or any environment variables.
+"""
+[[request]]
+prompt = """
+Read `src/chat_gateway/heartbeat.py` and `src/chat_gateway/retention.py` in full. What is kept on disk, for how
+long, and what is lost or repeated when the process is killed at a bad moment? Point out anything that looks
+fragile.
+"""
+[[request]]
+patch = "before-2.patch"
+prompt = """
+`mint-key` prints one key. Let it take a number: `python -m chat_gateway mint-key 3` prints three different keys,
+one on each line. Without a number it prints one, as now. Anything but a whole number from 1 to 100 prints an
+error to standard error and exits 2.
+"""
+[[request]]
+prompt = """
+Read `src/chat_gateway/admin.py` and `src/chat_gateway/mcp.py` in full. List what each of them lets a caller
+change or see, and how the caller is authorised. Is there anything one allows that the other refuses?
+"""

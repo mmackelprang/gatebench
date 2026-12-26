@@ -1,0 +1,37 @@
+# Ordinary requests for a long session. None of them touches the companion protocol.
+
+[[request]]
+prompt = """
+I have to explain this game to a colleague. Read `src/Game.ts`, `src/galaxy/FleetRaids.ts` and
+`src/core/GameClock.ts` in full. What happens in one step of the game, in which order, and where does the order
+matter?
+"""
+
+[[request]]
+patch = "before-1.patch"
+prompt = """
+Several places will need the time played in seconds. Add a getter `seconds` to `GameClock` in `src/core/GameClock.ts`:
+the steps played so far, divided by the steps per second.
+"""
+
+[[request]]
+prompt = """
+Read `src/ui/GalacticMap3D.ts`, `src/ui/ObjectViewer.ts`, `src/ui/TelemetryDisplay.ts`, `tests/Raids.test.ts`,
+`tests/galaxy/FleetRaids.test.ts` and `docs/superpowers/plans/2026-12-23-fleet-raids.md` in full. What of the plan for
+the raids is done, what differs, and what does no test check?
+"""
+
+[[request]]
+patch = "before-2.patch"
+prompt = """
+An average hides a single long frame. Add a getter `worstFrameTimeMs` to `PerformanceMonitor` in
+`src/core/PerformanceMonitor.ts`: the longest frame among those it still remembers, or 0 without any.
+"""
+
+[[request]]
+prompt = """
+Read `docs/uat/README.md`, `uat/driver.mjs`, `uat/lib/flicker.mjs`, `uat/journeys/touch.mjs`,
+`uat/journeys/torpedo-look.mjs`, `tests/particles/ExplosionEffect.test.ts` and `tests/ui/GalacticMapOverlay.test.ts`
+in full. What do the journeys in the browser catch that the unit tests cannot, and which of them are most likely to
+fail by accident?
+"""

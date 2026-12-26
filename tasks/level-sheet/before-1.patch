@@ -1,0 +1,16 @@
+diff --git a/src/ui/storage.ts b/src/ui/storage.ts
+index 005473f..a1554a3 100644
+--- a/src/ui/storage.ts
++++ b/src/ui/storage.ts
+@@ -61,6 +61,11 @@ export class Storage {
+     return this.saved.stars.at(level) ?? 0;
+   }
+ 
++  /** Stars in all levels together. */
++  get total(): number {
++    return this.saved.stars.reduce((sum, n) => sum + n, 0);
++  }
++
+   /** Looks again at what is kept. */
+   reload(): void {
+     this.saved = read();

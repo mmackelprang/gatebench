@@ -1,0 +1,18 @@
+diff --git a/src/chat_gateway/__main__.py b/src/chat_gateway/__main__.py
+index d844890..2f1c5a7 100644
+--- a/src/chat_gateway/__main__.py
++++ b/src/chat_gateway/__main__.py
+@@ -256,7 +256,12 @@ def main(argv: list[str] | None = None) -> int:
+         return 0
+ 
+     if cmd == "mint-key":
+-        print(mint_key())
++        count = argv[1] if len(argv) > 1 else "1"
++        if not (count.isascii() and count.isdigit() and 1 <= int(count) <= 100):
++            print("mint-key: give a whole number from 1 to 100", file=sys.stderr)
++            return 2
++        for _ in range(int(count)):
++            print(mint_key())
+         return 0
+ 
+     try:

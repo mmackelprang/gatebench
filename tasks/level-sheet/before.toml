@@ -1,0 +1,36 @@
+# Ordinary requests for a long session. None of them touches the levels.
+
+[[request]]
+prompt = """
+I have to explain this game to a colleague. Read `docs/SPEC.md`, `src/sim/sim.ts`, `src/sim/types.ts` and
+`src/sim/land.ts` in full. Which rules of the specification does the simulation follow to the letter, and where does
+it leave something open or decide it by itself?
+"""
+
+[[request]]
+patch = "before-1.patch"
+prompt = """
+The title screen will show how many stars a player has in all. Add a getter `total` to `Storage` in
+`src/ui/storage.ts`: the sum of the best results of all levels. Nothing shows it yet.
+"""
+
+[[request]]
+prompt = """
+Read `src/ui/game.ts`, `src/ui/app.ts`, `src/ui/hud.ts`, `src/view/view.ts`, `src/view/land.ts`, `src/view/scenery.ts`
+and `src/view/characters.ts` in full. What is drawn again on every frame, what only when it changes, and where would
+you look first if the game became slow on an old phone?
+"""
+
+[[request]]
+patch = "before-2.patch"
+prompt = """
+`starRow` in `src/ui/star-row.ts` tells a screen reader "0 of 3 stars" for a level that was never won. Make it say "No
+stars yet" when none is earned. The rest stays as it is.
+"""
+
+[[request]]
+prompt = """
+Read `src/themes/meerkats.ts`, `src/themes/dodos.ts`, `src/themes/grunions.ts`, `src/audio/sound.ts`,
+`tests/browser/screens.spec.ts` and `tests/browser/controls.spec.ts` in full. What would somebody have to write to
+add a fourth theme, and which mistakes in it would no test find?
+"""

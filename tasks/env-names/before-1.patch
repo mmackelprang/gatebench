@@ -1,0 +1,17 @@
+diff --git a/src/chat_gateway/__main__.py b/src/chat_gateway/__main__.py
+index c8c9ad1..d844890 100644
+--- a/src/chat_gateway/__main__.py
++++ b/src/chat_gateway/__main__.py
+@@ -249,6 +249,12 @@ def main(argv: list[str] | None = None) -> int:
+     argv = sys.argv[1:] if argv is None else argv
+     cmd = argv[0] if argv else "serve"
+ 
++    if cmd == "version":
++        from . import __version__
++
++        print(f"chat-gateway {__version__}")
++        return 0
++
+     if cmd == "mint-key":
+         print(mint_key())
+         return 0

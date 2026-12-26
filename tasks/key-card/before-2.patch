@@ -1,0 +1,26 @@
+diff --git a/src/game/Scoring.ts b/src/game/Scoring.ts
+index ad53c95..54f5f2c 100644
+--- a/src/game/Scoring.ts
++++ b/src/game/Scoring.ts
+@@ -28,6 +28,11 @@ export interface ScoreResult {
+   classNumber: number;
+ }
+ 
++/** Rank for a total score: bits B8..4, clamped to 0..18 */
++export function rankIndexOf(totalScore: number): number {
++  return Math.min((totalScore >>> 4) & 0x1F, 18);
++}
++
+ /**
+  * Calculate final score and rank after game over.
+  * @param state Game state
+@@ -38,8 +43,7 @@ export function calculateFinalScore(state: GameState, outcome: GameOverOutcome):
+   const bonus = BONUSTAB[outcome][state.missionLevel];
+   const totalScore = Math.max(0, state.score + bonus);
+ 
+-  // Rank: bits B8..4 of total score, clamped to 0..18
+-  const rankIndex = Math.min((totalScore >>> 4) & 0x1F, 18);
++  const rankIndex = rankIndexOf(totalScore);
+ 
+   // Class: bits depend on rank range
+   let classIndex: number;

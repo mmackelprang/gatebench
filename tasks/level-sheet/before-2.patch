@@ -1,0 +1,13 @@
+diff --git a/src/ui/star-row.ts b/src/ui/star-row.ts
+index f9273a1..82b66b0 100644
+--- a/src/ui/star-row.ts
++++ b/src/ui/star-row.ts
+@@ -6,7 +6,7 @@ export function starRow(earned: number): HTMLElement {
+   const row = document.createElement('span');
+   row.className = 'stars';
+   row.setAttribute('role', 'img');
+-  row.setAttribute('aria-label', `${earned} of 3 stars`);
++  row.setAttribute('aria-label', earned > 0 ? `${earned} of 3 stars` : 'No stars yet');
+   for (let i = 0; i < 3; i++) {
+     const svg = document.createElementNS(SVG, 'svg');
+     const path = document.createElementNS(SVG, 'path');

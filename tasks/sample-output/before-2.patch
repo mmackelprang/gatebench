@@ -1,0 +1,19 @@
+diff --git a/harness/tools/cost_summary.py b/harness/tools/cost_summary.py
+index e5dfca7..33fc5fd 100644
+--- a/harness/tools/cost_summary.py
++++ b/harness/tools/cost_summary.py
+@@ -153,6 +153,14 @@ def main(argv: list[str] | None = None) -> int:
+     ap.add_argument("--format", choices=["json", "text"], default="text")
+     args = ap.parse_args(argv)
+ 
++    if args.month:
++        try:
++            valid = dt.datetime.strptime(args.month, "%Y-%m").strftime("%Y-%m") == args.month
++        except ValueError:
++            valid = False
++        if not valid:
++            print(f"error: --month must be YYYY-MM, not {args.month!r}", file=sys.stderr)
++            return 2
+     month = None if args.all_time else (args.month or dt.date.today().strftime("%Y-%m"))
+     try:
+         pricing = load_pricing(args.pricing)

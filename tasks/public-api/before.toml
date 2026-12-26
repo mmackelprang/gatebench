@@ -1,0 +1,37 @@
+# Ordinary requests for a long session. None of them touches the drawing command or photo2coloringbook's code.
+
+[[request]]
+prompt = """
+I want to understand what we get from `vpype`. Read `photo2cricut/pipeline.py` here, and `vpype/io.py` and
+`vpype/model.py` in the installed package, all in full. Which parts of vpype do we use, what does it do to our
+lines on the way to the file, and what could go wrong there?
+"""
+
+[[request]]
+patch = "before-1.patch"
+prompt = """
+`photo2cricut-makeimg` always writes at JPEG quality 88. Add `--quality`, a whole number from 1 to 100, 88 by
+default. Anything outside the range is a usage error (exit code 2).
+"""
+
+[[request]]
+prompt = """
+Read `vpype_cli/operations.py`, `vpype_cli/cli.py` and `vpype_cli/layerops.py` in the installed `vpype_cli` package,
+and `skimage/morphology/_skeletonize.py` in the installed scikit-image, in full. Which of these operations could
+replace code that we wrote ourselves in `photo2cricut/pipeline.py`, and would the result be the same?
+"""
+
+[[request]]
+patch = "before-2.patch"
+prompt = """
+Let `photo2cricut-validate` take several files. It reports on each in turn as it does now, and exits 0 only if all
+of them pass. Without a file it still prints the usage and exits 2.
+"""
+
+[[request]]
+prompt = """
+Read `docs/superpowers/plans/2026-06-29-photo2coloringbook-phase1.md`,
+`docs/superpowers/plans/2026-06-29-photo2coloringbook-phase2.md` and
+`docs/superpowers/specs/2026-06-29-photo2coloringbook-design.md` in full, and every file in `photo2coloringbook/`.
+What was planned and is not there, and what is there but differs from the plan?
+"""

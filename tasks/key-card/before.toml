@@ -1,0 +1,37 @@
+# Ordinary requests for a long session. None of them touches the keys.
+
+[[request]]
+prompt = """
+I have to explain this game to a colleague. Read `src/core/GameState.ts`, `src/core/GameLoop.ts`, `src/game/Combat.ts`
+and `src/game/Hyperwarp.ts` in full. What happens in one step of the game, in which order, and where does the order
+matter?
+"""
+
+[[request]]
+patch = "before-1.patch"
+prompt = """
+Energy is kept as two BCD bytes, and `subtractEnergy` in `src/game/Energy.ts` turns them into a number inline. Move
+that into an exported function `energyUnits(state)` in the same file, and use it there. Nothing else changes.
+"""
+
+[[request]]
+prompt = """
+Read `src/display/modern/SpaceView.ts`, `src/display/modern/Screens.ts`, `src/display/modern/ScanView.ts`,
+`src/display/modern/AttackComputer.ts`, `src/display/modern/Bars.ts`, `src/display/PlayfieldRenderer.ts` and
+`src/display/ControlPanelRenderer.ts` in full. What do the classic and the modern graphics show differently, and can a
+player gain an advantage from the choice?
+"""
+
+[[request]]
+patch = "before-2.patch"
+prompt = """
+`calculateFinalScore` in `src/game/Scoring.ts` works out the rank inline. Move that into an exported function
+`rankIndexOf(totalScore)` in the same file, and use it there. Nothing else changes.
+"""
+
+[[request]]
+prompt = """
+Read `docs/superpowers/specs/2026-12-21-modern-graphics-design.md`, `docs/superpowers/specs/2026-12-23-god-mode-design.md`,
+`tests/game/Maneuver.test.ts`, `tests/game/GodMode.test.ts`, `tests/game/Homing.test.ts` and
+`tests/audio/Sounds.test.ts` in full. Which promises of the two designs does no test check?
+"""

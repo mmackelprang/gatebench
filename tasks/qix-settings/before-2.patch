@@ -1,0 +1,14 @@
+diff --git a/src/shell/highscores.ts b/src/shell/highscores.ts
+index 933a0ed..109325b 100644
+--- a/src/shell/highscores.ts
++++ b/src/shell/highscores.ts
+@@ -84,6 +84,7 @@ export function insertScore(
+   entries: ScoreEntry[],
+   entry: ScoreEntry,
+ ): { entries: ScoreEntry[]; rank: number } {
+-  const next = [...entries, entry].sort((a, b) => b.score - a.score).slice(0, TABLE_SIZE);
+-  return { entries: next, rank: next.indexOf(entry) };
++  const added = { ...entry, name: entry.name.toUpperCase().slice(0, 3) };
++  const next = [...entries, added].sort((a, b) => b.score - a.score).slice(0, TABLE_SIZE);
++  return { entries: next, rank: next.indexOf(added) };
+ }

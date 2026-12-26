@@ -1,0 +1,39 @@
+# Ordinary requests for a long session. The changes are to tests only: any change to src/ would make dist/ stale.
+
+[[request]]
+prompt = """
+I have to explain this add-on to a colleague. Read `src/Code.js` and `src/Map.html` in full, and every file in
+`src/lib/`. Then describe what happens from the moment the map is opened until the pins are on it, and what the user
+sees when a step fails.
+"""
+
+[[request]]
+patch = "before-1.patch"
+prompt = """
+`parseLiteralColor` in `src/lib/colors.js` has no tests of its own. Add some to `tests/colors.test.js`: spaces around
+a color, upper case, the short form with three digits, and values that are no color (`#12`, `#12345g`, an unknown
+name) giving `null`. Leave the code as it is.
+"""
+
+[[request]]
+prompt = """
+Read `docs/superpowers/specs/2026-04-16-drivemap-design.md` and
+`docs/superpowers/specs/2026-04-17-multi-group-views-design.md`, and `node_modules/@vitest/expect/dist/index.js`, all
+in full. Which promises of the two designs do our tests not check, and which matchers of the installed vitest would
+make those checks short?
+"""
+
+[[request]]
+patch = "before-2.patch"
+prompt = """
+`tests/legend.test.js` does not check what happens when there are both too many values and empty cells. Add a test:
+the entry for the empty cells comes last, after "Other", and all the counts add up to the number of rows. Leave the
+code as it is.
+"""
+
+[[request]]
+prompt = """
+We may want snapshot tests for the map page. Read `node_modules/@vitest/snapshot/dist/index.js` and
+`node_modules/@vitest/runner/dist/index.js` in full. How does the installed version decide that a snapshot is
+obsolete, new or wrong, and what would happen on a build server where nobody can update it?
+"""

@@ -1,0 +1,26 @@
+diff --git a/src/game/Energy.ts b/src/game/Energy.ts
+index e19a6bc..3bd3744 100644
+--- a/src/game/Energy.ts
++++ b/src/game/Energy.ts
+@@ -7,6 +7,11 @@
+ import { GameState } from '../core/GameState';
+ import { endMission } from './Mission';
+ 
++/** The energy units that are left, 0 to 9999 */
++export function energyUnits(state: GameState): number {
++  return (state.energyHi >> 4) * 1000 + (state.energyHi & 0xF) * 100 + (state.energyLo >> 4) * 10 + (state.energyLo & 0xF);
++}
++
+ /**
+  * Subtract 1, 10 or 100 energy units (BCD). Below zero the mission is over.
+  * Steps of 1 and 10 also cost a point whenever the hundreds digit changes.
+@@ -14,8 +19,7 @@ import { endMission } from './Mission';
+ export function subtractEnergy(state: GameState, amount: 1 | 10 | 100): void {
+   if (state.isDemoMode || state.godMode) return;
+ 
+-  const before = (state.energyHi >> 4) * 1000 + (state.energyHi & 0xF) * 100 +
+-                 (state.energyLo >> 4) * 10 + (state.energyLo & 0xF);
++  const before = energyUnits(state);
+   const after = before - amount;
+ 
+   if (amount !== 100 && Math.floor(after / 100) !== Math.floor(before / 100)) state.score--;

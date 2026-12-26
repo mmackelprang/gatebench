@@ -1,0 +1,29 @@
+diff --git a/photo2cricut/validate.py b/photo2cricut/validate.py
+index 35240f6..667e43a 100644
+--- a/photo2cricut/validate.py
++++ b/photo2cricut/validate.py
+@@ -84,14 +84,17 @@ def validate_svg(path: str):
+ def main(argv=None) -> int:
+     argv = argv if argv is not None else sys.argv[1:]
+     if not argv:
+-        print("usage: photo2cricut-validate <file.svg>", file=sys.stderr)
++        print("usage: photo2cricut-validate <file.svg> [more.svg ...]", file=sys.stderr)
+         return 2
+-    ok, report = validate_svg(argv[0])
+-    print(f"\nValidating: {argv[0]}")
+-    for line in report:
+-        print("  " + line)
+-    print("\nRESULT:", "READY for Cricut Design Space" if ok else "NOT ready (see FAILs)")
+-    return 0 if ok else 1
++    all_ok = True
++    for path in argv:
++        ok, report = validate_svg(path)
++        all_ok = all_ok and ok
++        print(f"\nValidating: {path}")
++        for line in report:
++            print("  " + line)
++        print("\nRESULT:", "READY for Cricut Design Space" if ok else "NOT ready (see FAILs)")
++    return 0 if all_ok else 1
+ 
+ 
+ if __name__ == "__main__":

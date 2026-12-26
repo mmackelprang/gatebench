@@ -1,0 +1,19 @@
+diff --git a/tests/legend.test.js b/tests/legend.test.js
+index 7df6311..058901c 100644
+--- a/tests/legend.test.js
++++ b/tests/legend.test.js
+@@ -71,4 +71,14 @@ describe('buildLegend', () => {
+     expect(other.count).toBe(6);
+     expect(legend.entries.length).toBe(20);
+   });
++
++  it('puts (no value) after Other when it collapses', () => {
++    const values = ['', '', ''];
++    for (let i = 0; i < 25; i++) values.push('V' + i);
++    const legend = buildLegend({
++      rows: rows(values), colorField: 'Status', lookup: {}, palette: DEFAULT_PALETTE,
++    });
++    expect(legend.entries.slice(-2).map((e) => e.value)).toEqual(['Other', '(no value)']);
++    expect(legend.entries.reduce((sum, e) => sum + e.count, 0)).toBe(28);
++  });
+ });

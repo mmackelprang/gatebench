@@ -1,0 +1,15 @@
+diff --git a/harness/tools/cost_summary.py b/harness/tools/cost_summary.py
+index eb81b76..e5dfca7 100644
+--- a/harness/tools/cost_summary.py
++++ b/harness/tools/cost_summary.py
+@@ -132,6 +132,10 @@ def render_text(summary: dict) -> str:
+             f"  {role:<14} {b['events']:>4} ev  {b['input_tokens']:>10,} in "
+             f"{b['output_tokens']:>9,} out{cost}"
+         )
++    lines.append("by task:")
++    for task, b in summary["by_task"].items():
++        lines.append(f"  {task:<14} {b['events']:>4} ev  {b['input_tokens']:>10,} in "
++                     f"{b['output_tokens']:>9,} out")
+     lines.append("by kind:")
+     for kind, b in summary["by_kind"].items():
+         lines.append(f"  {kind:<14} {b['events']:>4} ev  {b['input_tokens']:>10,} in "
