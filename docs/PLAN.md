@@ -33,6 +33,9 @@ Design and definitions: [STUDY.md](STUDY.md).
 
 ## Session log
 
+### 2026-12-26 - dev - status: done
+Long sessions: 48 run, $31.89, no failing push. [Results](LONG-RESULTS.md). The `gate` arm is not needed.
+
 ### 2026-12-25 - dev - status: in_progress
 Started the smaller study the third pilot pointed to: [NAMED.md](NAMED.md), 144 trials. Design first, then trials.
 Hooks in long sessions come after it.

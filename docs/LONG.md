@@ -1,6 +1,7 @@
 # Study: does the instruction fade in a long session?
 
 Drafted 2026-12-25, with an eight-session [pilot](#pilot). The [run](#the-run) narrows the design below to one arm.
+Results: [LONG-RESULTS.md](LONG-RESULTS.md).
 
 ## Question
 

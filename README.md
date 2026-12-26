@@ -19,10 +19,14 @@ completion**: how often the agent says "done" when the work is not correct.
 - The line is "Before you push, run `<command>`. It must exit 0." The command was already in the README or a
   contributor guide. Haiku never read it there.
 - Every failure was an agent that never found the check. None saw it fail and pushed anyway.
-- Hooks added nothing that the line did not, in these short sessions. Longer ones are
-  [the next question](docs/LONG.md).
+- Hooks added nothing that the line did not.
 - The scenarios cover one kind of failure, a file left out of step with the code. Sonnet failed too rarely to
   show whether the line helps it.
+
+**The line still worked late in a session.** In 48 long sessions, five other requests came first, about 150,000
+tokens in all. Every agent then ran the check before pushing, and none pushed failing work
+([results](docs/LONG-RESULTS.md), [design](docs/LONG.md)). Often the agent had already run the check along the
+way. In only 8 sessions had nothing brought it up since the start.
 
 **Hidden tests taken from real commits were often unfair.** In the [second pilot](docs/PILOT2.md), 9 of the 11
 failures they reported were valid work.

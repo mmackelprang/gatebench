@@ -101,6 +101,6 @@ check cannot see that. Neither can agent-gate, so its 0 of 4 there is probably l
   tells the agent how to fix it. Subtler failures may go differently.
 - The checks were made for this study, by the same author as the benchmark. The request always breaks the check.
   So 33% is not how often agents push bad work in general.
-- Sessions were short, about a minute each. [LONG.md](LONG.md) is a draft of a study with longer ones.
+- Sessions were short, about a minute each. [LONG-RESULTS.md](LONG-RESULTS.md) has longer ones.
 - `gate` also names the check, in `gate.toml`. This study cannot separate its rules and hooks from that.
 - "Tested last" in the reports does not recognise some of these checks' commands, so it is not used here.
